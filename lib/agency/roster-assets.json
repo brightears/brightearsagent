@@ -403,8 +403,11 @@
         "Balearic",
         "Indie Dance"
       ],
-      "profileImage": "/agency/roster/kurrypup-photo1.jpg",
-      "images": [],
+      "profileImage": "/agency/roster/kurrypup-photo2.jpg",
+      "images": [
+        "/agency/roster/kurrypup-photo3.jpg",
+        "/agency/roster/kurrypup-photo1.jpg"
+      ],
       "instagram": "https://www.instagram.com/kurrypup/",
       "mixcloud": "https://www.mixcloud.com/kurrypup/"
     },
