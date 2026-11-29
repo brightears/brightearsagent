@@ -24,6 +24,21 @@ describe("public agency roster", () => {
     for (const id of ["dj-camilo", "dj-dj-enjoy"]) expect(roster.findIndex(a => a.id === id)).toBeGreaterThan(3);
   });
 
+  it("publishes Sir i Sax as a saxophonist, not a DJ", () => {
+    const sax = buildAgencyRoster([]).find(a => a.id === "dj-sir-i-sax");
+    expect(sax?.actType).toBe("solo");
+    expect(sax?.actTags).toEqual(["sax", "percussion", "musician"]);
+    expect(sax?.actLabel?.en).toBe("Saxophone");
+    expect(sax?.gallery).toEqual(["/agency/roster/sir-i-sax-photo1.jpg", "/agency/roster/sir-i-sax-photo2.jpg"]);
+    expect(sax?.played).toBe(true);
+  });
+
+  it("labels an upstream musician by category and keeps DJs unlabelled", () => {
+    expect(sanitizeArtist({ ...artist("m-1"), category: "MUSICIAN" })?.actLabel?.en).toBe("Live musician");
+    expect(sanitizeArtist({ ...artist("d-1"), category: "DJ" })?.actLabel).toBeUndefined();
+    expect(sanitizeArtist({ ...artist("x-1"), category: "MUSICIAN", actTags: ["nonsense"] })?.actTags).toEqual(["musician"]);
+  });
+
   it("uses only one profile when a supplemental artist also comes from the upstream service", () => {
     expect(buildAgencyRoster([artist("dj-fen")]).filter(a => a.id === "dj-fen")).toHaveLength(1);
   });

@@ -407,6 +407,29 @@
       "images": [],
       "instagram": "https://www.instagram.com/kurrypup/",
       "mixcloud": "https://www.mixcloud.com/kurrypup/"
+    },
+    {
+      "id": "dj-sir-i-sax",
+      "stageName": "Sir i Sax",
+      "category": "MUSICIAN",
+      "actTags": [
+        "sax",
+        "percussion",
+        "musician"
+      ],
+      "bio": "Sir i Sax plays saxophone, flute and bongos alongside a DJ. On saxophone or flute he plays melody over the DJ's set; on bongos he adds percussion to daytime sessions such as brunches. He has played brunches and a venue opening night with Bright Ears DJs.",
+      "bioTh": "Sir i Sax เล่นแซกโซโฟน ฟลุต และบองโก ร่วมกับดีเจ แซกโซโฟนและฟลุตเล่นเมโลดี้บนเซ็ตของดีเจ ส่วนบองโกเพิ่มจังหวะเพอร์คัชชันให้งานช่วงกลางวัน เช่น งานบรันช์ เขาเคยเล่นงานบรันช์และคืนเปิดตัวร้านร่วมกับดีเจของ Bright Ears",
+      "baseCity": "Bangkok",
+      "genres": [
+        "Saxophone",
+        "Flute",
+        "Bongos",
+        "Live with DJ"
+      ],
+      "profileImage": "/agency/roster/sir-i-sax-photo1.jpg",
+      "images": [
+        "/agency/roster/sir-i-sax-photo2.jpg"
+      ]
     }
   ],
   "heroes": [
