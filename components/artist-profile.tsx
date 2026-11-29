@@ -27,7 +27,7 @@ export function ArtistProfile({ artist, related, th, preview }: { artist: Agency
     <section className={styles.profileHero}>
       <div className={styles.profileImage}>
         {photo ? <Image src={photo} alt={artist.name} fill sizes="(max-width: 750px) 88vw, 45vw" preload unoptimized={unoptimized} style={{ objectPosition: artist.id === "dj-yui-truluv" ? "50% 10%" : hero?.position || "50% 40%" }}/> : <span className={styles.artistPlaceholder}>{artist.name.slice(0, 2)}</span>}
-        <span className={styles.profileStamp}>{catalogue ? "BRIGHT EARS / ARTIST" : "BRIGHT EARS / SELECTOR"}</span>
+        <span className={styles.profileStamp}>{catalogue || artist.actLabel ? "BRIGHT EARS / ARTIST" : "BRIGHT EARS / SELECTOR"}</span>
       </div>
       <div className={styles.profileCopy}>
         <p className={styles.kicker}>{based ? `${based} / ${act}` : act}</p>

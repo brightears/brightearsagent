@@ -3,6 +3,7 @@ import { createHash } from "node:crypto";
 import curated from "./roster-assets.json";
 import presentation from "./roster-presentation.json";
 import { PUBLIC_ROSTER_CATEGORIES, type BuyerAct } from "./acts";
+import { ACT_TAGS, type ActTag } from "./catalogue-tags";
 const hiddenArtistIds = new Set<string>(presentation.hiddenArtistIds);
 export const heroArtists = curated.heroes.filter(artist => !hiddenArtistIds.has(artist.id) && artist.image);
 
@@ -64,7 +65,13 @@ export function sanitizeArtist(value: Record<string,unknown>): AgencyArtist | nu
     const url=publicLink(value[field],domain); return url?[{label,url}]:[];
   });
   const city=typeof value.baseCity==="string"?value.baseCity:"Bangkok";
-  return {source:"roster",actTags:[typeof value.category==="string"?CATEGORY_TAGS[value.category]??"dj":"dj"],basedIn:cityKey(city),played:playedArtistIds.has(value.id),id:value.id,name:value.stageName,bio,bioTh:unchanged?note.th:internal||staffingNote.test(rawBioTh)?"":rawBioTh,city,genres,image,gallery:[...new Set([image,...(Array.isArray(value.images)?value.images.map(publicImage):[])].filter((p):p is string=>!!p))],links,actType};
+  // A curated supplemental entry may list its own filter tags (a sax player:
+  // sax, percussion, musician); otherwise the category decides. Any act other
+  // than a DJ is labelled by its first tag instead of the default "DJ".
+  const curatedTags=Array.isArray(value.actTags)?value.actTags.filter((t):t is ActTag=>typeof t==="string"&&Object.hasOwn(ACT_TAGS,t)):[];
+  const actTags=curatedTags.length?[...new Set(curatedTags)]:[typeof value.category==="string"?CATEGORY_TAGS[value.category]??"dj":"dj"];
+  const actLabel=actTags[0]==="dj"?undefined:{...ACT_TAGS[actTags[0] as ActTag]};
+  return {source:"roster",actTags,actLabel,basedIn:cityKey(city),played:playedArtistIds.has(value.id),id:value.id,name:value.stageName,bio,bioTh:unchanged?note.th:internal||staffingNote.test(rawBioTh)?"":rawBioTh,city,genres,image,gallery:[...new Set([image,...(Array.isArray(value.images)?value.images.map(publicImage):[])].filter((p):p is string=>!!p))],links,actType};
 }
 export function withSupplementalArtists(values: Record<string,unknown>[]):Record<string,unknown>[] {
   const existing=new Set(values.flatMap(value=>typeof value.id==="string"?[value.id]:[]));
