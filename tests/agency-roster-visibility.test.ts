@@ -13,7 +13,7 @@ describe("public agency roster", () => {
     expect(sanitizeArtist(artist("new-photo"))?.image).toBe("https://agency.brightears.io/images/djs/portrait.jpg");
   });
 
-  it.each(["dj-telemaggy", "dj-ize", "dj-dj-mint", "dj-nun", "dj-jj"])("keeps owner-hidden artist %s out even when the upstream service supplies a photo", id => {
+  it.each(["dj-telemaggy", "dj-dj-mint", "dj-jj", "dj-fias"])("keeps owner-hidden artist %s out even when the upstream service supplies a photo", id => {
     expect(buildAgencyRoster([artist(id)]).some(a => a.id === id)).toBe(false);
   });
 
@@ -37,6 +37,11 @@ describe("public agency roster", () => {
     expect(sanitizeArtist({ ...artist("m-1"), category: "MUSICIAN" })?.actLabel?.en).toBe("Live musician");
     expect(sanitizeArtist({ ...artist("d-1"), category: "DJ" })?.actLabel).toBeUndefined();
     expect(sanitizeArtist({ ...artist("x-1"), category: "MUSICIAN", actTags: ["nonsense"] })?.actTags).toEqual(["musician"]);
+  });
+
+  it.each(["dj-ize", "dj-nun"])("lists %s again with her reviewed bio and local photo", id => {
+    const listed = buildAgencyRoster([artist(id)]).find(a => a.id === id);
+    expect(listed).toBeDefined();
   });
 
   it("uses only one profile when a supplemental artist also comes from the upstream service", () => {

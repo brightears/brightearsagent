@@ -393,15 +393,15 @@
     {
       "id": "dj-kurrypup",
       "stageName": "Kurrypup",
-      "bio": "Kurrypup, also known as Pup, plays House and Disco: nu-disco for sunset sessions, and soulful and classic house for the dance floor. His own bio lists Bed Supper Club, Q Bar and Maggie Choo's in Bangkok, Wonderfruit and fashion runway shows among the places he has played.",
-      "bioTh": "Kurrypup หรือ Pup เล่นแนว House และ Disco ตั้งแต่ Nu-Disco สำหรับช่วงพระอาทิตย์ตก ไปจนถึง Soulful House และ Classic House สำหรับฟลอร์เต้นรำ ประวัติของเขาเองระบุว่าเคยเล่นที่ Bed Supper Club, Q Bar และ Maggie Choo's ในกรุงเทพฯ รวมถึง Wonderfruit และงานแฟชั่นโชว์",
+      "bio": "Kurrypup is a Thailand-based DJ known for his eclectic selection of House, Disco, Nu Disco and Balearic sounds. His sets blend groovy rhythms, funky basslines and warm melodies, creating a sophisticated yet uplifting atmosphere that flows naturally with the crowd.",
+      "bioTh": "Kurrypup เป็นดีเจในประเทศไทยที่เลือกเพลงหลากหลาย ทั้ง House, Disco, Nu Disco และ Balearic เซ็ตของเขาผสมจังหวะกรู๊ฟ เบสไลน์ฟังกี้ และเมโลดี้อบอุ่น ให้บรรยากาศที่ดูดีและสนุก ไหลไปตามอารมณ์ของคนในงาน",
       "baseCity": "Bangkok",
       "genres": [
-        "Nu-Disco",
+        "House",
         "Disco",
-        "Soulful House",
-        "Classic House",
-        "Deep House"
+        "Nu Disco",
+        "Balearic",
+        "Indie Dance"
       ],
       "profileImage": "/agency/roster/kurrypup-photo1.jpg",
       "images": [],
