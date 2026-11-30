@@ -26,6 +26,21 @@ export const inquirySchema = z.object({
 export type AgencyInquiryInput = z.infer<typeof inquirySchema>;
 export type InquirySource = AgencyInquiryInput["source"];
 
+// The intake worker hands saved enquiries to Vinyl on an hourly run and
+// stamps `agency:inquiry-worker` after each good run. A few missed runs should
+// not close the public form: enquiries stay saved and the next run collects
+// the backlog, but the visitor is told a reply may be slower. After a week
+// without a good run (or with no worker at all) intake counts as switched off.
+export const INQUIRY_WORKER_CURRENT_MS = 3 * 3_600_000;
+export const INQUIRY_WORKER_ACCEPT_MS = 7 * 86_400_000;
+export type InquiryHandoff = "current" | "delayed" | "closed";
+export function inquiryHandoff(lastWorkerRun: Date | null | undefined, now = Date.now()): InquiryHandoff {
+  if (!lastWorkerRun) return "closed";
+  const age = now - lastWorkerRun.getTime();
+  if (age <= INQUIRY_WORKER_CURRENT_MS) return "current";
+  return age <= INQUIRY_WORKER_ACCEPT_MS ? "delayed" : "closed";
+}
+
 export class InquiryError extends Error {
   constructor(public status: number, public code: string) { super(code); }
 }
