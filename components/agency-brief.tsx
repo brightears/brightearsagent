@@ -17,6 +17,7 @@ export function AgencyBrief({ th, initialArtist = "", initialOccasion = "", init
   });
   const [submitting, setSubmitting] = useState(false);
   const [receipt, setReceipt] = useState("");
+  const [delayed, setDelayed] = useState(false);
   const [status, setStatus] = useState("");
   const [failed, setFailed] = useState(false);
   const [website, setWebsite] = useState("");
@@ -65,6 +66,7 @@ export function AgencyBrief({ th, initialArtist = "", initialOccasion = "", init
         throw new Error(response.status === 429 ? "limit" : response.status === 400 ? "invalid" : "unavailable");
       }
       setReceipt(body.reference);
+      setDelayed(body.delayed === true);
       setStatus(c("Your enquiry has been saved.", "บันทึกคำสอบถามของคุณแล้ว"));
       requestAnimationFrame(() => receiptBox.current?.focus());
     } catch (error) {
@@ -135,7 +137,8 @@ export function AgencyBrief({ th, initialArtist = "", initialOccasion = "", init
       {receipt && <div className={formStyles.receipt} ref={receiptBox} tabIndex={-1}>
         <span aria-hidden="true">✓</span><h3>{c("Your brief is with Bright Ears.", "Bright Ears ได้รับบรีฟของคุณแล้ว")}</h3>
         <p>{c("Keep this reference for your conversation with our team.", "เก็บหมายเลขอ้างอิงนี้ไว้สำหรับติดต่อกับทีมงาน")}</p><code>{receipt}</code>
-        <button type="button" className={styles.textLink} onClick={() => { setReceipt(""); setStatus(""); submissionKey.current = null; }}>{c("Start another enquiry", "เริ่มคำสอบถามใหม่")} ↗</button>
+        {delayed && <p>{c("Our reply may take longer than usual. For a faster answer, message us on LINE with this reference.", "ทีมงานอาจตอบกลับช้ากว่าปกติ หากต้องการคำตอบเร็วขึ้น ส่งข้อความหาเราทาง LINE พร้อมหมายเลขอ้างอิงนี้")} <a className={styles.textLink} href="https://page.line.me/944grjuq">LINE ↗</a></p>}
+        <button type="button" className={styles.textLink} onClick={() => { setReceipt(""); setDelayed(false); setStatus(""); submissionKey.current = null; }}>{c("Start another enquiry", "เริ่มคำสอบถามใหม่")} ↗</button>
       </div>}
       <details className={formStyles.alternatives} open={failed || undefined}>
         <summary>{c("Or share your brief by LINE or email", "หรือส่งบรีฟทาง LINE หรืออีเมล")}</summary>

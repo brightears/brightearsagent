@@ -57,12 +57,29 @@ async function main() {
     assert.equal((await POST(req({ ...input(), brief: { ...input().brief, date: "2026-02-31" } }, "fixture-date"))).status, 400);
     assert.equal((await POST(req({ ...input(), website: "spam.invalid" }, "fixture-spam"))).status, 400);
     assert.equal((await POST(req({ ...input(), unexpected: "not accepted" }, "fixture-extra"))).status, 400);
+    assert.equal((await (await POST(req(input(), "fixture-current"))).json()).delayed, false);
+    // Worker late (desk outage): still saved for the next run, visitor told a reply may be slower.
+    await db.opsStamp.update({ where: { key: "agency:inquiry-worker" }, data: { at: new Date(Date.now() - 68 * 3_600_000) } });
+    const lateInput = input();
+    const late = await POST(req(lateInput, "fixture-late"));
+    assert.equal(late.status, 201);
+    const lateBody = await late.json();
+    assert.equal(lateBody.delayed, true);
+    assert.equal((await pendingAgencyInquiries()).some(inquiry => inquiry.reference === lateBody.reference), true);
+    const lateRetry = await POST(req(lateInput, "fixture-late"));
+    assert.equal(lateRetry.status, 200); assert.equal((await lateRetry.json()).reference, lateBody.reference);
+    // A week without a good run: intake counts as switched off, but an identical retry still resolves.
+    await db.opsStamp.update({ where: { key: "agency:inquiry-worker" }, data: { at: new Date(Date.now() - 8 * 86_400_000) } });
+    assert.equal((await POST(req(input(), "fixture-week"))).status, 503);
+    assert.equal((await POST(req(lateInput, "fixture-late"))).status, 200);
     await db.opsStamp.update({ where: { key: "agency:inquiry-worker" }, data: { at: new Date(0) } });
     assert.equal((await POST(req(input(), "fixture-stale"))).status, 503);
+    await db.opsStamp.deleteMany({ where: { key: "agency:inquiry-worker" } });
+    assert.equal((await POST(req(input(), "fixture-no-worker"))).status, 503);
     delete process.env.AGENCY_INQUIRY_TOKEN;
     assert.equal((await POST(req(input(), "fixture-disabled"))).status, 503);
-    assert.equal(await db.agencyInquiry.count(), 1);
-    console.log("PASS: real-database concurrent idempotency, mismatch rejection, shared limits, saved references, private authenticated queue, durable ack retries, validation and disabled-intake failure.");
+    assert.equal(await db.agencyInquiry.count(), 3);
+    console.log("PASS: real-database concurrent idempotency, mismatch rejection, shared limits, saved references, private authenticated queue, durable ack retries, validation, late-worker acceptance with a delayed flag, week-old and missing-worker closure, and disabled-intake failure.");
   } finally { await reset(); await db.opsStamp.deleteMany({ where: { key: "agency:inquiry-worker" } }); await db.$disconnect(); }
 }
 main().catch(error => { console.error(error); process.exitCode = 1; });

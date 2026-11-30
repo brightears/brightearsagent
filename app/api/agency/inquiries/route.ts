@@ -25,7 +25,7 @@ export async function POST(request: Request) {
     const parsed = inquirySchema.safeParse(await boundedJson(request));
     if (!parsed.success) throw new InquiryError(400, "invalid_request");
     const result = await saveAgencyInquiry(parsed.data, ip);
-    return NextResponse.json({ ok: true, reference: result.reference }, { status: result.duplicate ? 200 : 201, headers });
+    return NextResponse.json({ ok: true, reference: result.reference, delayed: result.delayed }, { status: result.duplicate ? 200 : 201, headers });
   } catch (error) {
     const status = error instanceof InquiryError ? error.status : 503;
     const code = error instanceof InquiryError ? error.code : "temporarily_unavailable";
