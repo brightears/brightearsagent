@@ -6,6 +6,7 @@
 .panel li{font-size:1rem;line-height:1.65;color:#d5dee2}
 .panel p{font-size:.9375rem;line-height:1.7;color:#aebbc2;margin:0;border-top:1px solid var(--agency-line);padding-top:18px}
 .panel a{color:var(--agency-cyan)}
+.panel p.referral{border-top:0;padding-top:10px}
 .how{margin-top:34px;border-top:1px solid var(--agency-line);padding-top:24px;max-width:640px}
 .how h2{font-size:.8125rem;letter-spacing:.12em;text-transform:uppercase;color:#aebbc2;font-weight:500;margin:0 0 14px}
 .how ul{margin:0;padding-left:18px;display:grid;gap:10px}

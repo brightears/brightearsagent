@@ -40,6 +40,7 @@ export default async function JoinPage() {
         <h2>{c("What we never ask for here", "สิ่งที่เราไม่ขอในแบบฟอร์มนี้")}</h2>
         <ul><li>{c("ID card or passport", "บัตรประชาชนหรือหนังสือเดินทาง")}</li><li>{c("Bank details", "ข้อมูลบัญชีธนาคาร")}</li><li>{c("Date of birth or home address", "วันเกิดหรือที่อยู่บ้าน")}</li></ul>
         <p>{c("Already play with us? Your schedule is in the ", "เล่นกับเราอยู่แล้ว? ดูตารางงานได้ที่ ")}<a href={`https://agency.brightears.io/${th ? "th" : "en"}/dj-portal`}>{c("DJ portal", "พอร์ทัลดีเจ")} ↗</a></p>
+        <p className={join.referral}>{c("Know a venue that needs a DJ? ", "รู้จักร้านที่กำลังหาดีเจ? ")}<Link href="/refer">{c("Refer it and earn 5%", "แนะนำร้าน รับ 5%")} ↗</Link></p>
       </aside>
     </section>
     <section className={join.formSection} aria-label={c("Artist application", "ใบสมัครศิลปิน")}>
