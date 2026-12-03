@@ -21,6 +21,7 @@ describe("agency sitemap", () => {
       "https://brightears.io/artists/dj-benji",
       "https://brightears.io/artists/dj-ufo",
       "https://brightears.io/join",
+      "https://brightears.io/refer",
     ]);
     expect(urls.some(url => /assistant|portal|feedback|dashboard/.test(url))).toBe(false);
     // Owner decision, 11 Nov 2026: one catalogue, no city pages.
@@ -30,7 +31,7 @@ describe("agency sitemap", () => {
   it("keeps public buying pages available when the roster is unavailable", async () => {
     roster.mockResolvedValue([]);
     const entries = await sitemap();
-    expect(entries).toHaveLength(7);
+    expect(entries).toHaveLength(8);
     expect(entries.every(entry => !entry.lastModified)).toBe(true);
   });
 });
