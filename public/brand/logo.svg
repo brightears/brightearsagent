@@ -1,31 +1,7 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 514" fill="none">
-  <!-- Cyan circle ring -->
-  <circle cx="256" cy="257" r="228" stroke="#4fd6ff" stroke-width="24" fill="none"/>
-
-  <!-- Letter B - vertical stroke left side -->
-  <rect x="152" y="170" width="13" height="174" fill="white"/>
-
-  <!-- Letter B - top horizontal bar -->
-  <rect x="152" y="170" width="78" height="13" fill="white"/>
-
-  <!-- Letter B - middle horizontal bar -->
-  <rect x="152" y="250" width="78" height="13" fill="white"/>
-
-  <!-- Letter B - bottom horizontal bar -->
-  <rect x="152" y="331" width="78" height="13" fill="white"/>
-
-  <!-- Letter B - top bump (right side arc) -->
-  <path d="M225 170 C260 170, 272 190, 272 211 C272 232, 260 250, 225 250" stroke="white" stroke-width="13" fill="none"/>
-
-  <!-- Letter B - bottom bump (right side arc, slightly wider) -->
-  <path d="M225 253 C265 253, 278 275, 278 292 C278 312, 265 334, 225 334" stroke="white" stroke-width="13" fill="none"/>
-
-  <!-- Letter E - top horizontal bar -->
-  <rect x="295" y="170" width="75" height="13" fill="white"/>
-
-  <!-- Letter E - middle horizontal bar (CYAN accent) -->
-  <rect x="295" y="250" width="56" height="13" fill="#4fd6ff"/>
-
-  <!-- Letter E - bottom horizontal bar -->
-  <rect x="295" y="331" width="75" height="13" fill="white"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" fill="none">
+  <!-- The real BE mark, measured from logo.png (white letters, for dark grounds). -->
+  <circle cx="517" cy="516.5" r="466.5" stroke="#13bde0" stroke-width="36"/>
+  <path fill="#fff" fill-rule="evenodd" d="M210 379H448Q460 379 467.500 386.500L494.500 413.500Q503 422 503 434V478Q503 487 496 494L467.500 522.500L496 551Q503 558 503 567V612Q503 623 495.500 630.500L467 659Q459 667 447 667H210ZM247 414V506H437L459 484Q466 478 466 472V440Q466 434 460 428L446 414ZM247 539V632H446L460 618Q466 612 466 606V574Q466 568 460 562L437 539Z"/>
+  <path fill="#fff" d="M544 379H823V415H544ZM544 631H823V667H544Z"/>
+  <path fill="#13bde0" d="M544 504H682V540H544Z"/>
 </svg>
