@@ -2,13 +2,14 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { getRequestLocale } from "@/lib/i18n/server";
-import { organizationJsonLd } from "@/lib/marketing/site";
+import { jsonLdHtml, organizationJsonLd } from "@/lib/marketing/site";
 import { getPublicArtists, heroArtists } from "@/lib/agency/roster";
 import { AgencyBrief } from "@/components/agency-brief";
 import { AgencySound } from "@/components/agency-sound";
 import { AgencyMotion } from "@/components/agency-motion";
 import { MotionToggle } from "@/components/motion-toggle";
 import styles from "./agency.module.css";
+import services from "./services.module.css";
 export const metadata: Metadata = {
  title: "Bright Ears — DJs, residencies & unforgettable nights",
  description: "Bangkok's independent DJ agency. Explore our artists, build your lineup and shape the music for your venue or event.",
@@ -20,7 +21,7 @@ export default async function HomePage({searchParams}:{searchParams:Promise<{art
  const ids=(params.artists||"").split(",").slice(0,6);const initialArtist=roster.filter(a=>ids.includes(a.id)||a.name===params.artist).map(a=>a.name).join(" + ");
  const featured=heroArtists.filter(a=>roster.some(r=>r.id===a.id));
  return <AgencyMotion><div className={styles.home}>
- <script type="application/ld+json" dangerouslySetInnerHTML={{__html:JSON.stringify(organizationJsonLd()).replace(/</g,"\\u003c")}}/>
+ <script type="application/ld+json" dangerouslySetInnerHTML={{__html:jsonLdHtml(organizationJsonLd())}}/>
  <section className={styles.nocturneHero} aria-labelledby="hero-title">
   <div className={styles.heroWall} aria-hidden="true">{[0,1,2,3].map(col=><div className={styles.wallColumn} key={col}>{heroArtists.filter((_,i)=>i%4===col).map(a=><div className={styles.wallPortrait} key={a.id}><Image src={a.image} alt="" fill sizes="(max-width: 600px) 42vw, 24vw" preload={col<2} style={{objectPosition:a.position}}/><span>{a.name}</span></div>)}</div>)}</div>
   <div className={styles.heroShade}/><div className={styles.nocturneCopy}>
@@ -37,6 +38,7 @@ export default async function HomePage({searchParams}:{searchParams:Promise<{art
   <Link href="/venues" className={styles.servicePanel} data-reveal><Image src="/agency/hero/dj-ufo.jpg" alt={c("UFO performing at the decks","UFO เล่นดนตรีที่บูธดีเจ")} fill sizes="(max-width: 700px) 100vw, 50vw"/><span className={styles.panelNumber}>01 / {c("FOR YOUR VENUE","สำหรับสถานที่")}</span><div><p>{c("RESIDENT DJS · MUSIC DIRECTION · SCHEDULING","ดีเจประจำ · แนวดนตรี · ตารางงาน")}</p><h2>{c("Make it","สร้างเสียงที่")}<br/><em>{c("your sound.","เป็นของคุณ")}</em></h2><span className={styles.panelAction}>{c("Build a music programme","วางโปรแกรมดนตรี")} ↗</span></div></Link>
   <Link href="/events" className={styles.servicePanel} data-reveal><Image src="/agency/hero/dj-rabbitdisco.png" alt="RabbitDisco" fill sizes="(max-width: 700px) 100vw, 50vw"/><span className={styles.panelNumber}>02 / {c("FOR YOUR EVENT","สำหรับงานของคุณ")}</span><div><p>{c("PRIVATE PARTIES · BRAND EVENTS · OPENINGS","งานส่วนตัว · งานแบรนด์ · งานเปิดตัว")}</p><h2>{c("One night.","หนึ่งค่ำคืน")}<br/><em>{c("All the feeling.","เต็มไปด้วยความรู้สึก")}</em></h2><span className={styles.panelAction}>{c("Find your lineup","เลือกดีเจสำหรับงาน")} ↗</span></div></Link>
  </section>
+ <aside className={services.otherService}><p>{c("Know what you are planning?","รู้แล้วว่ากำลังวางแผนงานแบบไหน?")}</p><span><Link href="/events/weddings">{c("Weddings","งานแต่งงาน")} <span aria-hidden>↗</span></Link> <Link href="/events/corporate">{c("Corporate events","งานบริษัท")} <span aria-hidden>↗</span></Link> <Link href="/venues/residencies">{c("DJ residencies","ดีเจประจำ")} <span aria-hidden>↗</span></Link></span></aside>
  <section className={styles.rosterSection} id="artists"><div className={styles.editorialHeading} data-reveal><div><p className={styles.kicker}>02 / {c("THE PEOPLE BEHIND THE MUSIC","ผู้คนเบื้องหลังเสียงดนตรี")}</p><h2>{c("All different.","ทุกคนแตกต่าง")}<br/><em>{c("All ears.","ใส่ใจทุกเสียง")}</em></h2></div><div><p>{c("Selectors with a point of view. Explore the sounds, personalities and people in our roster.","ดีเจที่มีแนวทางของตัวเอง สำรวจดนตรี บุคลิก และผู้คนในรายชื่อของเรา")}</p><Link className={styles.textLink} href="/artists">{c("Explore the full roster","ดูดีเจทั้งหมด")}{roster.length?` (${roster.length})`:""} ↗</Link></div></div><div className={styles.featuredRail}>{featured.map((a,i)=><Link href={"/artists/"+a.id} className={styles.featuredArtist} key={a.id}><div><Image src={a.image} alt={a.name} fill sizes="(max-width: 600px) 65vw, 25vw" style={{objectPosition:a.position}}/><span>{String(i+1).padStart(2,"0")} / BE</span></div><h3>{a.name}<span>↗</span></h3><p>{roster.find(r=>r.id===a.id)?.genres.slice(0,2).join(" / ")}</p></Link>)}</div><p className={styles.railHint}>{c("SCROLL TO MEET THE SELECTORS","เลื่อนเพื่อรู้จักดีเจของเรา")} <span>⟷</span></p></section>
  <section className={styles.soundSection}><div className={styles.compactHeading} data-reveal><p className={styles.kicker}>03 / {c("SET THE MOOD","เลือกบรรยากาศ")}</p><h2>{c("What’s your","ค่ำคืนของคุณ")} <em>{c("kind of night?","เป็นแบบไหน?")}</em></h2><p>{c("Start with a feeling. We’ll help find the people and records to match.","เริ่มจากความรู้สึก แล้วเราจะช่วยเลือกดีเจและดนตรีที่เข้ากัน")}</p></div><AgencySound th={th}/></section>
  <section id="your-space" className={styles.portalSection}><div className={styles.editorialHeading} data-reveal><div><p className={styles.kicker}>04 / {c("BEHIND THE SCENES","เบื้องหลังค่ำคืนของคุณ")}</p><h2>{c("Less back-and-forth.","จัดการได้ง่ายขึ้น")}<br/><em>{c("More music.","เพื่อดนตรีที่ดีขึ้น")}</em></h2></div><p>{c("A shared rhythm for venues, DJs and the team that brings it all together.","เชื่อมสถานที่ ดีเจ และทีมงานให้ทำงานไปในจังหวะเดียวกัน")}</p></div><div className={styles.portalCards}>

@@ -1,6 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { AgencyBrief } from "@/components/agency-brief";
+import { AgencyClientStrip } from "@/components/agency-client-strip";
 import { AgencyMotion } from "@/components/agency-motion";
 import agency from "@/app/(marketing)/agency.module.css";
 import styles from "@/app/(marketing)/services.module.css";
@@ -57,10 +58,7 @@ export function AgencyServicePage({ kind, th }: { kind: ServiceKind; th: boolean
       </figure>
     </section>
 
-    <section className={styles.experience} aria-label={c("Our venue experience", "ประสบการณ์กับสถานที่")}> 
-      <p>{c("GOOD COMPANY TO KEEP", "ผู้คนและสถานที่ที่เราได้ร่วมงาน")}</p>
-      <div><Image src="/agency/clients/nobu.png" alt="Nobu" width={150} height={58}/><Image src="/agency/clients/ledukaan.svg" alt="Le Du Kaan" width={110} height={58}/><Image src="/agency/clients/hilton.png" alt="Hilton" width={90} height={58}/><Image src="/agency/clients/abar.png" alt="ABar" width={130} height={58}/></div>
-    </section>
+    <AgencyClientStrip th={th}/>
 
     <section className={styles.approach} aria-labelledby="approach-title">
       <div className={styles.sectionHeading} data-reveal><p className={styles.eyebrow}>{c("A FEEL FOR THE DETAILS", "ใส่ใจในรายละเอียด")}</p><h2 id="approach-title">{venue ? c("Good music.", "ดนตรีที่ดี") : c("From the first arrival", "ตั้งแต่แขกคนแรก")}<br/><em>{venue ? c("A considered programme.", "โปรแกรมที่ใส่ใจ") : c("to the final track.", "จนถึงเพลงสุดท้าย")}</em></h2><p>{venue ? c("The right DJ matters. So do the brief, the schedule and the conversation after the set.", "ดีเจที่เหมาะสมสำคัญ เช่นเดียวกับบรีฟ ตารางงาน และการพูดคุยหลังจบการแสดง") : c("A clear brief gives the music a place in the event. Here’s how we work it through with you.", "บรีฟที่ชัดเจนช่วยให้ดนตรีเป็นส่วนหนึ่งของงานอย่างลงตัว นี่คือวิธีที่เราทำงานร่วมกับคุณ")}</p></div>
@@ -77,6 +75,9 @@ export function AgencyServicePage({ kind, th }: { kind: ServiceKind; th: boolean
 
     <section className={styles.questions} aria-labelledby="questions-title"><div><p className={styles.eyebrow}>{c("BEFORE WE BEGIN", "ก่อนเริ่มงานด้วยกัน")}</p><h2 id="questions-title">{c("A few details.", "รายละเอียดที่ควรรู้")}</h2></div><div>{questions.map(({q, a}) => <details key={q}><summary>{q}<span aria-hidden="true">+</span></summary><p>{a}</p></details>)}</div></section>
     <aside className={styles.otherService}><p>{venue ? c("Planning one special occasion?", "กำลังจัดงานพิเศษหนึ่งครั้ง?") : c("Looking for music week after week?", "ต้องการดนตรีสำหรับทุกสัปดาห์?")}</p><Link href={venue ? "/events" : "/venues"}>{venue ? c("Explore event music", "ดูบริการดนตรีสำหรับอีเวนต์") : c("Explore venue programmes", "ดูโปรแกรมดนตรีสำหรับสถานที่")} <span aria-hidden>↗</span></Link></aside>
+    {venue
+      ? <aside className={styles.otherService}><p>{c("Want to know how a residency works, step by step?", "อยากรู้ว่าดีเจประจำเริ่มต้นและทำงานอย่างไร?")}</p><Link href="/venues/residencies">{c("DJ residencies", "ดีเจประจำ")} <span aria-hidden>↗</span></Link></aside>
+      : <aside className={styles.otherService}><p>{c("Planning a wedding or a company event?", "กำลังวางแผนงานแต่งงานหรืองานบริษัท?")}</p><span><Link href="/events/weddings">{c("Weddings", "งานแต่งงาน")} <span aria-hidden>↗</span></Link> <Link href="/events/corporate">{c("Corporate events", "งานบริษัท")} <span aria-hidden>↗</span></Link></span></aside>}
     {venue ? null
       : <aside className={styles.otherService}><p>{c("Planning 31 December, or want live musicians?", "กำลังวางแผนคืนวันที่ 31 ธันวาคม หรืออยากได้นักดนตรีสด?")}</p><span><Link href="/events/new-years-eve">{c("New Year’s Eve", "คืนส่งท้ายปีเก่า")} <span aria-hidden>↗</span></Link> <Link href="/acts">{c("Live acts", "ดนตรีสด")} <span aria-hidden>↗</span></Link></span></aside>}
     <section id="brief" className={`${agency.briefSection} ${styles.brief}`}><AgencyBrief th={th} initialOccasion={occasion} source={kind}/></section>
