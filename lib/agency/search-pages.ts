@@ -8,7 +8,7 @@ import type { LandingConfig } from "@/components/agency-landing-page";
 //   APPROVED_PRICE_RANGES below.
 // - Bright Ears is based in Bangkok and has one catalogue for Thailand.
 // - artistIds are looked up in the public roster when the page renders, in this
-//   order, and the first four that are visible are shown.
+//   order, and the first four that are visible are shown. The hero is left out.
 // - The Thai text has not been read by a Thai speaker yet (25 Dec 2026).
 
 const CONFIRMED = {
@@ -32,14 +32,15 @@ const EVENTS_PARENT = [{ name: { en: "Events", th: "อีเวนต์" }, pa
 export const WEDDINGS: LandingConfig = {
   page: {
     path: "/events/weddings", name: { en: "Wedding DJs and live music", th: "ดีเจและดนตรีสดสำหรับงานแต่งงาน" }, parents: EVENTS_PARENT, serviceType: "Wedding DJ and live music booking",
-    metaTitle: { en: "Wedding DJs & live music in Thailand — Bright Ears", th: "ดีเจงานแต่งงานและดนตรีสด — Bright Ears" },
+    metaTitle: { en: "Wedding DJs & live music in Thailand — Bright Ears", th: "ดีเจงานแต่งงานและดนตรีสดในประเทศไทย — Bright Ears" },
     metaDescription: { en: "Book a wedding DJ, saxophonist, violinist, singer or MC in Thailand. How it works, what to tell us, and artists to start with, from Bright Ears in Bangkok.", th: "จองดีเจงานแต่งงาน แซกโซโฟน ไวโอลิน นักร้อง หรือพิธีกรกับ Bright Ears ในกรุงเทพฯ ดูขั้นตอน ข้อมูลที่ควรแจ้ง และศิลปินที่น่าสนใจ" },
   },
   eyebrow: { en: "FOR COUPLES, PLANNERS & HOTELS", th: "สำหรับคู่บ่าวสาว แพลนเนอร์ และโรงแรม" },
   title: [{ en: "Wedding DJs", th: "ดีเจงานแต่งงาน" }, { en: "and live music.", th: "และดนตรีสด" }],
   intro: { en: "A DJ for the reception and the party, and live musicians for the ceremony or the cocktail hour if you want them. We are based in Bangkok and book artists for weddings in Thailand. Send us the date, the venue and rough timings to start.", th: "ดีเจสำหรับงานเลี้ยงและปาร์ตี้ พร้อมนักดนตรีสดสำหรับพิธีหรือช่วงค็อกเทลหากคุณต้องการ เราอยู่ในกรุงเทพฯ และจัดหาศิลปินสำหรับงานแต่งงานในประเทศไทย เริ่มได้ด้วยการแจ้งวัน สถานที่ และเวลาคร่าว ๆ" },
   action: { en: "Ask about your wedding date", th: "สอบถามสำหรับวันแต่งงาน" },
-  heroArtistId: "dj-linze", stamp: "RECEPTION / PARTY",
+  heroArtistId: "dj-scotty-b", stamp: "CEREMONY / PARTY",
+  heroFromRoster: [{ id: "yusa", position: "50% 4%" }, { id: "kozy-kui", position: "50% 40%" }, { id: "dj-sir-i-sax", position: "50% 40%" }],
   formats: {
     heading: { en: "Line-ups we can put together", th: "รูปแบบไลน์อัปที่เราจัดได้" },
     items: [
@@ -98,7 +99,7 @@ export const WEDDINGS: LandingConfig = {
 export const CORPORATE: LandingConfig = {
   page: {
     path: "/events/corporate", name: { en: "Corporate event DJs, live acts and MCs", th: "ดีเจ ดนตรีสด และพิธีกรสำหรับงานบริษัท" }, parents: EVENTS_PARENT, serviceType: "Corporate event entertainment booking",
-    metaTitle: { en: "Corporate event DJs, live acts & MCs — Bright Ears", th: "ดีเจ ดนตรีสด และพิธีกรสำหรับงานบริษัท — Bright Ears" },
+    metaTitle: { en: "Corporate event DJs, live acts & MCs in Thailand — Bright Ears", th: "ดีเจ ดนตรีสด และพิธีกรสำหรับงานบริษัทในประเทศไทย — Bright Ears" },
     metaDescription: { en: "DJs, live musicians and MCs for company parties, launches, conferences and gala dinners in Thailand. What to put in the brief and how booking works.", th: "ดีเจ นักดนตรีสด และพิธีกรสำหรับงานเลี้ยงบริษัท งานเปิดตัว งานประชุม และกาลาดินเนอร์ในประเทศไทย พร้อมข้อมูลที่ควรใส่ในบรีฟและขั้นตอนการจอง" },
   },
   eyebrow: { en: "COMPANY PARTIES, LAUNCHES & GALA DINNERS", th: "งานเลี้ยงบริษัท งานเปิดตัว และกาลาดินเนอร์" },
@@ -150,7 +151,7 @@ export const CORPORATE: LandingConfig = {
     { q: { en: "What does a DJ for a corporate event cost?", th: "ดีเจสำหรับงานบริษัทราคาเท่าไร?" }, a: { en: "It depends on the hours, the date, the artists, the equipment and the travel. Send us the brief and we quote for that scope.", th: "ขึ้นอยู่กับจำนวนชั่วโมง วันที่ ศิลปิน อุปกรณ์ และการเดินทาง ส่งบรีฟมา แล้วเราจะเสนอราคาตามขอบเขตงานนั้น" } },
     { q: { en: "We are an event agency. Can you supply only the artists?", th: "เราเป็นเอเจนซีจัดงาน ให้ Bright Ears จัดหาเฉพาะศิลปินได้ไหม?" }, a: { en: "Yes. You keep the client relationship and the production. We agree the artist scope and coordinate timings and technical needs with your producer.", th: "ได้ คุณยังดูแลลูกค้าและโปรดักชันตามเดิม เราตกลงขอบเขตของศิลปิน แล้วประสานเวลาและความต้องการด้านเทคนิคกับโปรดิวเซอร์ของคุณ" } },
     { q: { en: "Can you provide a bilingual MC?", th: "มีพิธีกรสองภาษาไหม?" }, a: { en: "We can propose an MC who works in Thai, English or both. Tell us the languages and send the draft script, and we name the person in the quotation.", th: "เราเสนอพิธีกรที่ใช้ภาษาไทย อังกฤษ หรือทั้งสองภาษาได้ แจ้งภาษาที่ต้องการและส่งร่างสคริปต์มา แล้วเราจะระบุชื่อพิธีกรในใบเสนอราคา" } },
-    { q: { en: "We need supplier documents before we can pay. Can you provide them?", th: "ต้องมีเอกสารผู้ขายก่อนจึงจะชำระเงินได้ จัดเตรียมให้ได้ไหม?" }, a: { en: "Yes. Tell us with the enquiry which company documents and forms your finance team needs, and we prepare them with the quotation.", th: "ได้ แจ้งมาพร้อมคำสอบถามว่าฝ่ายการเงินของคุณต้องการเอกสารบริษัทและแบบฟอร์มใด เราจะเตรียมให้พร้อมใบเสนอราคา" } },
+    { q: { en: "We need supplier documents before we can pay. Can you provide them?", th: "ต้องมีเอกสารผู้ขายก่อนจึงจะชำระเงินได้ จัดเตรียมให้ได้ไหม?" }, a: { en: "Yes. Tell us which company documents and forms your finance team needs, and we prepare them.", th: "ได้ แจ้งให้เราทราบว่าฝ่ายการเงินของคุณต้องการเอกสารบริษัทและแบบฟอร์มใด แล้วเราจะจัดเตรียมให้" } },
     EVENT_TRAVEL,
     CONFIRMED,
   ],
@@ -164,7 +165,7 @@ export const CORPORATE: LandingConfig = {
 export const RESIDENCIES: LandingConfig = {
   page: {
     path: "/venues/residencies", name: { en: "DJ residencies for hotels, rooftops and restaurants", th: "ดีเจประจำสำหรับโรงแรม รูฟท็อป และร้านอาหาร" }, parents: [{ name: { en: "Venues", th: "สถานที่" }, path: "/venues" }], serviceType: "Resident DJ programme",
-    metaTitle: { en: "DJ residencies for hotels & rooftop bars — Bright Ears", th: "ดีเจประจำสำหรับโรงแรมและรูฟท็อปบาร์ — Bright Ears" },
+    metaTitle: { en: "DJ residencies for hotels & rooftops in Thailand — Bright Ears", th: "ดีเจประจำสำหรับโรงแรมและรูฟท็อปในประเทศไทย — Bright Ears" },
     metaDescription: { en: "How a DJ residency works for a hotel bar, rooftop or restaurant: choosing DJs, set lengths, the music brief, equipment, cover and feedback. From Bright Ears in Bangkok.", th: "ดีเจประจำสำหรับบาร์โรงแรม รูฟท็อป และร้านอาหารทำงานอย่างไร ตั้งแต่เลือกดีเจ ความยาวเซ็ต บรีฟดนตรี อุปกรณ์ ดีเจแทน ไปจนถึงความคิดเห็น โดย Bright Ears กรุงเทพฯ" },
   },
   eyebrow: { en: "FOR HOTEL BARS, ROOFTOPS & RESTAURANTS", th: "สำหรับบาร์โรงแรม รูฟท็อป และร้านอาหาร" },

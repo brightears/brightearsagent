@@ -9,6 +9,8 @@ vi.mock("@/lib/agency/roster", async original => ({ ...await original<typeof imp
 import type { Copy, LandingConfig } from "@/components/agency-landing-page";
 import { AgencyLandingPage } from "@/components/agency-landing-page";
 import { AgencyPriceRanges } from "@/components/agency-price-ranges";
+import { AgencyServicePage } from "@/components/agency-service-page";
+import { ACTS, NEW_YEARS_EVE } from "@/lib/agency/landing-pages";
 import { AgencySearchPage, searchPageMetadata } from "@/components/agency-search-page";
 import { generateMetadata as costMetadata } from "@/app/(marketing)/dj-cost-bangkok/page";
 import { inquirySchema } from "@/lib/agency/inquiry-contract";
@@ -89,8 +91,18 @@ describe("artists on buyer pages", () => {
       roster.mockResolvedValue(config.artistIds!.slice(1).map(artist));
       const { html } = await render(config, "en");
       expect(html).not.toContain(`Name of ${config.artistIds![0]}`);
-      expect(html.match(/Name of [\w-]+ <span/g)).toHaveLength(4);
+      expect(html.match(/<h3>Name of [\w-]+ <span/g)).toHaveLength(4);
     }
+  });
+
+  it("give the wedding page a live musician as hero, who is then left out of the row", async () => {
+    roster.mockResolvedValue(WEDDINGS.artistIds!.map(artist));
+    expect(WEDDINGS.heroFromRoster!.map(entry => entry.id)).toEqual(["yusa", "kozy-kui", "dj-sir-i-sax"]);
+    const { html } = await render(WEDDINGS, "en");
+    expect(html).toMatch(/<figcaption>.*?Name of yusa/);
+    expect(html).not.toContain("<h3>Name of yusa");
+    roster.mockResolvedValue(WEDDINGS.artistIds!.filter(id => id !== "yusa").map(artist));
+    expect((await render(WEDDINGS, "en")).html).toMatch(/<figcaption>.*?Name of kozy-kui/);
   });
 
   it("disappear as a section when the roster is unavailable", async () => {
@@ -115,6 +127,47 @@ describe("/dj-cost-bangkok before prices are approved", () => {
     const ranges = [{ booking: { en: "FIXTURE BOOKING", th: "x" }, range: { en: "FIXTURE RANGE", th: "x" }, includes: { en: "FIXTURE SCOPE", th: "x" } }];
     expect(renderToStaticMarkup(await AgencyPriceRanges({ ranges }))).toContain("FIXTURE RANGE");
     expect(djCostPageIsPublic(ranges)).toBe(true);
+  });
+});
+
+describe("the pages that existed before", () => {
+  const load = async () => Object.entries({
+    "/": await import("@/app/(marketing)/page"), "/venues": await import("@/app/(marketing)/venues/page"), "/events": await import("@/app/(marketing)/events/page"),
+    "/events/new-years-eve": await import("@/app/(marketing)/events/new-years-eve/page"), "/acts": await import("@/app/(marketing)/acts/page"), "/artists": await import("@/app/(marketing)/artists/page"),
+  });
+
+  it.each(locales)("say what we sell and where, and never Bangkok and Pattaya (%s)", async locale => {
+    vi.mocked(getRequestLocale).mockResolvedValue(locale);
+    const titles = [];
+    for (const [path, page] of await load()) {
+      const metadata = await page.generateMetadata();
+      titles.push(metadata.title);
+      expect(metadata.alternates?.canonical).toBe(path);
+      expect(String(metadata.title), path).toMatch(locale === "th" ? /(ดีเจ).*(ไทย|กรุงเทพฯ)/ : /DJ.*(Thailand|Bangkok)/);
+      expect(`${metadata.title} ${metadata.description}`, path).not.toMatch(/pattaya|พัทยา/i);
+      if (locale === "en") { expect(String(metadata.title).length).toBeLessThanOrEqual(66); expect(metadata.description!.length).toBeLessThanOrEqual(170); }
+    }
+    expect(new Set(titles).size).toBe(titles.length);
+  });
+
+  it.each(locales)("carry structured data that matches the visible text on /venues and /events (%s)", locale => {
+    for (const kind of ["venues", "events"] as const) {
+      const html = renderToStaticMarkup(<AgencyServicePage kind={kind} th={locale === "th"}/>);
+      const [, json] = html.match(/<script type="application\/ld\+json">(.*?)<\/script>/)!;
+      const visible = html.replace(json, "").replace(/&#x27;/g, "'").replace(/&amp;/g, "&");
+      const [service, , faq] = JSON.parse(json)["@graph"];
+      expect(visible).toContain(service.description);
+      expect(faq.mainEntity.length).toBeGreaterThan(2);
+      for (const item of faq.mainEntity) { expect(visible).toContain(item.name); expect(visible).toContain(item.acceptedAnswer.text); }
+      expect(visible).not.toMatch(/pattaya|พัทยา/i);
+    }
+  });
+
+  it("do the same on /acts", async () => {
+    const { jsonLd, html } = await render(ACTS, "en");
+    expect(html).toContain(jsonLd["@graph"][0].description);
+    for (const item of jsonLd["@graph"][2].mainEntity) expect(html).toContain(item.acceptedAnswer.text);
+    expect(JSON.stringify([ACTS, NEW_YEARS_EVE])).not.toMatch(/pattaya|พัทยา/i);
   });
 });
 

@@ -10,11 +10,14 @@ import { AgencyMotion } from "@/components/agency-motion";
 import { MotionToggle } from "@/components/motion-toggle";
 import styles from "./agency.module.css";
 import services from "./services.module.css";
-export const metadata: Metadata = {
- title: "Bright Ears — DJs, residencies & unforgettable nights",
- description: "Bangkok's independent DJ agency. Explore our artists, build your lineup and shape the music for your venue or event.",
+export async function generateMetadata(): Promise<Metadata> {
+ const th=(await getRequestLocale())==="th";
+ return {
+ title: th ? "เอเจนซีดีเจในกรุงเทพฯ สำหรับสถานที่และอีเวนต์ — Bright Ears" : "DJ agency in Bangkok for venues & events — Bright Ears",
+ description: th ? "Bright Ears เป็นเอเจนซีดีเจในกรุงเทพฯ เราจัดหาดีเจประจำ ดีเจสำหรับอีเวนต์ และดนตรีสด ให้โรงแรม รูฟท็อป ร้านอาหาร งานแต่งงาน และงานบริษัทในประเทศไทย" : "Bright Ears is a DJ agency based in Bangkok. We book resident DJs, event DJs and live acts for hotels, rooftops, restaurants, weddings and company events in Thailand.",
  alternates:{canonical:"/"},openGraph:{title:"Bright Ears — The night is yours.",description:"DJs. Residencies. Good company.",images:[]},twitter:{card:"summary",images:[]}
-};
+ };
+}
 const logos=[{name:"Nobu",file:"nobu.png",width:170},{name:"Marriott",file:"marriott.svg",width:135},{name:"Hilton",file:"hilton.png",width:95},{name:"Centara",file:"centara.png",width:145},{name:"Accor",file:"accor.png",width:100},{name:"Le Du Kaan",file:"ledukaan.svg",width:115},{name:"ABar",file:"abar.png",width:150}];
 export default async function HomePage({searchParams}:{searchParams:Promise<{artist?:string;artists?:string}>}){
  const [params,roster,locale]=await Promise.all([searchParams,getPublicArtists(),getRequestLocale()]);const th=locale==="th";const c=(en:string,thai:string)=>th?thai:en;

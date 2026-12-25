@@ -3,6 +3,7 @@ import Link from "next/link";
 import { AgencyBrief } from "@/components/agency-brief";
 import { AgencyClientStrip } from "@/components/agency-client-strip";
 import { AgencyMotion } from "@/components/agency-motion";
+import { jsonLdHtml, servicePageJsonLd } from "@/lib/marketing/site";
 import agency from "@/app/(marketing)/agency.module.css";
 import styles from "@/app/(marketing)/services.module.css";
 
@@ -17,6 +18,9 @@ export function AgencyServicePage({ kind, th }: { kind: ServiceKind; th: boolean
   const title = venue
     ? [c("Your room.", "สถานที่ของคุณ"), c("Its own rhythm.", "จังหวะที่เป็นคุณ")]
     : [c("Your event.", "งานของคุณ"), c("The right lineup.", "ดีเจที่ใช่")];
+  const intro = venue
+    ? c("Resident and guest DJs. A musical direction that fits. One team to bring your programme together in Thailand.", "ดีเจประจำและดีเจรับเชิญ แนวดนตรีที่เข้ากัน พร้อมทีมประสานโปรแกรมของคุณในประเทศไทย")
+    : c("DJs for company celebrations, receptions, launches and private events. Tell us what you have in mind. We’ll help shape the music around it.", "ดีเจสำหรับงานฉลองบริษัท งานเลี้ยงรับรอง งานเปิดตัว และงานส่วนตัว บอกภาพงานที่คุณต้องการ แล้วให้เราช่วยเลือกดนตรีที่เข้ากัน");
   const action = venue
     ? c("Discuss your venue programme", "คุยเรื่องโปรแกรมดนตรีของคุณ")
     : c("Request a lineup for your date", "สอบถามดีเจสำหรับวันงาน");
@@ -40,14 +44,21 @@ export function AgencyServicePage({ kind, th }: { kind: ServiceKind; th: boolean
     { q: c("How is the booking confirmed?", "ยืนยันการจองอย่างไร?"), a: c("An enquiry starts the conversation. The booking is confirmed after the artists, date, scope, fee and payment terms have been agreed with our team.", "การสอบถามเป็นจุดเริ่มต้นของการพูดคุย การจองจะยืนยันหลังจากตกลงศิลปิน วัน ขอบเขตงาน ค่าบริการ และเงื่อนไขชำระเงินกับทีมแล้ว") },
   ];
 
+  const jsonLd = servicePageJsonLd({
+    path: `/${kind}`,
+    name: venue ? c("Resident DJs and venue music programmes", "ดีเจประจำและโปรแกรมดนตรีสำหรับสถานที่") : c("Event DJs", "ดีเจสำหรับงานอีเวนต์"),
+    service: { type: venue ? "Resident DJ and venue music programme" : "Event DJ booking", description: intro },
+    parents: [],
+    questions,
+  });
+
   return <AgencyMotion><div className={styles.page} lang={th ? "th" : "en"}>
+    <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLdHtml(jsonLd) }}/>
     <section className={`${styles.hero} ${venue ? "" : styles.eventHero}`} aria-labelledby="service-title">
       <div className={styles.heroCopy}>
         <p className={styles.eyebrow}>{venue ? c("FOR HOTELS, ROOFTOPS & RESTAURANTS", "สำหรับโรงแรม รูฟท็อป และร้านอาหาร") : c("FOR EVENTS & THE PEOPLE WHO PLAN THEM", "สำหรับงานอีเวนต์และทีมผู้จัดงาน")}</p>
         <h1 id="service-title">{title[0]}<br/><em>{title[1]}</em></h1>
-        <p className={styles.intro}>{venue
-          ? c("Resident and guest DJs. A musical direction that fits. One team to bring your programme together in Bangkok and Pattaya.", "ดีเจประจำและดีเจรับเชิญ แนวดนตรีที่เข้ากัน พร้อมทีมประสานโปรแกรมของคุณในกรุงเทพฯ และพัทยา")
-          : c("DJs for company celebrations, receptions, launches and private events. Tell us what you have in mind. We’ll help shape the music around it.", "ดีเจสำหรับงานฉลองบริษัท งานเลี้ยงรับรอง งานเปิดตัว และงานส่วนตัว บอกภาพงานที่คุณต้องการ แล้วให้เราช่วยเลือกดนตรีที่เข้ากัน")}</p>
+        <p className={styles.intro}>{intro}</p>
         <div className={styles.actions}><a className={agency.primary} href="#brief">{action}<span aria-hidden>↗</span></a><Link className={agency.textLink} href="/artists">{c("Meet the roster", "รู้จักดีเจของเรา")} <span aria-hidden>↗</span></Link></div>
         <p className={styles.location}>{c("BRIGHT EARS / BANGKOK", "BRIGHT EARS / กรุงเทพฯ")}</p>
       </div>

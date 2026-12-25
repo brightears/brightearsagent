@@ -20,9 +20,13 @@ export async function searchPageMetadata(config: LandingConfig): Promise<Metadat
 
 /** Artists named in the config that the public roster still shows, four at most. */
 export async function AgencySearchPage({ config, children }: { config: LandingConfig; children?: ReactNode }) {
-  const { page, artistIds = [], questions, intro } = required(config);
-  const [locale, roster] = await Promise.all([getRequestLocale(), artistIds.length ? getPublicArtists() : []]);
-  const artists = artistIds.flatMap(id => roster.find(artist => artist.id === id) ?? []).slice(0, 4);
+  const { page, artistIds = [], heroFromRoster = [], questions, intro } = required(config);
+  const [locale, roster] = await Promise.all([getRequestLocale(), artistIds.length || heroFromRoster.length ? getPublicArtists() : []]);
+  const [rosterHero] = heroFromRoster.flatMap(({ id, position }) => {
+    const artist = roster.find(entry => entry.id === id);
+    return artist?.image ? [{ id, name: artist.name, image: artist.image, position }] : [];
+  });
+  const artists = artistIds.filter(id => id !== rosterHero?.id).flatMap(id => roster.find(artist => artist.id === id) ?? []).slice(0, 4);
   const jsonLd = servicePageJsonLd({
     path: page.path,
     name: page.name[locale],
@@ -32,6 +36,6 @@ export async function AgencySearchPage({ config, children }: { config: LandingCo
   });
   return <>
     <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLdHtml(jsonLd) }}/>
-    <AgencyLandingPage config={config} th={locale === "th"} artists={artists}>{children}</AgencyLandingPage>
+    <AgencyLandingPage config={config} th={locale === "th"} artists={artists} rosterHero={rosterHero}>{children}</AgencyLandingPage>
   </>;
 }

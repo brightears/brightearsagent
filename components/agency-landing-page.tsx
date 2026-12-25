@@ -22,6 +22,8 @@ export type LandingConfig = {
   detailsFirst?: boolean;
   checklist?: { heading: [Copy, Copy, Copy]; items: Copy[] };
   artistIds?: string[];
+  /** Hero from the public roster: the first one visible wins, else heroArtistId. Resolved by AgencySearchPage. */
+  heroFromRoster?: { id: string; position: string }[];
   /** Current, verified programmes only. Names and logos already public on the site. */
   evidence?: { heading: Copy; note: Copy; items: { name: string; place: Copy; logo?: { src: string; width: number; invert?: boolean } }[] };
   formats?: { heading: Copy; items: Copy[] };
@@ -31,9 +33,11 @@ export type LandingConfig = {
   brief: { occasion: Copy; source: InquirySource; venueType?: string; actType?: string; nightsPerWeek?: string; date?: string };
 };
 
-export function AgencyLandingPage({ config, th, artists = [], children }: { config: LandingConfig; th: boolean; artists?: AgencyArtist[]; children?: ReactNode }) {
+export type HeroPhoto = { id: string; name: string; image: string; position: string };
+
+export function AgencyLandingPage({ config, th, artists = [], rosterHero, children }: { config: LandingConfig; th: boolean; artists?: AgencyArtist[]; rosterHero?: HeroPhoto; children?: ReactNode }) {
   const t = (copy: Copy) => th ? copy.th : copy.en;
-  const hero = heroArtists.find(artist => artist.id === config.heroArtistId);
+  const hero: HeroPhoto | undefined = rosterHero ?? heroArtists.find(artist => artist.id === config.heroArtistId);
   const details = config.details && <section className={landing.acts} aria-labelledby="details-title">
     <header><p className={styles.eyebrow}>{t(config.details.heading[0])}</p><h2 id="details-title">{t(config.details.heading[1])}<br/><em>{t(config.details.heading[2])}</em></h2></header>
     <ul className={`${landing.actGrid} ${config.details.items.length === 4 ? landing.pairs : ""}`}>{config.details.items.map((item, i) => <li key={item.title.en} className={`${landing.actCard} ${landing.detailCard}`} data-reveal>
@@ -51,7 +55,7 @@ export function AgencyLandingPage({ config, th, artists = [], children }: { conf
         <p className={styles.location}>{th ? "BRIGHT EARS / กรุงเทพฯ" : "BRIGHT EARS / BANGKOK"}</p>
       </div>
       {hero ? <figure className={styles.heroPhoto}>
-        <Image src={hero.image} alt={hero.name} fill sizes="(max-width: 800px) 88vw, 46vw" preload style={{ objectPosition: hero.position }}/>
+        <Image src={hero.image} alt={hero.name} fill sizes="(max-width: 800px) 88vw, 46vw" preload unoptimized={hero.image.startsWith("https:") || hero.image.startsWith("/api/")} style={{ objectPosition: hero.position }}/>
         {config.stamp && <span className={styles.photoStamp} aria-hidden="true">{config.stamp}</span>}
         <figcaption><span>{th ? "ผู้คนเบื้องหลังเสียงดนตรี" : "THE PEOPLE BEHIND THE MUSIC"}</span><Link href={"/artists/" + encodeURIComponent(hero.id)}>{hero.name} <span aria-hidden>↗</span></Link></figcaption>
       </figure> : config.heroPanel && <ul className={landing.heroPanel} aria-label={th ? "รูปแบบการแสดง" : "Act formats"}>

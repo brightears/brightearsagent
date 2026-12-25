@@ -1,12 +1,15 @@
 import type { Metadata } from "next";
 import { AgencyServicePage } from "@/components/agency-service-page";
 import { getRequestLocale } from "@/lib/i18n/server";
+import { pageMeta } from "@/lib/marketing/site";
 
 export async function generateMetadata(): Promise<Metadata> {
   const th = (await getRequestLocale()) === "th";
   return {
-    title: th ? "ดีเจสำหรับอีเวนต์และทีมผู้จัดงาน — Bright Ears" : "Event DJs & music for event planners — Bright Ears",
-    description: th ? "ดีเจสำหรับงานบริษัท งานเลี้ยงรับรอง งานเปิดตัว และงานส่วนตัวในกรุงเทพฯ และพัทยา เลือกศิลปินและตกลงขอบเขตงานกับ Bright Ears" : "DJs for corporate events, receptions, launches and private celebrations in Bangkok and Pattaya. Artist supply for planners with a clearly agreed scope.",
+    ...pageMeta(
+      th ? "ดีเจสำหรับงานอีเวนต์ ปาร์ตี้ และงานเปิดตัวในประเทศไทย — Bright Ears" : "DJs for events, parties & launches in Thailand — Bright Ears",
+      th ? "จองดีเจสำหรับงานบริษัท งานเลี้ยงรับรอง งานเปิดตัว และปาร์ตี้ส่วนตัวในประเทศไทย เราตกลงศิลปิน เวลาแสดง และอุปกรณ์กับคุณหรือแพลนเนอร์ ทีมของเราอยู่ในกรุงเทพฯ" : "Book DJs for company events, receptions, launches and private parties in Thailand. We agree artists, set times and equipment with you or your planner. Based in Bangkok.",
+    ),
     alternates: { canonical: "/events" },
   };
 }
