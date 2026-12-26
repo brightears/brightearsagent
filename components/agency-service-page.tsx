@@ -4,6 +4,7 @@ import { AgencyBrief } from "@/components/agency-brief";
 import { AgencyClientStrip } from "@/components/agency-client-strip";
 import { AgencyMotion } from "@/components/agency-motion";
 import { jsonLdHtml, servicePageJsonLd } from "@/lib/marketing/site";
+import { localizedPath } from "@/lib/i18n/routing";
 import agency from "@/app/(marketing)/agency.module.css";
 import styles from "@/app/(marketing)/services.module.css";
 
@@ -12,6 +13,7 @@ type ServiceKind = "venues" | "events";
 export function AgencyServicePage({ kind, th }: { kind: ServiceKind; th: boolean }) {
   const venue = kind === "venues";
   const c = (en: string, thai: string) => th ? thai : en;
+  const l = (href: string) => localizedPath(href, th ? "th" : "en");
   const occasion = venue
     ? c("A regular venue programme", "โปรแกรมดนตรีประจำสถานที่")
     : c("A brand or corporate event", "งานแบรนด์หรือองค์กร");
@@ -45,6 +47,7 @@ export function AgencyServicePage({ kind, th }: { kind: ServiceKind; th: boolean
   ];
 
   const jsonLd = servicePageJsonLd({
+    locale: th ? "th" : "en",
     path: `/${kind}`,
     name: venue ? c("Resident DJs and venue music programmes", "ดีเจประจำและโปรแกรมดนตรีสำหรับสถานที่") : c("Event DJs", "ดีเจสำหรับงานอีเวนต์"),
     service: { type: venue ? "Resident DJ and venue music programme" : "Event DJ booking", description: intro },
@@ -59,13 +62,13 @@ export function AgencyServicePage({ kind, th }: { kind: ServiceKind; th: boolean
         <p className={styles.eyebrow}>{venue ? c("FOR HOTELS, ROOFTOPS & RESTAURANTS", "สำหรับโรงแรม รูฟท็อป และร้านอาหาร") : c("FOR EVENTS & THE PEOPLE WHO PLAN THEM", "สำหรับงานอีเวนต์และทีมผู้จัดงาน")}</p>
         <h1 id="service-title">{title[0]}<br/><em>{title[1]}</em></h1>
         <p className={styles.intro}>{intro}</p>
-        <div className={styles.actions}><a className={agency.primary} href="#brief">{action}<span aria-hidden>↗</span></a><Link className={agency.textLink} href="/artists">{c("Meet the roster", "รู้จักดีเจของเรา")} <span aria-hidden>↗</span></Link></div>
+        <div className={styles.actions}><a className={agency.primary} href="#brief">{action}<span aria-hidden>↗</span></a><Link className={agency.textLink} href={l("/artists")}>{c("Meet the roster", "รู้จักดีเจของเรา")} <span aria-hidden>↗</span></Link></div>
         <p className={styles.location}>{c("BRIGHT EARS / BANGKOK", "BRIGHT EARS / กรุงเทพฯ")}</p>
       </div>
       <figure className={styles.heroPhoto}>
         <Image src={venue ? "/agency/hero/dj-ufo.jpg" : "/agency/hero/dj-rabbitdisco.png"} alt={venue ? c("UFO performing at the decks", "UFO เล่นดนตรีที่บูธดีเจ") : "RabbitDisco"} fill sizes="(max-width: 800px) 88vw, 46vw" preload style={{objectPosition: venue ? "50% 48%" : "50% 35%"}}/>
         <span className={styles.photoStamp} aria-hidden="true">{venue ? "01 / RESIDENCIES" : "02 / OCCASIONS"}</span>
-        <figcaption><span>{c("THE PEOPLE BEHIND THE MUSIC", "ผู้คนเบื้องหลังเสียงดนตรี")}</span><Link href={venue ? "/artists/dj-ufo" : "/artists/dj-rabbitdisco"}>{venue ? "UFO" : "RabbitDisco"} <span aria-hidden>↗</span></Link></figcaption>
+        <figcaption><span>{c("THE PEOPLE BEHIND THE MUSIC", "ผู้คนเบื้องหลังเสียงดนตรี")}</span><Link href={l(venue ? "/artists/dj-ufo" : "/artists/dj-rabbitdisco")}>{venue ? "UFO" : "RabbitDisco"} <span aria-hidden>↗</span></Link></figcaption>
       </figure>
     </section>
 
@@ -85,12 +88,12 @@ export function AgencyServicePage({ kind, th }: { kind: ServiceKind; th: boolean
     </section>}
 
     <section className={styles.questions} aria-labelledby="questions-title"><div><p className={styles.eyebrow}>{c("BEFORE WE BEGIN", "ก่อนเริ่มงานด้วยกัน")}</p><h2 id="questions-title">{c("A few details.", "รายละเอียดที่ควรรู้")}</h2></div><div>{questions.map(({q, a}) => <details key={q}><summary>{q}<span aria-hidden="true">+</span></summary><p>{a}</p></details>)}</div></section>
-    <aside className={styles.otherService}><p>{venue ? c("Planning one special occasion?", "กำลังจัดงานพิเศษหนึ่งครั้ง?") : c("Looking for music week after week?", "ต้องการดนตรีสำหรับทุกสัปดาห์?")}</p><Link href={venue ? "/events" : "/venues"}>{venue ? c("Explore event music", "ดูบริการดนตรีสำหรับอีเวนต์") : c("Explore venue programmes", "ดูโปรแกรมดนตรีสำหรับสถานที่")} <span aria-hidden>↗</span></Link></aside>
+    <aside className={styles.otherService}><p>{venue ? c("Planning one special occasion?", "กำลังจัดงานพิเศษหนึ่งครั้ง?") : c("Looking for music week after week?", "ต้องการดนตรีสำหรับทุกสัปดาห์?")}</p><Link href={l(venue ? "/events" : "/venues")}>{venue ? c("Explore event music", "ดูบริการดนตรีสำหรับอีเวนต์") : c("Explore venue programmes", "ดูโปรแกรมดนตรีสำหรับสถานที่")} <span aria-hidden>↗</span></Link></aside>
     {venue
-      ? <aside className={styles.otherService}><p>{c("Want to know how a residency works, step by step?", "อยากรู้ว่าดีเจประจำเริ่มต้นและทำงานอย่างไร?")}</p><Link href="/venues/residencies">{c("DJ residencies", "ดีเจประจำ")} <span aria-hidden>↗</span></Link></aside>
-      : <aside className={styles.otherService}><p>{c("Planning a wedding or a company event?", "กำลังวางแผนงานแต่งงานหรืองานบริษัท?")}</p><span><Link href="/events/weddings">{c("Weddings", "งานแต่งงาน")} <span aria-hidden>↗</span></Link> <Link href="/events/corporate">{c("Corporate events", "งานบริษัท")} <span aria-hidden>↗</span></Link></span></aside>}
+      ? <aside className={styles.otherService}><p>{c("Want to know how a residency works, step by step?", "อยากรู้ว่าดีเจประจำเริ่มต้นและทำงานอย่างไร?")}</p><Link href={l("/venues/residencies")}>{c("DJ residencies", "ดีเจประจำ")} <span aria-hidden>↗</span></Link></aside>
+      : <aside className={styles.otherService}><p>{c("Planning a wedding or a company event?", "กำลังวางแผนงานแต่งงานหรืองานบริษัท?")}</p><span><Link href={l("/events/weddings")}>{c("Weddings", "งานแต่งงาน")} <span aria-hidden>↗</span></Link> <Link href={l("/events/corporate")}>{c("Corporate events", "งานบริษัท")} <span aria-hidden>↗</span></Link></span></aside>}
     {venue ? null
-      : <aside className={styles.otherService}><p>{c("Planning 31 December, or want live musicians?", "กำลังวางแผนคืนวันที่ 31 ธันวาคม หรืออยากได้นักดนตรีสด?")}</p><span><Link href="/events/new-years-eve">{c("New Year’s Eve", "คืนส่งท้ายปีเก่า")} <span aria-hidden>↗</span></Link> <Link href="/acts">{c("Live acts", "ดนตรีสด")} <span aria-hidden>↗</span></Link></span></aside>}
+      : <aside className={styles.otherService}><p>{c("Planning 31 December, or want live musicians?", "กำลังวางแผนคืนวันที่ 31 ธันวาคม หรืออยากได้นักดนตรีสด?")}</p><span><Link href={l("/events/new-years-eve")}>{c("New Year’s Eve", "คืนส่งท้ายปีเก่า")} <span aria-hidden>↗</span></Link> <Link href={l("/acts")}>{c("Live acts", "ดนตรีสด")} <span aria-hidden>↗</span></Link></span></aside>}
     <section id="brief" className={`${agency.briefSection} ${styles.brief}`}><AgencyBrief th={th} initialOccasion={occasion} source={kind}/></section>
   </div></AgencyMotion>;
 }

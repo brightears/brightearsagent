@@ -14,6 +14,19 @@ Bright Ears provides DJs for hotels, restaurants, rooftops, weddings, private ce
 - Artist catalogue: https://brightears.io/artists
 - Artist applications: https://brightears.io/join
 
+## Thai pages (ภาษาไทย)
+Every page above also has a Thai address, the same path under /th.
+- Homepage: https://brightears.io/th
+- For venues: https://brightears.io/th/venues
+- DJ residencies: https://brightears.io/th/venues/residencies
+- For events: https://brightears.io/th/events
+- Weddings: https://brightears.io/th/events/weddings
+- Corporate events: https://brightears.io/th/events/corporate
+- New Year's Eve: https://brightears.io/th/events/new-years-eve
+- Live musicians, singers and MCs: https://brightears.io/th/acts
+- Artist catalogue: https://brightears.io/th/artists
+- Artist applications: https://brightears.io/th/join
+
 ## Agency
 - Homepage: https://brightears.io/
 - Enquiry form: https://brightears.io/#brief
