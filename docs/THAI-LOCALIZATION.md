@@ -32,7 +32,7 @@ The visible `ไทย` / `EN` switch posts to the server action in `app/actions
 Since 26 December 2026 each public marketing page has its own Thai address, `/th/<same path>`, so search engines can index it. `lib/i18n/routing.ts` holds the page list and every address rule; `proxy.ts` applies them.
 
 - `/th/<page>` is rewritten to the existing route with the request header `x-be-url-locale: th`. There is no second set of page files. The proxy removes this header when a client sends it.
-- The unprefixed page stays English. A visitor who chose Thai (cookie), or has no cookie and a browser that lists Thai, is sent to the `/th` address with a temporary, uncached redirect. Only GET and HEAD requests are redirected.
+- The unprefixed page stays English. A visitor who chose Thai (cookie), or has no cookie and a browser that prefers Thai to English, is sent to the `/th` address with a temporary, uncached redirect. Only GET and HEAD requests are redirected.
 - Everything else (dashboard, sign-in, API, webhooks, OAuth callbacks, legal and older product pages) has no `/th` address, and its locale still comes from the cookie or browser.
 - `languageMeta()` in `lib/marketing/site.ts` writes the canonical and hreflang links. Internal links go through `localizedPath()`.
 - An artist page is announced as Thai only when the profile has a Thai biography. Without one, `/th/artists/<id>` still opens, its canonical is the English page, and it is left out of the sitemap and hreflang.
