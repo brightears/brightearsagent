@@ -9,6 +9,7 @@ import { sendMonthlyRoiReceipts } from "@/lib/reports/roi";
 import { huntQualityNeedsAttention } from "@/lib/reports/hunt-quality";
 import { reportError } from "@/lib/report-error";
 import { purgeExportedApplications } from "@/lib/agency/applications";
+import { purgeClips } from "@/lib/agency/clips";
 
 export const maxDuration = 300;
 
@@ -34,6 +35,9 @@ export async function GET(req: NextRequest) {
   // has stopped. Runs before the retired-assistant return; never blocks it.
   try { await purgeExportedApplications(); }
   catch { console.error(JSON.stringify({ kind: "agency_application_purge_failed", at: new Date().toISOString() })); }
+  // The DJs' raw clips: the same rule, and just as independent of the Mac.
+  try { await purgeClips(); }
+  catch { console.error(JSON.stringify({ kind: "agency_clips_purge_failed", at: new Date().toISOString() })); }
   if (ASSISTANT_RUNTIME_RETIRED) return NextResponse.json({status:"retired",workPerformed:false});
   const rows = await computeMargins();
   const flagged = rows.filter((r) => r.flagged);
