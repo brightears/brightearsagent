@@ -5,7 +5,7 @@ import {
   bangkokDate, CLIP_PART_BYTES, clipVisitSchema, MAX_CLIP_BYTES, MB, partBytes, partCount, sniffClipType, validPlayedOn,
 } from "@/lib/agency/clips-contract";
 import { clipStorageConfig } from "@/lib/agency/clips-storage";
-import { clipCodeValid, clipsReady } from "@/lib/agency/clips";
+import { CLIP_RETENTION_MS, clipCodeValid, clipsReady } from "@/lib/agency/clips";
 import { RETRY_WAITS, uploadClip, UploadError, type UploadDeps } from "@/lib/agency/clips-upload";
 import { ClipUploadForm } from "@/components/clip-upload-form";
 import robots from "@/app/robots";
@@ -141,6 +141,12 @@ describe("the page", () => {
   it("tells iPhone users, and only them, how to send the original", () => {
     expect(html("en")).not.toContain("Format to Current");
     expect(renderToStaticMarkup(<ClipUploadForm code="x" locale="en" iphone/>)).toContain("set Format to Current");
+  });
+  it("leads to the privacy section, which states the same retention", () => {
+    expect(html("en")).toContain('href="/privacy#dj-clips"');
+    const policy = readFileSync("app/(marketing)/privacy/page.tsx", "utf8");
+    expect(policy).toContain('id="dj-clips"');
+    expect(policy).toContain(`within ${CLIP_RETENTION_MS / 86_400_000} days`);
   });
   it("is not named in the menu, the sitemap or robots.txt, and tells search engines to stay out", () => {
     for (const file of ["app/(marketing)/layout.tsx", "app/sitemap.ts", "components/agency-menu.tsx"]) expect(readFileSync(file, "utf8")).not.toContain("clips");

@@ -219,7 +219,7 @@ export function ClipUploadForm({ code, locale, iphone = false }: { code: string;
       <label className={styles.consent} data-invalid={invalid("consent")}><input type="checkbox" checked={consent} onChange={event => { setConsent(event.target.checked); setBad(list => new Set([...list].filter(entry => entry !== "consent"))); }}/><span>{CLIP_CONSENT_TEXT[locale]}</span></label>
       <p className={styles.problem} role="alert">{problem}</p>
       <button type="submit" className={`${agency.primary} ${styles.send}`}>{busy ? c("One moment…", "สักครู่…") : c("Send", "ส่ง")}</button>
-      <small>{c("Use Wi-Fi if you can: one minute of video can be 400 MB. Only Bright Ears can open your files. We delete the online copy when we have saved them, after 30 days at the latest.", "แนะนำให้ใช้ Wi-Fi เพราะวิดีโอหนึ่งนาทีอาจมีขนาดถึง 400 MB มีเพียง Bright Ears ที่เปิดไฟล์ของคุณได้ เราจะลบไฟล์ออนไลน์เมื่อบันทึกไว้แล้ว และไม่เกิน 30 วัน")}</small>
+      <small>{c("Use Wi-Fi if you can: one minute of video can be 400 MB. Only Bright Ears can open your files. We delete the online copy when we have saved them, after 30 days at the latest.", "แนะนำให้ใช้ Wi-Fi เพราะวิดีโอหนึ่งนาทีอาจมีขนาดถึง 400 MB มีเพียง Bright Ears ที่เปิดไฟล์ของคุณได้ เราจะลบไฟล์ออนไลน์เมื่อบันทึกไว้แล้ว และไม่เกิน 30 วัน")} <a href="/privacy#dj-clips" target="_blank" rel="noopener">{c("Privacy", "ความเป็นส่วนตัว")}</a></small>
     </fieldset>
   </form>;
 }

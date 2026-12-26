@@ -14,6 +14,8 @@
 
 Raw clips can show guests' faces. The bucket is separate from the public photo bucket of `lib/uploads/r2.ts`; the code refuses to run if both names are the same. Never enable the bucket's public development URL or a custom domain. No page, sitemap, robots entry or API shows an upload. The network address is stored only as a hash and removed after the fetch.
 
+The privacy page has its own section, `/privacy#dj-clips`. Change it together with the limits, the retention or who works with the files.
+
 ## Limits
 
 | Limit | Value |
