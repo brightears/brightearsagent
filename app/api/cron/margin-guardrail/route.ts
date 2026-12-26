@@ -35,7 +35,8 @@ export async function GET(req: NextRequest) {
   // has stopped. Runs before the retired-assistant return; never blocks it.
   try { await purgeExportedApplications(); }
   catch { console.error(JSON.stringify({ kind: "agency_application_purge_failed", at: new Date().toISOString() })); }
-  // The DJs' raw clips: the same rule, and just as independent of the Mac.
+  // The DJs' raw clips: the same rule. No Render job calls this route since 9 September 2026;
+  // the daily call to /api/agency/applications/purge does the same work.
   try { await purgeClips(); }
   catch { console.error(JSON.stringify({ kind: "agency_clips_purge_failed", at: new Date().toISOString() })); }
   if (ASSISTANT_RUNTIME_RETIRED) return NextResponse.json({status:"retired",workPerformed:false});

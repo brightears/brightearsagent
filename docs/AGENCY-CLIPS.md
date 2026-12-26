@@ -27,7 +27,7 @@ The privacy page has its own section, `/privacy#dj-clips`. Change it together wi
 | Unfinished upload | dropped after a day; files of that visit that did arrive can be fetched |
 | Not fetched | deleted after 30 days, details too |
 
-The purge runs with the nightly cron (`/api/cron/margin-guardrail`), the fetch command and, at most once an hour, a new visit. A 30-day rule on the bucket is the backstop.
+The purge runs with the fetch command, with a new visit (at most once an hour) and with `POST /api/agency/applications/purge`, which the operating desk on the Mac calls once a day. The Render job for `/api/cron/margin-guardrail` was deleted on 9 September 2026, so nothing on Render starts the purge by itself. If the Mac is off, the 30-day rule on the bucket still deletes the files; the details in the database go with the next purge.
 
 ## Settings
 

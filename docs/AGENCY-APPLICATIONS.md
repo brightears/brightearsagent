@@ -33,7 +33,7 @@ Applications never enter `/api/agency/inquiries`, so the hourly Vinyl enquiry wo
 
 The route checks origin, content type, declared length, the rate limit, the open/closed gate (cached for one minute) and the concurrency slot before it reads any of the body.
 
-The purge runs from three places: the export script, the nightly Render cron (`/api/cron/margin-guardrail`, before its retired-assistant return) and, at most once an hour, the public upload route. Deletion therefore continues if the Mac-side export stops.
+The purge runs from two places: the export script, which the operating desk on the Mac starts once a day, and, at most once an hour, the public upload route. The Render job that called `/api/cron/margin-guardrail` was deleted on 9 September 2026. If the export stops, old applications are deleted only when the next application arrives.
 
 `proxy.ts` runs on `/api/*`, and Next buffers proxied request bodies only up to 10 MB (`proxyClientMaxBodySize`), so the body limit must stay under 10 MB.
 
