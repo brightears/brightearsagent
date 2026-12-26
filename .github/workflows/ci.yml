@@ -68,6 +68,8 @@ jobs:
         run: npx tsx tests/agency-applications.integration.ts
       - name: Verify catalogue profiles with the isolated database
         run: npx tsx tests/catalogue-profiles.integration.ts
+      - name: Verify the DJ clip uploads with the isolated database
+        run: npx tsx tests/agency-clips.integration.ts
       - run: npx tsc --noEmit
       - run: npm run lint
       - run: npm test

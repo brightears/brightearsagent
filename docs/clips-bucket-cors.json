@@ -1,0 +1,8 @@
+[
+  {
+    "AllowedOrigins": ["https://brightears.io"],
+    "AllowedMethods": ["PUT"],
+    "AllowedHeaders": ["Content-Type"],
+    "MaxAgeSeconds": 3600
+  }
+]
