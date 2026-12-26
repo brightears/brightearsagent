@@ -9,8 +9,9 @@ import {
 } from "@/lib/legal/company";
 
 export const metadata: Metadata = {
-  title: "Terms of Service — Bright Ears",
-  description: `The terms governing use of Bright Ears, the AI back office for performer businesses, contracted with ${LEGAL_ENTITY_NAME} in Thailand.`,
+  title: "Terms for performer assistant accounts | Bright Ears",
+  description:
+    "Terms for existing accounts of the Bright Ears performer assistant, which is closed to new accounts. DJ and live music bookings are agreed in a separate quotation.",
   robots: { index: true, follow: true },
 };
 
