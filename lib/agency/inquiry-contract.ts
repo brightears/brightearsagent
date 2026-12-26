@@ -6,7 +6,7 @@ export const inquirySchema = z.object({
   locale: z.enum(["en", "th"]),
   // Added sources and brief fields are optional extensions: the intake worker
   // relays `source` and `brief` as opaque JSON, and older cached forms omit them.
-  source: z.enum(["home", "venues", "events", "artist", "acts", "bangkok", "pattaya", "new-years-eve"]),
+  source: z.enum(["home", "venues", "events", "artist", "acts", "bangkok", "pattaya", "new-years-eve", "weddings", "corporate", "residencies", "dj-cost"]),
   website: text(200).optional().default(""),
   brief: z.object({
     occasion: text(100).min(1),

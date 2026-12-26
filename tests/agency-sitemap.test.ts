@@ -15,6 +15,9 @@ describe("agency sitemap", () => {
       "https://brightears.io",
       "https://brightears.io/venues",
       "https://brightears.io/events",
+      "https://brightears.io/events/weddings",
+      "https://brightears.io/events/corporate",
+      "https://brightears.io/venues/residencies",
       "https://brightears.io/events/new-years-eve",
       "https://brightears.io/acts",
       "https://brightears.io/artists",
@@ -31,7 +34,7 @@ describe("agency sitemap", () => {
   it("keeps public buying pages available when the roster is unavailable", async () => {
     roster.mockResolvedValue([]);
     const entries = await sitemap();
-    expect(entries).toHaveLength(8);
+    expect(entries).toHaveLength(11);
     expect(entries.every(entry => !entry.lastModified)).toBe(true);
   });
 });
