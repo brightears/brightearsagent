@@ -21,8 +21,8 @@ const SUCCESSORS: [oldPath: string, current: string][] = [
 ];
 
 /** Profiles we do not show now go to the catalogue, and only for as long as they are hidden. */
-const hiddenProfiles = (prefix: string): LegacyRedirect[] =>
-  presentation.hiddenArtistIds.map(id => ({ source: `${prefix}/entertainment/${id}`, destination: "/artists", permanent: false }));
+const hiddenProfiles = (prefix: string, catalogue = "/artists"): LegacyRedirect[] =>
+  presentation.hiddenArtistIds.map(id => ({ source: `${prefix}/entertainment/${id}`, destination: catalogue, permanent: false }));
 
 /** English and unprefixed old addresses. Permanent (308). */
 export const LEGACY_ENGLISH_REDIRECTS: LegacyRedirect[] = [
@@ -35,29 +35,13 @@ export const LEGACY_ENGLISH_REDIRECTS: LegacyRedirect[] = [
 ];
 
 /**
- * Old Thai addresses. Temporary (307) on purpose: Thai has no addresses of its
- * own yet, and draft PR #32 will serve /th/<page>. A browser that had stored a
- * permanent /th -> / redirect would then bounce between the two for a Thai
- * visitor. When /th pages go live, point these at /th/<page> and make them
- * permanent.
+ * Old Thai addresses go straight to the Thai page. /th and /th/events are not
+ * here: they are real pages again, and config redirects run before proxy.ts,
+ * so an entry for either would hide it.
  */
 export const LEGACY_THAI_REDIRECTS: LegacyRedirect[] = [
-  ...hiddenProfiles("/th"),
-  ...SUCCESSORS.map(([from, to]) => ({ source: `/th${from}`, destination: to, permanent: false })),
+  ...hiddenProfiles("/th", "/th/artists"),
+  ...SUCCESSORS.map(([from, to]) => ({ source: `/th${from}`, destination: `/th${to}`, permanent: true })),
 ];
 
-/**
- * DELETE WITH PR #32. These two addresses become real Thai pages there, and
- * next.config redirects run before proxy.ts, so leaving them in would hide the
- * pages. tests/agency-legacy-redirects.test.ts fails if both exist.
- */
-export const THAI_PLACEHOLDER_REDIRECTS: LegacyRedirect[] = [
-  { source: "/th", destination: "/", permanent: false },
-  { source: "/th/events", destination: "/events", permanent: false },
-];
-
-export const LEGACY_REDIRECTS: LegacyRedirect[] = [
-  ...LEGACY_ENGLISH_REDIRECTS,
-  ...LEGACY_THAI_REDIRECTS,
-  ...THAI_PLACEHOLDER_REDIRECTS,
-];
+export const LEGACY_REDIRECTS: LegacyRedirect[] = [...LEGACY_ENGLISH_REDIRECTS, ...LEGACY_THAI_REDIRECTS];

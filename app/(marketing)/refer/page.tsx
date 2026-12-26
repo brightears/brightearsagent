@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { localizedPath } from "@/lib/i18n/routing";
 import { getRequestLocale } from "@/lib/i18n/server";
+import { languageMeta } from "@/lib/marketing/site";
 import landing from "../landing.module.css";
 import join from "../join/join.module.css";
 import styles from "../services.module.css";
@@ -10,12 +12,12 @@ import refer from "./refer.module.css";
 // team/sales/referrals/programme.md). Vinyl answers DJs from the same terms, so
 // change them there first.
 export async function generateMetadata(): Promise<Metadata> {
-  const th = (await getRequestLocale()) === "th";
-  return {
+  const locale = await getRequestLocale();
+  const th = locale === "th";
+  return languageMeta({
     title: th ? "แนะนำร้านให้ Bright Ears รับ 5%" : "Refer a venue to Bright Ears and earn 5%",
     description: th ? "สำหรับดีเจและศิลปิน: แนะนำบาร์ โรงแรม หรือร้านอาหารให้ Bright Ears หากมีการจ้างงาน คุณรับ 5% ของค่าศิลปินในช่วง 6 เดือนแรก" : "For DJs and artists: introduce a bar, hotel or restaurant to Bright Ears. If they book us, you earn 5% of the artist fees for the first 6 months.",
-    alternates: { canonical: "/refer" },
-  };
+  }, "/refer", locale);
 }
 
 export default async function ReferPage() {
@@ -64,6 +66,6 @@ export default async function ReferPage() {
       <div><h2 id="refer-cta">{c("Know a venue?", "มีร้านในใจไหม")}</h2><p>{c("Send us the venue and the contact on LINE, or email info@brightears.io.", "ส่งชื่อร้านและช่องทางติดต่อมาทาง LINE หรืออีเมล info@brightears.io")}</p></div>
       <a href="https://page.line.me/944grjuq">{c("Message us on LINE", "ติดต่อเราทาง LINE")} <span aria-hidden>↗</span></a>
     </aside>
-    <p className={refer.alt}>{c("Not playing with us yet? ", "ยังไม่ได้ร่วมงานกับเรา? ")}<Link href="/join">{c("Join the catalogue", "สมัครเป็นศิลปิน")} ↗</Link></p>
+    <p className={refer.alt}>{c("Not playing with us yet? ", "ยังไม่ได้ร่วมงานกับเรา? ")}<Link href={localizedPath("/join", th ? "th" : "en")}>{c("Join the catalogue", "สมัครเป็นศิลปิน")} ↗</Link></p>
   </div>;
 }

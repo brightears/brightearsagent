@@ -1,8 +1,18 @@
 import type { AgencyArtist } from "@/lib/agency/roster";
 import type { ActTag } from "@/lib/agency/catalogue-tags";
+import { localizedPath } from "@/lib/i18n/routing";
 import { siteOrigin } from "@/lib/marketing/site";
 
 type Locale = "en" | "th";
+
+/**
+ * Whether we hold a biography written in Thai. Only then is /th/artists/<id> a
+ * Thai version of the profile. A catalogue profile without one repeats its
+ * English text in `bioTh`, so the letters decide, not the field.
+ */
+export function hasThaiBio(artist: Pick<AgencyArtist, "bioTh">): boolean {
+  return /[\u0E01-\u0E59]/.test(artist.bioTh);
+}
 
 /** What to call someone whose record holds only a filter tag, such as "Saxophone". */
 const ROLES: Record<ActTag, { en: string; th: string }> = {
@@ -48,7 +58,11 @@ export function artistSearchCopy(artist: AgencyArtist, locale: Locale): { title:
  */
 export function artistJsonLd(artist: AgencyArtist, locale: Locale, photo: string | null) {
   const origin = siteOrigin();
-  const url = `${origin}/artists/${encodeURIComponent(artist.id)}`;
+  const path = `/artists/${encodeURIComponent(artist.id)}`;
+  // Without a Thai biography the page names the English one as canonical, so its markup does too.
+  const addressLocale = locale === "th" && hasThaiBio(artist) ? "th" : "en";
+  const address = (href: string) => origin + localizedPath(href, addressLocale);
+  const url = address(path);
   const bio = locale === "th" ? artist.bioTh : artist.bio;
   const isMc = artist.actTags?.[0] === "mc";
   // Roster musicians list instruments in this field, which are not genres.
@@ -61,13 +75,15 @@ export function artistJsonLd(artist: AgencyArtist, locale: Locale, photo: string
         "@id": url,
         url,
         name: artist.name,
+        ...(addressLocale === "th" ? { inLanguage: "th" } : {}),
         publisher: { "@type": "Organization", "@id": `${origin}/#organization`, name: "Bright Ears", url: origin },
         mainEntity: {
           "@type": isMc ? "Person" : "MusicGroup",
-          "@id": `${url}#artist`,
+          // One artist, whichever language describes them.
+          "@id": `${origin}${path}#artist`,
           name: artist.name,
           url,
-          disambiguatingDescription: artist.actLabel?.[locale] ?? "DJ",
+          disambiguatingDescription: artist.actLabel?.[locale] ?? ROLES.dj[locale],
           ...(bio ? { description: bio } : {}),
           ...(photo ? { image: photo.startsWith("https:") ? photo : `${origin}${photo}` } : {}),
           ...(!isMc && genres.length ? { genre: genres } : {}),
@@ -77,8 +93,8 @@ export function artistJsonLd(artist: AgencyArtist, locale: Locale, photo: string
       {
         "@type": "BreadcrumbList",
         itemListElement: [
-          { name: "Bright Ears", item: origin },
-          { name: locale === "th" ? "ศิลปินทั้งหมด" : "All artists", item: `${origin}/artists` },
+          { name: "Bright Ears", item: addressLocale === "th" ? address("/") : origin },
+          { name: locale === "th" ? "ศิลปินทั้งหมด" : "All artists", item: address("/artists") },
           { name: artist.name, item: url },
         ].map((entry, i) => ({ "@type": "ListItem", position: i + 1, ...entry })),
       },

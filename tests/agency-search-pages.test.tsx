@@ -58,8 +58,9 @@ describe.each(pages)("buyer page: %s", (_name, config) => {
     expect(!!service).toBe(!!config.page!.serviceType);
     if (service) expect(html).toContain(service.description);
     const crumbs = jsonLd["@graph"].find((node: { "@type": string }) => node["@type"] === "BreadcrumbList").itemListElement;
-    expect(crumbs.at(-1).item).toMatch(new RegExp(`${config.page!.path}$`));
-    for (const parent of config.page!.parents) expect(html).toContain(`href="${parent.path}"`);
+    const prefix = locale === "th" ? "/th" : "";
+    expect(new URL(crumbs.at(-1).item).pathname).toBe(prefix + config.page!.path);
+    for (const parent of config.page!.parents) expect(html).toContain(`href="${prefix}${parent.path}"`);
     expect(JSON.stringify(jsonLd)).not.toMatch(/aggregateRating|review|priceRange|offers/i);
   });
 
@@ -142,7 +143,7 @@ describe("the pages that existed before", () => {
     for (const [path, page] of await load()) {
       const metadata = await page.generateMetadata();
       titles.push(metadata.title);
-      expect(metadata.alternates?.canonical).toBe(path);
+      expect(metadata.alternates?.canonical).toBe(locale === "en" ? path : path === "/" ? "/th" : `/th${path}`);
       expect(String(metadata.title), path).toMatch(locale === "th" ? /(ดีเจ).*(ไทย|กรุงเทพฯ)/ : /DJ.*(Thailand|Bangkok)/);
       expect(`${metadata.title} ${metadata.description}`, path).not.toMatch(/pattaya|พัทยา/i);
       if (locale === "en") { expect(String(metadata.title).length).toBeLessThanOrEqual(66); expect(metadata.description!.length).toBeLessThanOrEqual(170); }
