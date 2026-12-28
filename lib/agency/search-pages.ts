@@ -1,7 +1,7 @@
 import type { LandingConfig } from "@/components/agency-landing-page";
 
-// Pages for what buyers search: weddings, corporate events, residencies and DJ
-// costs. Rules for this copy:
+// Pages for what buyers search: weddings, corporate events, residencies,
+// saxophonists and DJ costs. Rules for this copy:
 // - Describe how we work. No client names, results, response times, artist
 //   availability or guarantees that the rest of the site does not already state.
 // - No price, range or rate anywhere until the owner approves one; see
@@ -91,6 +91,7 @@ export const WEDDINGS: LandingConfig = {
   ],
   other: [
     { text: { en: "Want to see every live format?", th: "อยากดูรูปแบบดนตรีสดทั้งหมด?" }, href: "/acts", link: { en: "Live acts", th: "ดนตรีสด" } },
+    { text: { en: "Thinking of a saxophonist?", th: "กำลังมองหานักแซกโซโฟน?" }, href: "/acts/saxophone", link: { en: "Saxophonists", th: "นักแซกโซโฟน" } },
     { text: { en: "Planning a company event instead?", th: "กำลังวางแผนงานบริษัทอยู่?" }, href: "/events/corporate", link: { en: "Corporate events", th: "งานบริษัท" } },
   ],
   brief: { occasion: { en: "A wedding", th: "งานแต่งงาน" }, source: "weddings", nightsPerWeek: "One-off event" },
@@ -303,4 +304,72 @@ export const DJ_COST: LandingConfig = {
 };
 
 /** Listed in the sitemap, in this order. The cost page joins once prices are approved. */
-export const SEARCH_PAGES = [WEDDINGS, CORPORATE, RESIDENCIES];
+// Two saxophonists, then DJs to pair with them. The copy does not say that they
+// have played together. What it says about each saxophonist is on their profile.
+export const SAXOPHONE: LandingConfig = {
+  page: {
+    path: "/acts/saxophone", name: { en: "Saxophonists for hire", th: "นักแซกโซโฟนสำหรับงานและโรงแรม" },
+    parents: [{ name: { en: "Live acts", th: "ดนตรีสด" }, path: "/acts" }], serviceType: "Saxophonist and DJ booking",
+    metaTitle: { en: "Saxophonist for hire in Bangkok, solo or with a DJ — Bright Ears", th: "จ้างนักแซกโซโฟน กรุงเทพฯ เล่นเดี่ยวหรือคู่กับดีเจ — Bright Ears" },
+    metaDescription: { en: "Book a saxophonist in Bangkok or elsewhere in Thailand for a wedding, hotel brunch or company event: solo, with a DJ, or one performer who does both.", th: "จองนักแซกโซโฟนในกรุงเทพฯ และทั่วประเทศไทย สำหรับงานแต่งงาน บรันช์ในโรงแรม และงานบริษัท เล่นเดี่ยว เล่นกับดีเจ หรือคนเดียวที่ทำทั้งสองอย่าง" },
+  },
+  eyebrow: { en: "FOR WEDDINGS, HOTELS & EVENTS", th: "สำหรับงานแต่งงาน โรงแรม และอีเวนต์" },
+  title: [{ en: "A saxophonist,", th: "นักแซกโซโฟน" }, { en: "with or without a DJ.", th: "เล่นเดี่ยวหรือคู่กับดีเจ" }],
+  intro: { en: "Book a saxophonist on their own, a saxophonist playing over a DJ, or one performer who does both. We are based in Bangkok and book artists across Thailand. The saxophonist and the DJ come in the same quotation.", th: "จองนักแซกโซโฟนเล่นเดี่ยว เล่นสดคู่กับดีเจ หรือศิลปินคนเดียวที่ทำทั้งสองอย่าง เราอยู่ในกรุงเทพฯ และจัดหาศิลปินทั่วประเทศไทย ทั้งนักแซกโซโฟนและดีเจอยู่ในใบเสนอราคาเดียวกัน" },
+  action: { en: "Ask about your date", th: "สอบถามสำหรับวันของคุณ" },
+  heroArtistId: "dj-scotty-b", stamp: "BRUNCH / COCKTAILS / PARTY",
+  heroFromRoster: [{ id: "kozy-kui", position: "50% 40%" }, { id: "dj-sir-i-sax", position: "50% 40%" }],
+  detailsFirst: true,
+  details: {
+    heading: [{ en: "THREE WAYS TO BOOK", th: "จองได้ 3 แบบ" }, { en: "Solo, with a DJ,", th: "เล่นเดี่ยว คู่กับดีเจ" }, { en: "or both in one.", th: "หรือครบในคนเดียว" }],
+    items: [
+      { title: { en: "Saxophone on its own", th: "แซกโซโฟนเดี่ยว" }, body: { en: "For a ceremony, a cocktail hour or dinner in a lounge, where people want to talk. If you would like accompaniment, tell us and we agree with the player what they perform to.", th: "เหมาะกับช่วงพิธี ค็อกเทล หรือมื้อค่ำในเลานจ์ที่แขกอยากคุยกัน หากต้องการดนตรีประกอบ แจ้งเราได้ เราจะตกลงกับนักดนตรีว่าจะเล่นคู่กับอะไร" } },
+      { title: { en: "Saxophone over a DJ", th: "แซกโซโฟนคู่กับดีเจ" }, body: { en: "The DJ plays the whole session and the saxophonist joins for the parts you choose. Sir i Sax works this way. He also plays flute, and bongos when a brunch needs more rhythm.", th: "ดีเจเล่นตลอดช่วงงาน และนักแซกโซโฟนเข้ามาเล่นในช่วงที่คุณเลือก Sir i Sax เล่นในรูปแบบนี้ เขาเล่นฟลุตด้วย และเล่นบองโกเมื่อบรันช์ต้องการจังหวะมากขึ้น" } },
+      { title: { en: "One performer, sax and DJ", th: "คนเดียว ทั้งแซกโซโฟนและดีเจ" }, body: { en: "Kozy Kui plays saxophone over his own DJ sets and brings a controller, microphones and a PA. That helps when the stage is small or the venue has no DJ equipment.", th: "Kozy Kui เล่นแซกโซโฟนสดบนเซ็ตดีเจของตัวเอง และนำคอนโทรลเลอร์ ไมโครโฟน และเครื่องเสียงมาเอง เหมาะเมื่อเวทีเล็กหรือสถานที่ไม่มีอุปกรณ์ดีเจ" } },
+    ],
+  },
+  formats: {
+    heading: { en: "Where it fits in the day", th: "ใช้ช่วงไหนของงานได้บ้าง" },
+    items: [
+      { en: "Wedding cocktails, then a DJ for the party", th: "ช่วงค็อกเทลงานแต่งงาน แล้วต่อด้วยดีเจในปาร์ตี้" },
+      { en: "Hotel brunch with a DJ", th: "บรันช์ในโรงแรมคู่กับดีเจ" },
+      { en: "Sunset on a rooftop", th: "ช่วงพระอาทิตย์ตกบนรูฟท็อป" },
+      { en: "Guest arrival at a launch or gala dinner", th: "ช่วงต้อนรับแขกในงานเปิดตัวหรือกาล่าดินเนอร์" },
+    ],
+  },
+  stepsHeading: [{ en: "FROM ENQUIRY TO SOUNDCHECK", th: "ตั้งแต่สอบถามจนถึงซาวด์เช็ก" }, { en: "How booking", th: "ขั้นตอน" }, { en: "works.", th: "การจอง" }],
+  steps: [
+    { title: { en: "Send the date, place and hours", th: "แจ้งวัน สถานที่ และเวลา" }, body: { en: "Say which part of the event the saxophone is for. If you already have a DJ, tell us who it is and what they play.", th: "บอกว่าอยากให้แซกโซโฟนเล่นช่วงไหนของงาน หากมีดีเจอยู่แล้ว แจ้งชื่อและแนวเพลงที่เล่น" } },
+    { title: { en: "We check who is free", th: "เราตรวจสอบคิว" }, body: { en: "We have fewer saxophonists than DJs, so ask early if the date is fixed. We name the performer in the quotation.", th: "เรามีนักแซกโซโฟนน้อยกว่าดีเจ หากกำหนดวันแล้วควรสอบถามแต่เนิ่น ๆ เราจะระบุชื่อศิลปินในใบเสนอราคา" } },
+    { title: { en: "Agree the set and the sound", th: "ตกลงช่วงเล่นและเครื่องเสียง" }, body: { en: "Playing times, breaks, volume, power and microphones are settled with you or the venue. The quotation says who brings what.", th: "เราตกลงเวลาเล่น ช่วงพัก ระดับเสียง ไฟฟ้า และไมโครโฟนกับคุณหรือสถานที่ ใบเสนอราคาจะระบุว่าใครเตรียมอะไร" } },
+    { title: { en: "Soundcheck before guests arrive", th: "ซาวด์เช็กก่อนแขกมาถึง" }, body: { en: "The saxophonist and the DJ check their levels together. On the day they take cues from the person you name.", th: "นักแซกโซโฟนและดีเจปรับระดับเสียงด้วยกัน ในวันงานจะรับคิวจากคนที่คุณแจ้งชื่อไว้" } },
+  ],
+  checklist: {
+    heading: [{ en: "WHAT TO TELL US", th: "ข้อมูลที่ควรแจ้ง" }, { en: "Seven things", th: "7 เรื่อง" }, { en: "for a clear quote.", th: "เพื่อใบเสนอราคาที่ชัดเจน" }],
+    items: [
+      { en: "The date and the venue", th: "วันและสถานที่" },
+      { en: "Indoors or outdoors, and whether the stage is covered", th: "ในร่มหรือกลางแจ้ง และเวทีมีหลังคาหรือไม่" },
+      { en: "When the saxophone should start and stop", th: "เวลาที่อยากให้แซกโซโฟนเริ่มและจบ" },
+      { en: "Whether you need a DJ too", th: "ต้องการดีเจด้วยหรือไม่" },
+      { en: "Speakers, mixer and microphones at the venue", th: "ลำโพง มิกเซอร์ และไมโครโฟนที่สถานที่มี" },
+      { en: "Whether the player should walk among the guests", th: "อยากให้นักดนตรีเดินเล่นท่ามกลางแขกหรือไม่" },
+      { en: "Songs you would like, and your budget", th: "เพลงที่อยากได้ และงบประมาณ" },
+    ],
+  },
+  artistIds: ["kozy-kui", "dj-sir-i-sax", "dj-benji", "dj-yui-truluv", "dj-mizuyo", "dj-krit"],
+  questions: [
+    { q: { en: "What does a saxophonist cost?", th: "จ้างนักแซกโซโฟนราคาเท่าไร?" }, a: { en: "It depends on the date, the playing time, the travel, the sound equipment and whether you book a DJ as well. Send us those and we quote for that scope.", th: "ขึ้นอยู่กับวันที่ เวลาเล่น การเดินทาง เครื่องเสียง และการจองดีเจร่วมด้วยหรือไม่ แจ้งข้อมูลเหล่านี้มา แล้วเราจะเสนอราคาตามขอบเขตงาน" } },
+    { q: { en: "Can a saxophonist join a DJ we have already booked?", th: "ให้นักแซกโซโฟนเล่นกับดีเจที่เราจองไว้แล้วได้ไหม?" }, a: { en: "Yes, if the DJ agrees. We need the DJ's contact, the style of music and the mixer they use, so both can plan the set and connect to the same sound system.", th: "ได้ หากดีเจตกลง เราต้องขอข้อมูลติดต่อของดีเจ แนวเพลง และมิกเซอร์ที่ใช้ เพื่อให้ทั้งสองคนวางแผนการเล่นและต่อเข้ากับเครื่องเสียงชุดเดียวกัน" } },
+    { q: { en: "Can the saxophonist walk around the room?", th: "นักแซกโซโฟนเดินเล่นรอบห้องได้ไหม?" }, a: { en: "Ask us before you book. It takes a wireless microphone that works with the venue's sound system, and enough space between the tables. We check both and tell you if it can be done.", th: "สอบถามเราก่อนจอง เพราะต้องมีไมโครโฟนไร้สายที่ใช้กับเครื่องเสียงของสถานที่ได้ และมีที่ว่างระหว่างโต๊ะพอ เราจะตรวจสอบทั้งสองเรื่องและแจ้งว่าทำได้หรือไม่" } },
+    { q: { en: "Can we ask for a particular song?", th: "ขอเพลงที่ต้องการได้ไหม?" }, a: { en: "Yes. Send the titles with your enquiry. The player confirms which ones they can perform and whether a new song needs time to prepare.", th: "ได้ ส่งชื่อเพลงมาพร้อมกับการสอบถาม นักดนตรีจะยืนยันว่าเล่นเพลงไหนได้ และเพลงใหม่ต้องใช้เวลาเตรียมหรือไม่" } },
+    EVENT_TRAVEL,
+    CONFIRMED,
+  ],
+  other: [
+    { text: { en: "Want percussion, violin or a singer?", th: "อยากได้เพอร์คัสชัน ไวโอลิน หรือนักร้อง?" }, href: "/acts", link: { en: "Live acts", th: "ดนตรีสด" } },
+    { text: { en: "Planning a wedding?", th: "กำลังวางแผนงานแต่งงาน?" }, href: "/events/weddings", link: { en: "Weddings", th: "งานแต่งงาน" } },
+  ],
+  brief: { occasion: { en: "", th: "" }, source: "acts", actType: "DJ with a live musician" },
+};
+
+export const SEARCH_PAGES = [WEDDINGS, CORPORATE, RESIDENCIES, SAXOPHONE];
