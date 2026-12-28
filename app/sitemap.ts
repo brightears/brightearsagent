@@ -1,6 +1,7 @@
 import type { MetadataRoute } from "next";
 import { appUrlLenient } from "@/lib/app-url";
 import { getPublicArtists } from "@/lib/agency/roster";
+import { DJ_COST_PATH, djCostPageIsPublic, SEARCH_PAGES } from "@/lib/agency/search-pages";
 
 export const revalidate = 300;
 
@@ -13,6 +14,8 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     { url: origin, changeFrequency: "monthly", priority: 1 },
     { url: `${origin}/venues`, changeFrequency: "monthly", priority: 0.9 },
     { url: `${origin}/events`, changeFrequency: "monthly", priority: 0.9 },
+    ...SEARCH_PAGES.map(({ page }) => ({ url: `${origin}${page!.path}`, changeFrequency: "monthly" as const, priority: 0.8 })),
+    ...(djCostPageIsPublic() ? [{ url: `${origin}${DJ_COST_PATH}`, changeFrequency: "monthly" as const, priority: 0.8 }] : []),
     { url: `${origin}/events/new-years-eve`, changeFrequency: "weekly", priority: 0.8 },
     { url: `${origin}/acts`, changeFrequency: "monthly", priority: 0.8 },
     { url: `${origin}/artists`, changeFrequency: "weekly", priority: 0.8 },

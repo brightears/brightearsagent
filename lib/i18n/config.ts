@@ -15,8 +15,9 @@ export function normalizeLocale(value: unknown): Locale {
 
 /**
  * Match the languages Bright Ears supports without adding a negotiation
- * dependency. Thai regional tags (th-TH, th-LA, etc.) all resolve to Thai;
- * everything else safely falls back to English.
+ * dependency. The first supported language in the visitor's order wins, so a
+ * browser set to English with Thai second gets English. Regional tags (th-TH,
+ * en-GB) count as their language; everything else falls back to English.
  */
 export function localeFromAcceptLanguage(header: string | null | undefined): Locale {
   if (!header) return DEFAULT_LOCALE;
@@ -33,9 +34,11 @@ export function localeFromAcceptLanguage(header: string | null | undefined): Loc
     .filter(({ quality }) => Number.isFinite(quality) && quality > 0)
     .sort((a, b) => b.quality - a.quality);
 
-  return preferences.some(({ tag }) => tag === "th" || tag.startsWith("th-"))
-    ? "th"
-    : DEFAULT_LOCALE;
+  for (const { tag } of preferences) {
+    const language = tag.split("-")[0];
+    if (isLocale(language)) return language;
+  }
+  return DEFAULT_LOCALE;
 }
 
 export function languageTag(locale: Locale): "en-US" | "th-TH" {

@@ -37,6 +37,26 @@
 .join a{display:inline-flex;gap:20px;align-items:center;background:#101214;color:#f2f0eb;min-height:50px;padding:14px 22px;font-size:.9375rem;white-space:nowrap}
 .join a:hover{background:#263b43}
 
+/* Buyer search pages (lib/agency/search-pages.ts) */
+.crumbs{margin:0 0 14px}
+.crumbs a{font-size:.875rem;color:#aebbc2;display:inline-flex;align-items:center;min-height:44px}
+.crumbs a:hover{color:var(--agency-cyan)}
+.actGrid.pairs{grid-template-columns:1fr 1fr}
+.actCard.detailCard{min-height:0}
+.checklist{margin-top:50px}
+.checklist ul{list-style:none;margin:0 0 22px;padding:0}
+.checklist li{border-bottom:1px solid var(--agency-line);padding:13px 0;font-size:1.0625rem;line-height:1.65;color:#d5dee2}
+.artists{padding-inline:5%}
+.artists a[href='/artists']{white-space:nowrap}
+.artists .artistsNote{font-size:1rem;line-height:1.75;color:#aebbc2;max-width:560px;margin:-12px 0 30px}
+.prices{padding:70px 5% 0}
+.prices h2{font-size:clamp(2.4rem,3.6vw,3.9rem);letter-spacing:-.045em;line-height:1.2;font-weight:500;margin-bottom:30px}
+.prices dl{margin:0}
+.prices dl>div{display:grid;grid-template-columns:1fr 1fr 1.4fr;gap:8px 30px;border-top:1px solid var(--agency-line);padding:20px 0;font-size:1.0625rem;line-height:1.7}
+.prices dt{font-weight:600}
+.prices dd{margin:0}
+.prices dd:last-child{color:#aebbc2}
+
 @media(max-width:1000px){.actGrid{grid-template-columns:1fr 1fr}}
-@media(max-width:800px){.evidence{grid-template-columns:minmax(0,1fr);padding:28px 6%;gap:24px}.acts{padding:65px 6% 30px}.join{margin-inline:6%;padding:32px 6%;grid-template-columns:minmax(0,1fr)}.heroPanel{padding:22px 20px}}
-@media(max-width:560px){.actGrid{grid-template-columns:minmax(0,1fr)}.actCard{min-height:0}.join a{white-space:normal}}
+@media(max-width:800px){.artists,.prices{padding-inline:6%}.prices dl>div{grid-template-columns:minmax(0,1fr)}.evidence{grid-template-columns:minmax(0,1fr);padding:28px 6%;gap:24px}.acts{padding:65px 6% 30px}.join{margin-inline:6%;padding:32px 6%;grid-template-columns:minmax(0,1fr)}.heroPanel{padding:22px 20px}}
+@media(max-width:560px){.actGrid,.actGrid.pairs{grid-template-columns:minmax(0,1fr)}.actCard{min-height:0}.join a{white-space:normal}}

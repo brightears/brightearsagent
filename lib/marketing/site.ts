@@ -57,9 +57,64 @@ export function organizationJsonLd() {
   return {
     "@context": "https://schema.org",
     "@type": "Organization",
+    "@id": `${siteOrigin()}/#organization`,
     name: "Bright Ears",
+    legalName: "Bright Ears Co., Ltd.",
     url: siteOrigin(),
     logo: `${siteOrigin()}/brand/logo.png`,
+    email: "info@brightears.io",
+    areaServed: { "@type": "Country", name: "Thailand" },
+    sameAs: ["https://instagram.com/brightearsgroup"],
+  };
+}
+
+/** Escaped for an inline <script type="application/ld+json">. */
+export function jsonLdHtml(value: unknown): string {
+  return JSON.stringify(value).replace(/</g, "\\u003c");
+}
+
+/**
+ * One buyer page as search engines and assistants should read it: the service,
+ * where the page sits, and the questions printed on it. Callers pass the same
+ * strings the page renders, so the markup cannot say more than the page does.
+ * Organization is used rather than LocalBusiness or EntertainmentBusiness:
+ * those describe premises customers visit, and we have none.
+ */
+export function servicePageJsonLd(input: {
+  path: string;
+  name: string;
+  /** Omit on a page that explains something instead of selling it. */
+  service?: { type: string; description: string };
+  parents: { name: string; path: string }[];
+  questions: { q: string; a: string }[];
+}) {
+  const origin = siteOrigin();
+  const absolute = (path: string) => (path === "/" ? origin : `${origin}${path}`);
+  const url = absolute(input.path);
+  return {
+    "@context": "https://schema.org",
+    "@graph": [
+      ...(input.service ? [{
+        "@type": "Service",
+        "@id": `${url}#service`,
+        name: input.name,
+        serviceType: input.service.type,
+        description: input.service.description,
+        url,
+        areaServed: { "@type": "Country", name: "Thailand" },
+        provider: { "@type": "Organization", "@id": `${origin}/#organization`, name: "Bright Ears", url: origin },
+      }] : []),
+      {
+        "@type": "BreadcrumbList",
+        itemListElement: [{ name: "Bright Ears", path: "/" }, ...input.parents, { name: input.name, path: input.path }]
+          .map((item, i) => ({ "@type": "ListItem", position: i + 1, name: item.name, item: absolute(item.path) })),
+      },
+      {
+        "@type": "FAQPage",
+        "@id": `${url}#questions`,
+        mainEntity: input.questions.map(({ q, a }) => ({ "@type": "Question", name: q, acceptedAnswer: { "@type": "Answer", text: a } })),
+      },
+    ],
   };
 }
 

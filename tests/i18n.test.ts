@@ -21,6 +21,12 @@ describe("locale selection", () => {
     expect(localeFromAcceptLanguage("th,en;q=0.8")).toBe("th");
   });
 
+  it("keeps English for a browser that lists Thai after English", () => {
+    expect(localeFromAcceptLanguage("en-US,en;q=0.9,th;q=0.8")).toBe("en");
+    expect(localeFromAcceptLanguage("en-GB,en-US;q=0.9,en;q=0.8,th-TH;q=0.7")).toBe("en");
+    expect(localeFromAcceptLanguage("de-DE,de;q=0.9,th;q=0.8,en;q=0.7")).toBe("th");
+  });
+
   it("falls back to English for missing or unsupported preferences", () => {
     expect(localeFromAcceptLanguage(null)).toBe(DEFAULT_LOCALE);
     expect(localeFromAcceptLanguage("de-DE,fr;q=0.8")).toBe("en");

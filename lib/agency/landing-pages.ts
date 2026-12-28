@@ -5,7 +5,7 @@ import type { LandingConfig } from "@/components/agency-landing-page";
 // and venue names the site already shows. No rates, contract terms or feedback.
 
 export const NEW_YEARS_EVE: LandingConfig = {
-  eyebrow: { en: "31 DECEMBER · BANGKOK & PATTAYA", th: "31 ธันวาคม · กรุงเทพฯ และพัทยา" },
+  eyebrow: { en: "31 DECEMBER · THAILAND", th: "31 ธันวาคม · ประเทศไทย" },
   title: [{ en: "New Year’s Eve,", th: "คืนส่งท้ายปีเก่า" }, { en: "planned before December.", th: "วางแผนให้พร้อมก่อนเดือนธันวาคม" }],
   intro: { en: "DJs, live musicians and MCs for hotel countdown parties, rooftop nights and private celebrations on 31 December. Send us the venue, the hours and the guest count, and we will confirm artist availability in a written quotation.", th: "ดีเจ นักดนตรีสด และพิธีกร สำหรับงานเคาต์ดาวน์ในโรงแรม ปาร์ตี้บนรูฟท็อป และงานฉลองส่วนตัวในคืนวันที่ 31 ธันวาคม แจ้งสถานที่ ช่วงเวลา และจำนวนแขกมาให้เรา แล้วเราจะยืนยันคิวศิลปินในใบเสนอราคาเป็นลายลักษณ์อักษร" },
   action: { en: "Ask about 31 December", th: "สอบถามสำหรับคืนวันที่ 31 ธันวาคม" },
@@ -37,9 +37,14 @@ export const NEW_YEARS_EVE: LandingConfig = {
 };
 
 export const ACTS: LandingConfig = {
+  page: {
+    path: "/acts", name: { en: "DJs, live musicians, singers and MCs", th: "ดีเจ นักดนตรีสด นักร้อง และพิธีกร" }, parents: [], serviceType: "Live music, DJ and MC booking",
+    metaTitle: { en: "Live musicians, singers, DJs & MCs in Thailand — Bright Ears", th: "นักดนตรีสด นักร้อง ดีเจ และพิธีกรในประเทศไทย — Bright Ears" },
+    metaDescription: { en: "Book a DJ with saxophone or percussion, a solo musician, a singer, an acoustic or jazz trio or an MC for hotels and events in Thailand, through one agency in Bangkok.", th: "จองดีเจร่วมกับแซกโซโฟนหรือเพอร์คัชชัน นักดนตรีเดี่ยว นักร้อง วงอะคูสติกหรือแจ๊ส และพิธีกร สำหรับโรงแรมและงานอีเวนต์ในประเทศไทย ผ่านเอเจนซีเดียวในกรุงเทพฯ" },
+  },
   eyebrow: { en: "DJS, LIVE MUSICIANS, SINGERS & MCS", th: "ดีเจ นักดนตรีสด นักร้อง และพิธีกร" },
   title: [{ en: "DJs and live acts,", th: "ดีเจและดนตรีสด" }, { en: "booked by one team.", th: "จองผ่านทีมเดียว" }],
-  intro: { en: "Alongside our DJs, we book live musicians, singers and MCs for hotel brunches, sunset sessions, dinners and events in Bangkok and Pattaya. Tell us the setting and we propose a format. The quotation names the performers.", th: "นอกจากดีเจ เรายังจัดหานักดนตรีสด นักร้อง และพิธีกร สำหรับบรันช์ในโรงแรม ช่วงพระอาทิตย์ตก มื้อค่ำ และงานอีเวนต์ในกรุงเทพฯ และพัทยา บอกเราว่างานเป็นแบบไหน แล้วเราจะเสนอรูปแบบที่เหมาะ ใบเสนอราคาจะระบุชื่อผู้แสดง" },
+  intro: { en: "Alongside our DJs, we book live musicians, singers and MCs for hotel brunches, sunset sessions, dinners and events in Thailand. Tell us the setting and we propose a format. The quotation names the performers.", th: "นอกจากดีเจ เรายังจัดหานักดนตรีสด นักร้อง และพิธีกร สำหรับบรันช์ในโรงแรม ช่วงพระอาทิตย์ตก มื้อค่ำ และงานอีเวนต์ในประเทศไทย บอกเราว่างานเป็นแบบไหน แล้วเราจะเสนอรูปแบบที่เหมาะ ใบเสนอราคาจะระบุชื่อผู้แสดง" },
   action: { en: "Ask about a live act", th: "สอบถามเรื่องดนตรีสด" },
   heroPanel: [
     { en: "DJ + saxophone", th: "ดีเจ + แซกโซโฟน" },

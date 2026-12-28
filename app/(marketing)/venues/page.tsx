@@ -1,12 +1,15 @@
 import type { Metadata } from "next";
 import { AgencyServicePage } from "@/components/agency-service-page";
 import { getRequestLocale } from "@/lib/i18n/server";
+import { pageMeta } from "@/lib/marketing/site";
 
 export async function generateMetadata(): Promise<Metadata> {
   const th = (await getRequestLocale()) === "th";
   return {
-    title: th ? "ดีเจและโปรแกรมดนตรีสำหรับสถานที่ — Bright Ears" : "Resident DJs & venue music programmes — Bright Ears",
-    description: th ? "ดีเจประจำและดีเจรับเชิญสำหรับโรงแรม รูฟท็อป และร้านอาหารในกรุงเทพฯ และพัทยา พร้อมวางแนวดนตรี ประสานตาราง และรับความคิดเห็นผ่าน LINE" : "Resident and guest DJs for hotels, rooftops and restaurants in Bangkok and Pattaya. Music direction, scheduling and feedback through one team.",
+    ...pageMeta(
+      th ? "ดีเจประจำสำหรับโรงแรม รูฟท็อป และบาร์ในกรุงเทพฯ — Bright Ears" : "Resident DJs for hotels, rooftops & bars in Bangkok — Bright Ears",
+      th ? "ดีเจประจำและดีเจรับเชิญสำหรับโรงแรม รูฟท็อป บาร์ และร้านอาหารในประเทศไทย เราวางแนวดนตรีร่วมกับคุณ ดูแลตาราง และจัดหาดีเจแทน ทีมของเราอยู่ในกรุงเทพฯ" : "Resident and guest DJs for hotels, rooftops, bars and restaurants in Thailand. We set the music direction with you, run the schedule and arrange cover. Based in Bangkok.",
+    ),
     alternates: { canonical: "/venues" },
   };
 }

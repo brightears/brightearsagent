@@ -1,4 +1,5 @@
 import type { NextConfig } from "next";
+import { LEGACY_REDIRECTS } from "./lib/agency/legacy-redirects";
 
 const nextConfig: NextConfig = {
   // @react-pdf/renderer pulls in native-ish deps (yoga wasm, fontkit) that must
@@ -20,13 +21,15 @@ const nextConfig: NextConfig = {
   // Clerk on the apex now — sending it off-domain is a self-inflicted auth
   // outage), /api/line/* (LINE does not follow redirects and cross-origin
   // strips the cron's Authorization header — fixed at the source instead), and
-  // the retired marketing URLs (a 404 is the honest signal; funnelling them to
-  // a SaaS homepage is the soft-404 pattern search engines penalise).
+  // retired marketing URLs without a successor page (a 404 is the honest
+  // signal). Those that do have one are in lib/agency/legacy-redirects.ts.
   async redirects() {
     const agency = "https://agency.brightears.io";
     return [
       { source: "/venue-portal/:path*", destination: `${agency}/venue-portal/:path*`, permanent: false },
       { source: "/:locale(en|th)/venue-portal/:path*", destination: `${agency}/:locale/venue-portal/:path*`, permanent: false },
+      { source: "/:locale(en|th)/dj-portal/:path*", destination: `${agency}/:locale/dj-portal/:path*`, permanent: false },
+      { source: "/:locale(en|th)/venue-onboarding/:path*", destination: `${agency}/:locale/venue-onboarding/:path*`, permanent: false },
       { source: "/venue-onboarding/:path*", destination: `${agency}/venue-onboarding/:path*`, permanent: false },
       { source: "/dj-portal/:path*", destination: `${agency}/dj-portal/:path*`, permanent: false },
       { source: "/liff/:path*", destination: `${agency}/liff/:path*`, permanent: false },
@@ -36,6 +39,7 @@ const nextConfig: NextConfig = {
       // city pages fold into /venues; old links and search results land there.
       { source: "/venues/bangkok", destination: "/venues", permanent: true },
       { source: "/venues/pattaya", destination: "/venues", permanent: true },
+      ...LEGACY_REDIRECTS,
       // www must follow the apex or the two hosts serve different applications.
       {
         source: "/:path*",

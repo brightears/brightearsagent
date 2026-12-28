@@ -7,12 +7,12 @@ import { ENQUIRY_ACT_OPTIONS, ENQUIRY_NIGHTS, ENQUIRY_VENUE_TYPES } from "@/lib/
 import styles from "@/app/(marketing)/agency.module.css";
 import formStyles from "./agency-brief.module.css";
 
-type Props = { th: boolean; initialArtist?: string; initialOccasion?: string; initialVenueType?: string; initialActType?: string; initialDate?: string; source?: InquirySource };
+type Props = { th: boolean; initialArtist?: string; initialOccasion?: string; initialVenueType?: string; initialActType?: string; initialNights?: string; initialDate?: string; source?: InquirySource };
 
-export function AgencyBrief({ th, initialArtist = "", initialOccasion = "", initialVenueType = "", initialActType = "", initialDate = "", source = "home" }: Props) {
+export function AgencyBrief({ th, initialArtist = "", initialOccasion = "", initialVenueType = "", initialActType = "", initialNights = "", initialDate = "", source = "home" }: Props) {
   const c = (en: string, thai: string) => th ? thai : en;
   const [brief, setBrief] = useState<MusicBrief>({
-    ...EMPTY_BRIEF, occasion: initialOccasion, venueType: initialVenueType, actType: initialActType, date: initialDate,
+    ...EMPTY_BRIEF, occasion: initialOccasion, venueType: initialVenueType, actType: initialActType, nightsPerWeek: initialNights, date: initialDate,
     details: initialArtist ? (th ? "ดีเจที่สนใจ: " : "Preferred DJ: ") + initialArtist : "",
   });
   const [submitting, setSubmitting] = useState(false);
@@ -112,7 +112,7 @@ export function AgencyBrief({ th, initialArtist = "", initialOccasion = "", init
         <div className={styles.formGrid}>
           <label>{c("What are you planning?", "คุณกำลังวางแผนอะไร?")}<select required value={brief.occasion} onChange={e => change("occasion", e.target.value)}>
             <option value="">{c("Choose an occasion", "เลือกรูปแบบงาน")}</option>
-            {[c("A regular venue programme", "โปรแกรมดนตรีประจำสถานที่"), c("A private celebration", "งานฉลองส่วนตัว"), c("A brand or corporate event", "งานแบรนด์หรือองค์กร"), c("A restaurant or venue opening", "เปิดร้านอาหารหรือสถานที่"), c("New Year’s Eve", "งานคืนส่งท้ายปีเก่า"), c("Something else", "รูปแบบอื่น")].map(value => <option key={value}>{value}</option>)}
+            {[c("A regular venue programme", "โปรแกรมดนตรีประจำสถานที่"), c("A wedding", "งานแต่งงาน"), c("A private celebration", "งานฉลองส่วนตัว"), c("A brand or corporate event", "งานแบรนด์หรือองค์กร"), c("A restaurant or venue opening", "เปิดร้านอาหารหรือสถานที่"), c("New Year’s Eve", "งานคืนส่งท้ายปีเก่า"), c("Something else", "รูปแบบอื่น")].map(value => <option key={value}>{value}</option>)}
           </select></label>
           {choice("venueType", c("Type of venue", "ประเภทสถานที่"), c("Choose a venue type", "เลือกประเภทสถานที่"), ENQUIRY_VENUE_TYPES)}
           {input({ key: "venue", label: c("Venue & city", "สถานที่และเมือง"), placeholder: c("e.g. Rooftop bar, Bangkok", "เช่น รูฟท็อปบาร์ กรุงเทพฯ"), required: true, max: 100 })}
