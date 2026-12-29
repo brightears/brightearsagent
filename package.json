@@ -19,6 +19,7 @@
     "postinstall": "prisma generate",
     "test": "vitest run",
     "test:watch": "vitest",
+    "page-dates": "tsx scripts/page-dates.ts",
     "eval:drafts": "tsx scripts/eval-drafts.ts",
     "eval:venue-pitches": "tsx scripts/eval-venue-pitches.ts",
     "eval:journeys": "tsx scripts/eval-journeys.ts",
