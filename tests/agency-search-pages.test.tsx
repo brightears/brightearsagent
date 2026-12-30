@@ -15,7 +15,7 @@ import { AgencySearchPage, searchPageMetadata } from "@/components/agency-search
 import { generateMetadata as costMetadata } from "@/app/(marketing)/dj-cost-bangkok/page";
 import { inquirySchema } from "@/lib/agency/inquiry-contract";
 import { ENQUIRY_ACT_OPTIONS, ENQUIRY_NIGHTS } from "@/lib/agency/acts";
-import { APPROVED_PRICE_RANGES, CORPORATE, DJ_COST, djCostPageIsPublic, PRICE_NOTE, PRIVATE_PARTIES, RESIDENCIES, SAXOPHONE, SEARCH_PAGES, WEDDINGS } from "@/lib/agency/search-pages";
+import { APPROVED_PRICE_RANGES, CORPORATE, DJ_COST, djCostPageIsPublic, PRIVATE_PARTIES, RESIDENCIES, SAXOPHONE, SEARCH_PAGES, WEDDINGS } from "@/lib/agency/search-pages";
 import presentation from "@/lib/agency/roster-presentation.json";
 import { getRequestLocale } from "@/lib/i18n/server";
 
@@ -118,31 +118,23 @@ describe("artists on buyer pages", () => {
   });
 });
 
-describe("/dj-cost-bangkok with the ranges the owner approved on 30 December 2026", () => {
-  it("shows those figures, before VAT, and nothing else", async () => {
-    expect(APPROVED_PRICE_RANGES.map(item => item.range.en)).toEqual(["THB 1,250 to 2,500 an hour, before VAT", "THB 8,000 to 20,000, before VAT"]);
-    const figures = (text: string) => text.match(/\d+,\d{3}/g);
-    for (const item of APPROVED_PRICE_RANGES) for (const copy of [item.range, item.includes]) expect(figures(copy.th)).toEqual(figures(copy.en));
-    for (const locale of locales) {
-      vi.mocked(getRequestLocale).mockResolvedValue(locale);
-      const html = renderToStaticMarkup(await AgencyPriceRanges({ ranges: APPROVED_PRICE_RANGES })).replace(/&#x27;/g, "'");
-      for (const item of APPROVED_PRICE_RANGES) for (const copy of [item.booking, item.range, item.includes]) expect(html).toContain(copy[locale]);
-      expect(html).toContain(PRICE_NOTE[locale]);
+describe("/dj-cost-bangkok before prices are approved", () => {
+  it("is noindex, shows no price block and is linked from nowhere", async () => {
+    expect(APPROVED_PRICE_RANGES).toEqual([]);
+    expect(djCostPageIsPublic()).toBe(false);
+    expect((await costMetadata()).robots).toEqual({ index: false, follow: true });
+    expect(await AgencyPriceRanges({ ranges: APPROVED_PRICE_RANGES })).toBeNull();
+    for (const file of ["public/llms.txt", "app/(marketing)/layout.tsx", "app/(marketing)/page.tsx", "components/agency-service-page.tsx"]) {
+      expect(readFileSync(file, "utf8"), file).not.toContain("dj-cost");
     }
+    expect(JSON.stringify(SEARCH_PAGES)).not.toContain("/dj-cost");
   });
 
-  it("can be indexed and is linked where buyers ask about cost", async () => {
-    expect(djCostPageIsPublic()).toBe(true);
-    expect((await costMetadata()).robots).toBeUndefined();
-    for (const file of ["public/llms.txt", "app/(marketing)/page.tsx", "components/agency-service-page.tsx"]) expect(readFileSync(file, "utf8"), file).toContain("/dj-cost-bangkok");
-    for (const config of [CORPORATE, PRIVATE_PARTIES, RESIDENCIES]) expect((await render(config, "en")).html).toContain('href="/dj-cost-bangkok"');
-    // Weddings and saxophonists are quoted individually.
-    for (const config of [WEDDINGS, SAXOPHONE]) expect((await render(config, "en")).html).not.toContain("/dj-cost-bangkok");
-  });
-
-  it("leaves search engines and shows no table if the ranges are withdrawn", async () => {
-    expect(djCostPageIsPublic([])).toBe(false);
-    expect(await AgencyPriceRanges({ ranges: [] })).toBeNull();
+  it("shows approved ranges when there are some", async () => {
+    vi.mocked(getRequestLocale).mockResolvedValue("en");
+    const ranges = [{ booking: { en: "FIXTURE BOOKING", th: "x" }, range: { en: "FIXTURE RANGE", th: "x" }, includes: { en: "FIXTURE SCOPE", th: "x" } }];
+    expect(renderToStaticMarkup(await AgencyPriceRanges({ ranges }))).toContain("FIXTURE RANGE");
+    expect(djCostPageIsPublic(ranges)).toBe(true);
   });
 });
 

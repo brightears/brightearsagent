@@ -91,7 +91,6 @@ export function AgencyServicePage({ kind, th }: { kind: ServiceKind; th: boolean
       : <aside className={styles.otherService}><p>{c("Planning a wedding, a company event or a private party?", "กำลังวางแผนงานแต่งงาน งานบริษัท หรือปาร์ตี้ส่วนตัว?")}</p><span><Link href="/events/weddings">{c("Weddings", "งานแต่งงาน")} <span aria-hidden>↗</span></Link> <Link href="/events/corporate">{c("Corporate events", "งานบริษัท")} <span aria-hidden>↗</span></Link> <Link href="/events/private-parties">{c("Private parties", "ปาร์ตี้ส่วนตัว")} <span aria-hidden>↗</span></Link></span></aside>}
     {venue ? null
       : <aside className={styles.otherService}><p>{c("Planning 31 December, or want live musicians?", "กำลังวางแผนคืนวันที่ 31 ธันวาคม หรืออยากได้นักดนตรีสด?")}</p><span><Link href="/events/new-years-eve">{c("New Year’s Eve", "คืนส่งท้ายปีเก่า")} <span aria-hidden>↗</span></Link> <Link href="/acts">{c("Live acts", "ดนตรีสด")} <span aria-hidden>↗</span></Link></span></aside>}
-    <aside className={styles.otherService}><p>{c("Want an idea of the price first?", "อยากทราบช่วงราคาก่อนไหม?")}</p><Link href="/dj-cost-bangkok">{c("DJ prices in Bangkok", "ราคาดีเจในกรุงเทพฯ")} <span aria-hidden>↗</span></Link></aside>
     <section id="brief" className={`${agency.briefSection} ${styles.brief}`}><AgencyBrief th={th} initialOccasion={occasion} source={kind}/></section>
   </div></AgencyMotion>;
 }

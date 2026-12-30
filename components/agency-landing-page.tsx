@@ -28,7 +28,7 @@ export type LandingConfig = {
   evidence?: { heading: Copy; note: Copy; items: { name: string; place: Copy; logo?: { src: string; width: number; invert?: boolean } }[] };
   formats?: { heading: Copy; items: Copy[] };
   stepsHeading: [Copy, Copy, Copy]; steps: { title: Copy; body: Copy }[];
-  questions: { q: Copy; a: Copy; link?: { href: string; text: Copy } }[];
+  questions: { q: Copy; a: Copy }[];
   other: { text: Copy; href: string; link: Copy }[];
   brief: { occasion: Copy; source: InquirySource; venueType?: string; actType?: string; nightsPerWeek?: string; date?: string };
 };
@@ -97,7 +97,7 @@ export function AgencyLandingPage({ config, th, artists = [], rosterHero, childr
       <div className={agency.relatedGrid}>{artists.map(artist => <Link href={`/artists/${encodeURIComponent(artist.id)}`} key={artist.id}><div>{artist.image && <Image src={artist.image} alt={artist.name} fill sizes="(max-width: 600px) 44vw, 22vw" unoptimized={artist.image.startsWith("https:") || artist.image.startsWith("/api/")} style={artist.id === "dj-yui-truluv" ? { objectPosition: "50% 10%" } : undefined}/>}</div><h3>{artist.name} <span aria-hidden>↗</span></h3><p>{[artist.actLabel ? t(artist.actLabel) : th ? "ดีเจ" : "DJ", ...artist.genres.filter(genre => genre !== artist.actLabel?.en).slice(0, 2)].join(" / ")}</p></Link>)}</div>
     </section>}
 
-    <section className={styles.questions} aria-labelledby="questions-title"><div><p className={styles.eyebrow}>{th ? "ก่อนเริ่มงานด้วยกัน" : "BEFORE WE BEGIN"}</p><h2 id="questions-title">{th ? "รายละเอียดที่ควรรู้" : "A few details."}</h2></div><div>{config.questions.map(({ q, a, link }) => <details key={q.en}><summary>{t(q)}<span aria-hidden="true">+</span></summary><p>{t(a)}{link && <> <Link className={landing.answerLink} href={link.href}>{t(link.text)}</Link></>}</p></details>)}</div></section>
+    <section className={styles.questions} aria-labelledby="questions-title"><div><p className={styles.eyebrow}>{th ? "ก่อนเริ่มงานด้วยกัน" : "BEFORE WE BEGIN"}</p><h2 id="questions-title">{th ? "รายละเอียดที่ควรรู้" : "A few details."}</h2></div><div>{config.questions.map(({ q, a }) => <details key={q.en}><summary>{t(q)}<span aria-hidden="true">+</span></summary><p>{t(a)}</p></details>)}</div></section>
     {config.other.map(item => <aside key={item.href} className={styles.otherService}><p>{t(item.text)}</p><Link href={item.href}>{t(item.link)} <span aria-hidden>↗</span></Link></aside>)}
     <section id="brief" className={`${agency.briefSection} ${styles.brief}`}><AgencyBrief key={config.brief.actType ?? ""} th={th} initialOccasion={t(config.brief.occasion)} initialVenueType={config.brief.venueType} initialActType={config.brief.actType} initialNights={config.brief.nightsPerWeek} initialDate={config.brief.date} source={config.brief.source}/></section>
   </div></AgencyMotion>;

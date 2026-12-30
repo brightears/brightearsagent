@@ -56,8 +56,6 @@
 .prices dt{font-weight:600}
 .prices dd{margin:0}
 .prices dd:last-child{color:#aebbc2}
-.prices>p{border-top:1px solid var(--agency-line);margin:0;padding:20px max(0px,calc(100% - 820px)) 0 0;font-size:1rem;line-height:1.75;color:#aebbc2}
-.answerLink{color:var(--agency-cyan);text-decoration:underline;text-underline-offset:4px}
 
 @media(max-width:1000px){.actGrid{grid-template-columns:1fr 1fr}}
 @media(max-width:800px){.artists,.prices{padding-inline:6%}.prices dl>div{grid-template-columns:minmax(0,1fr)}.evidence{grid-template-columns:minmax(0,1fr);padding:28px 6%;gap:24px}.acts{padding:65px 6% 30px}.join{margin-inline:6%;padding:32px 6%;grid-template-columns:minmax(0,1fr)}.heroPanel{padding:22px 20px}}
