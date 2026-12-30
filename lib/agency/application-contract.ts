@@ -56,14 +56,8 @@ export const NIGHTS = options({
   mon: { en: "Mon", th: "จ." }, tue: { en: "Tue", th: "อ." }, wed: { en: "Wed", th: "พ." }, thu: { en: "Thu", th: "พฤ." },
   fri: { en: "Fri", th: "ศ." }, sat: { en: "Sat", th: "ส." }, sun: { en: "Sun", th: "อา." }, daytime_weekends: { en: "Weekend daytime", th: "กลางวันเสาร์–อาทิตย์" },
 });
-export const FEES = options({
-  under_1000: { en: "Under THB 1,000", th: "ต่ำกว่า 1,000 บาท" }, "1000_1500": { en: "THB 1,000–1,500", th: "1,000–1,500 บาท" },
-  "1500_2500": { en: "THB 1,500–2,500", th: "1,500–2,500 บาท" }, "2500_4000": { en: "THB 2,500–4,000", th: "2,500–4,000 บาท" },
-  "4000_6000": { en: "THB 4,000–6,000", th: "4,000–6,000 บาท" }, over_6000: { en: "Over THB 6,000", th: "มากกว่า 6,000 บาท" },
-  per_event_quote: { en: "I quote per event", th: "เสนอราคาแยกตามแต่ละงาน" },
-});
-/** Hourly bands for a regular residency night: the same bands, without "I quote per event". */
-export const RESIDENCY_FEES = Object.fromEntries(Object.entries(FEES).filter(([key]) => key !== "per_event_quote")) as Omit<typeof FEES, "per_event_quote">;
+/** Stored instead of an amount when the artist ticks the box for one-off events. */
+export const QUOTE_PER_EVENT = "per_event_quote";
 export const RIGHT_TO_WORK = options({
   thai_national: { en: "Thai national", th: "สัญชาติไทย" }, foreigner_with_work_permit: { en: "Foreigner with a work permit", th: "ชาวต่างชาติที่มีใบอนุญาตทำงาน" },
   foreigner_no_work_permit: { en: "Foreigner without a work permit", th: "ชาวต่างชาติที่ยังไม่มีใบอนุญาตทำงาน" }, prefer_to_discuss: { en: "I’d rather discuss it", th: "ขอคุยรายละเอียดภายหลัง" },
@@ -125,7 +119,7 @@ function httpsUrl(domains?: string[]) {
   }, "invalid_url");
 }
 
-export const FREE_TEXT_FIELDS = ["act_name", "contact_name", "instrument_or_role", "genres_other", "venues_played", "bio", "photo_credit", "line_id", "referred_by"] as const;
+export const FREE_TEXT_FIELDS = ["act_name", "contact_name", "instrument_or_role", "genres_other", "venues_played", "bio", "photo_credit", "residency_fee_per_hour_thb", "event_fee_per_hour_thb", "line_id", "referred_by"] as const;
 
 export const applicationFieldsSchema = z.object({
   act_name: text(80).min(2),
@@ -154,11 +148,14 @@ export const applicationFieldsSchema = z.object({
   photo_credit: text(80).default(""),
   available_nights: many(NIGHTS, 8),
   earliest_start: text(10).default(""),
-  // Requested fees, per hour for the whole act, in THB. Private: never on a public profile.
-  residency_fee_per_hour_thb: optionalEnum(RESIDENCY_FEES),
-  event_fee_per_hour_thb: optionalEnum(FEES),
+  // Requested fees, per hour for the whole act, in THB, exactly as typed. Private: never on a public profile.
+  // Until 30 Dec 2026 the form offered brackets, so older applications hold values such as "low_high".
+  // The brackets are gone because they showed artists what others charge. Put no amounts in this file:
+  // it is sent to the browser.
+  residency_fee_per_hour_thb: text(40).refine(value => value !== QUOTE_PER_EVENT).default(""),
+  event_fee_per_hour_thb: text(40).default(""),
   // Single fee field used before 13 Nov 2026; still accepted so older pages can submit.
-  expected_fee_per_hour_thb: optionalEnum(FEES),
+  expected_fee_per_hour_thb: text(40).default(""),
   right_to_work: optionalEnum(RIGHT_TO_WORK),
   email: z.union([z.email().max(150), z.literal("")]).default("").transform(value => value.trim().toLowerCase()),
   line_id: text(40).default(""),

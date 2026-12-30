@@ -3,8 +3,8 @@
 import { Fragment, useRef, useState, type FormEvent, type ReactNode } from "react";
 import { ACT_TYPE_LABELS } from "@/lib/agency/acts";
 import {
-  ACT_TYPES, CHANNELS, CITIES, EQUIPMENT, FEES, FREE_TEXT_FIELDS, RESIDENCY_FEES, GENRES, HEARD_FROM, LANGUAGES, NIGHTS,
-  RIGHT_TO_WORK, SET_LENGTHS, SETTINGS, TRAVEL, YEARS, applicationFieldsSchema, applicationIssues, containsThaiIdNumber,
+  ACT_TYPES, CHANNELS, CITIES, EQUIPMENT, FREE_TEXT_FIELDS, GENRES, HEARD_FROM, LANGUAGES, NIGHTS,
+  QUOTE_PER_EVENT, RIGHT_TO_WORK, SET_LENGTHS, SETTINGS, TRAVEL, YEARS, applicationFieldsSchema, applicationIssues, containsThaiIdNumber,
 } from "@/lib/agency/application-contract";
 import { preparePhoto } from "@/lib/agency/photo-resize";
 import { LISTING_CONSENT_TEXT, PUBLISHING_SENTENCE } from "@/lib/agency/listing-consent";
@@ -146,6 +146,10 @@ export function ArtistApplicationForm({ th }: { th: boolean }) {
     <label key={key} className={wide ? styles.wide : undefined} data-invalid={invalid(key) || undefined}>{label}{hint && <small>{hint}</small>}{input}{idNote(key)}</label>;
   const text = (key: TextKey, label: string, opts: { max: number; type?: string; hint?: string; placeholder?: string; required?: boolean; wide?: boolean; autoComplete?: string } = { max: 80 }) =>
     field(key, label, <input type={opts.type ?? "text"} maxLength={opts.max} required={opts.required} placeholder={opts.placeholder} autoComplete={opts.autoComplete ?? "off"} value={fields[key] as string} aria-invalid={invalid(key) || undefined} onChange={event => set(key, event.target.value)}/>, opts.hint, opts.wide);
+  const fee = (key: TextKey, label: string) => {
+    const perEvent = fields[key] === QUOTE_PER_EVENT;
+    return field(key, label, <span className={styles.fee}><span>{c("THB", "บาท")}</span><input type="text" inputMode="numeric" maxLength={40} autoComplete="off" disabled={perEvent} value={perEvent ? "" : fields[key]} aria-invalid={invalid(key) || undefined} onChange={event => set(key, event.target.value)}/></span>, feeHint);
+  };
   const area = (key: TextKey, label: string, max: number, hint?: string) =>
     field(key, label, <textarea rows={4} maxLength={max} value={fields[key] as string} aria-invalid={invalid(key) || undefined} onChange={event => set(key, event.target.value)}/>, hint, true);
   const select = (key: TextKey, label: string, values: Record<string, Label>, opts: { required?: boolean; hint?: string; prompt?: string } = {}) =>
@@ -206,8 +210,11 @@ export function ArtistApplicationForm({ th }: { th: boolean }) {
         {chips("available_nights", c("Nights you are usually free", "คืนที่ปกติสะดวก") + optional, NIGHTS, 8)}
         <div className={styles.grid}>
           {text("earliest_start", c("Earliest start date", "เริ่มงานได้ตั้งแต่") + optional, { max: 10, type: "date" })}
-          {select("residency_fee_per_hour_thb", c("Your fee per hour for a regular residency night", "ค่าตัวต่อชั่วโมงสำหรับงานประจำ (เรซิเดนซี)") + optional, RESIDENCY_FEES, { hint: feeHint })}
-          {select("event_fee_per_hour_thb", c("Your fee per hour for a one-off event", "ค่าตัวต่อชั่วโมงสำหรับงานอีเวนต์ครั้งเดียว") + optional, FEES, { hint: feeHint })}
+          {fee("residency_fee_per_hour_thb", c("Your fee per hour for a regular residency night", "ค่าตัวต่อชั่วโมงสำหรับงานประจำ (เรซิเดนซี)") + optional)}
+          <div className={styles.feeGroup}>
+            {fee("event_fee_per_hour_thb", c("Your fee per hour for a one-off event", "ค่าตัวต่อชั่วโมงสำหรับงานอีเวนต์ครั้งเดียว") + optional)}
+            <label className={styles.quote}><input type="checkbox" checked={fields.event_fee_per_hour_thb === QUOTE_PER_EVENT} onChange={event => set("event_fee_per_hour_thb", event.target.checked ? QUOTE_PER_EVENT : "")}/><span>{c("I quote per event", "เสนอราคาแยกตามแต่ละงาน")}</span></label>
+          </div>
           {select("right_to_work", c("Right to work in Thailand", "สิทธิ์ทำงานในประเทศไทย (ไม่ต้องแนบเอกสาร)") + optional, RIGHT_TO_WORK, { hint: c("Hotels ask us about this. Do not upload any document.", "โรงแรมมักสอบถามเรื่องนี้ ไม่ต้องอัปโหลดเอกสารใด ๆ") })}
         </div>
       </section>
