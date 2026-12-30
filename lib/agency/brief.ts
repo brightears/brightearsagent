@@ -1,6 +1,6 @@
 import { ENQUIRY_ACT_OPTIONS, ENQUIRY_NIGHTS, ENQUIRY_VENUE_TYPES } from "./acts";
 
-export type MusicBrief = { occasion:string; venue:string; date:string; time:string; guests:string; sound:string; details:string; name:string; email:string; venueType?:string; nightsPerWeek?:string; actType?:string };
+export type MusicBrief = { occasion:string; venue:string; date:string; time:string; guests:string; sound:string; details:string; name:string; email:string; venueType?:string; nightsPerWeek?:string; actType?:string; conceptSummary?:string; conceptLink?:string };
 export const EMPTY_BRIEF:MusicBrief={occasion:"",venue:"",date:"",time:"",guests:"",sound:"",details:"",name:"",email:"",venueType:"",nightsPerWeek:"",actType:""};
 // Qualification answers are stored in English; the copied Thai brief shows the Thai label.
 const thaiLabel=(options:readonly {en:string;th:string}[],value="")=>options.find(option=>option.en===value)?.th??value;

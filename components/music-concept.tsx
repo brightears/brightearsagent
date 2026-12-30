@@ -6,6 +6,7 @@ import {
   answersFromHash, blankAnswers, clock, CONCEPT_TEXTS as T, describeConcept, encodeAnswers, fill, makeConcept,
   type Concept, type ConceptAnswers, type ConceptArtist, type ConceptDay, type ConceptWords,
 } from "@/lib/agency/concept";
+import { ConceptEnquiry } from "./concept-enquiry";
 import s from "./music-concept.module.css";
 
 const P = T.page, Q = T.questions, X = T.concept;
@@ -39,7 +40,7 @@ export function MusicConcept({ artists }: { artists: ConceptArtist[] }) {
 
   return <div className={s.tool} lang="en">
     {result
-      ? <Result key={hash} concept={result.concept} words={result.words} onEdit={() => ask(result.given)} onRestart={() => ask(blankAnswers())}/>
+      ? <Result key={hash} answers={result.given} concept={result.concept} words={result.words} onEdit={() => ask(result.given)} onRestart={() => ask(blankAnswers())}/>
       : <Questions answers={answers} setAnswers={setAnswers} step={step} setStep={setStep} artists={artists}/>}
   </div>;
 }
@@ -108,9 +109,9 @@ function Questions({ answers, setAnswers, step, setStep, artists }: FormProps) {
 }
 
 /* ---------- the concept ---------- */
-type ResultProps = { concept: Concept; words: ConceptWords };
+type ResultProps = { answers: ConceptAnswers; concept: Concept; words: ConceptWords };
 
-function Result({ concept, words, onEdit, onRestart }: ResultProps & { onEdit: () => void; onRestart: () => void }) {
+function Result({ answers, concept, words, onEdit, onRestart }: ResultProps & { onEdit: () => void; onRestart: () => void }) {
   const [day, setDay] = useState(concept.main), page = useRef<HTMLDivElement>(null);
   /* The printed page is laid out out of sight from the start. Take the largest size that fits one A4 page. */
   useLayoutEffect(() => {
@@ -127,9 +128,9 @@ function Result({ concept, words, onEdit, onRestart }: ResultProps & { onEdit: (
   return <>
     <div className={s.screen}>
       <div className={s.tools}><button className={s.ghost} onClick={onEdit}>{P.edit}</button><button className={s.ghost} onClick={onRestart}>{P.restart}</button><button className={s.go} onClick={() => window.print()}>{P.pdf}<span aria-hidden>↓</span></button></div>
-      <Sheet concept={concept} words={words} day={day} onDay={setDay}/>
+      <Sheet answers={answers} concept={concept} words={words} day={day} onDay={setDay}/>
     </div>
-    <div className={s.offstage} aria-hidden inert><div className={s.paper} ref={page}><Sheet concept={concept} words={words} day={concept.main}/></div></div>
+    <div className={s.offstage} aria-hidden inert><div className={s.paper} ref={page}><Sheet answers={answers} concept={concept} words={words} day={concept.main}/></div></div>
   </>;
 }
 
@@ -139,7 +140,7 @@ const Slashed = ({ parts }: { parts: string[] }) => <>{parts.map((part, i) => <s
 const Energy = ({ value }: { value: number }) => <span className={s.energy} role="img" aria-label={fill(X.energyOf, { e: Math.round(value) })}>{Array.from({ length: 10 }, (_, i) => <i key={i} className={i < Math.round(value) ? s.on : undefined}/>)}</span>;
 
 /** Without onDay this is the printed page. */
-function Sheet({ concept, words: w, day, onDay }: ResultProps & { day: string; onDay?: (day: string) => void }) {
+function Sheet({ answers, concept, words: w, day, onDay }: ResultProps & { day: string; onDay?: (day: string) => void }) {
   const shown = concept.days.find(d => d.id === day)!, row = w.week.find(x => x.ids.includes(day))!, print = !onDay;
   return <article style={print ? { zoom: "var(--fit,1)" } as CSSProperties : undefined}>
     <div className={s.cover}><p className={s.eyebrow}>{X.title}<span>{w.name}</span></p>{print && <Image className={s.printLogo} src="/brand/logo-light.png" alt="" width={120} height={120} loading="eager"/>}
@@ -172,7 +173,7 @@ function Sheet({ concept, words: w, day, onDay }: ResultProps & { day: string; o
         <span><b>{a.name}</b>{a.need !== "dj" && <em>{a.role}</em>}<small>{a.why}</small><small>{a.slot}</small></span></a>)}</div>}
       <p className={s.note}>{w.requests.join(" ")}{w.artists.length > 0 && ` ${X.whoNote}`}</p></Section>}
     <div className={s.contact}><div><h2>{X.ctaTitle}</h2><p>{X.cta}</p></div>{print ? <p><b>{X.ctaMail}<br/>{X.ctaWeb}</b></p>
-      : <a className={s.go} href={`mailto:${X.ctaMail}?subject=${encodeURIComponent(w.mail.subject)}&body=${encodeURIComponent(w.mail.body)}`}>{P.email}<span aria-hidden>↗</span></a>}</div>
+      : <ConceptEnquiry answers={answers} concept={concept} words={w}/>}</div>
     <p className={s.fine}>{X.footer}</p>
   </article>;
 }

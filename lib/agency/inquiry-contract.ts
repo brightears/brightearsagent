@@ -1,12 +1,13 @@
 import { z } from "zod";
 
 const text = (max: number) => z.string().trim().max(max);
+export const CONCEPT_ORIGIN = "https://brightears.io";
 export const inquirySchema = z.object({
   submissionKey: z.uuid(),
   locale: z.enum(["en", "th"]),
   // Added sources and brief fields are optional extensions: the intake worker
   // relays `source` and `brief` as opaque JSON, and older cached forms omit them.
-  source: z.enum(["home", "venues", "events", "artist", "acts", "bangkok", "pattaya", "new-years-eve", "weddings", "corporate", "residencies", "dj-cost"]),
+  source: z.enum(["home", "venues", "events", "artist", "acts", "bangkok", "pattaya", "new-years-eve", "weddings", "corporate", "residencies", "dj-cost", "music-concept"]),
   website: text(200).optional().default(""),
   brief: z.object({
     occasion: text(100).min(1),
@@ -21,6 +22,9 @@ export const inquirySchema = z.object({
     venueType: text(100).optional(),
     nightsPerWeek: text(100).optional(),
     actType: text(100).optional(),
+    // From the music concept page. The team opens the link, so it can only ever lead to our own page.
+    conceptSummary: text(1500).optional(),
+    conceptLink: text(3000).refine(value => value.startsWith(`${CONCEPT_ORIGIN}/music-concept#c=`) && /^[A-Za-z0-9_-]+$/.test(value.split("#c=")[1])).optional(),
   }).strict(),
 }).strict();
 export type AgencyInquiryInput = z.infer<typeof inquirySchema>;
