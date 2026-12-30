@@ -11,6 +11,12 @@
 .form input:not([type=checkbox]),.form select,.form textarea{display:block;width:100%;min-width:0;border:1px solid #17161f33;background:#f8f8fa;border-radius:5px;padding:12px 10px;font-size:1rem;color:var(--agency-ink);font-weight:400;line-height:1.4}
 .form input[type=file]{padding:10px;background:#fff}
 .form textarea{resize:vertical}
+.fee{display:flex;align-items:center;gap:10px}
+.fee>span{font-size:.9375rem;font-weight:500;color:#5c5965}
+.form input:disabled{opacity:.5;cursor:not-allowed}
+.feeGroup{display:grid;gap:10px;align-content:start}
+.form .quote{flex-direction:row;align-items:center;gap:10px;min-height:44px;font-weight:400;cursor:pointer}
+.quote input{width:20px;height:20px;flex:0 0 20px;accent-color:#007a92}
 .form [data-invalid=true] input,.form [data-invalid=true] select,.form [data-invalid=true] textarea{border-color:#c2410c;background:#fff7f2}
 .chips{border:0;padding:0;margin:22px 0;min-width:0}
 .chips legend{font-size:.9375rem;font-weight:600;margin-bottom:12px;display:flex;flex-direction:column;gap:4px;padding:0}
