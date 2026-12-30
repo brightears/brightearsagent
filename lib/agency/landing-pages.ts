@@ -73,6 +73,7 @@ export const ACTS: LandingConfig = {
     { q: { en: "How is the booking confirmed?", th: "ยืนยันการจองอย่างไร?" }, a: { en: "An enquiry starts the conversation. The booking is confirmed after the performers, date, scope, fee and payment terms have been agreed with our team.", th: "การสอบถามเป็นจุดเริ่มต้นของการพูดคุย การจองจะยืนยันหลังจากตกลงผู้แสดง วัน ขอบเขตงาน ค่าบริการ และเงื่อนไขชำระเงินกับทีมแล้ว" } },
   ],
   other: [
+    { text: { en: "Looking for a saxophonist?", th: "กำลังมองหานักแซกโซโฟน?" }, href: "/acts/saxophone", link: { en: "Saxophonists", th: "นักแซกโซโฟน" } },
     { text: { en: "Looking for music week after week?", th: "ต้องการดนตรีประจำทุกสัปดาห์หรือไม่?" }, href: "/venues", link: { en: "Venue programmes", th: "โปรแกรมดนตรีสำหรับสถานที่" } },
     { text: { en: "Planning 31 December?", th: "กำลังวางแผนคืนวันที่ 31 ธันวาคม?" }, href: "/events/new-years-eve", link: { en: "New Year’s Eve entertainment", th: "ความบันเทิงคืนส่งท้ายปีเก่า" } },
   ],

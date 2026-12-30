@@ -15,11 +15,11 @@ import { AgencySearchPage, searchPageMetadata } from "@/components/agency-search
 import { generateMetadata as costMetadata } from "@/app/(marketing)/dj-cost-bangkok/page";
 import { inquirySchema } from "@/lib/agency/inquiry-contract";
 import { ENQUIRY_ACT_OPTIONS, ENQUIRY_NIGHTS } from "@/lib/agency/acts";
-import { APPROVED_PRICE_RANGES, CORPORATE, DJ_COST, djCostPageIsPublic, RESIDENCIES, SEARCH_PAGES, WEDDINGS } from "@/lib/agency/search-pages";
+import { APPROVED_PRICE_RANGES, CORPORATE, DJ_COST, djCostPageIsPublic, PRICE_NOTE, PRIVATE_PARTIES, RESIDENCIES, SAXOPHONE, SEARCH_PAGES, WEDDINGS } from "@/lib/agency/search-pages";
 import presentation from "@/lib/agency/roster-presentation.json";
 import { getRequestLocale } from "@/lib/i18n/server";
 
-const pages: [string, LandingConfig][] = [["weddings", WEDDINGS], ["corporate", CORPORATE], ["residencies", RESIDENCIES], ["cost", DJ_COST]];
+const pages: [string, LandingConfig][] = [["weddings", WEDDINGS], ["corporate", CORPORATE], ["private parties", PRIVATE_PARTIES], ["residencies", RESIDENCIES], ["saxophone", SAXOPHONE], ["cost", DJ_COST]];
 const locales = ["en", "th"] as const;
 const artist = (id: string) => ({ id, name: `Name of ${id}`, genres: ["House", "Disco", "Funk"], image: "/agency/roster/x.jpg", links: [], gallery: [] });
 const copies = (value: unknown): Copy[] => !value || typeof value !== "object" ? []
@@ -105,28 +105,44 @@ describe("artists on buyer pages", () => {
     expect((await render(WEDDINGS, "en")).html).toMatch(/<figcaption>.*?Name of kozy-kui/);
   });
 
+  it("give the saxophone page a saxophonist as hero, and show the other one with DJs", async () => {
+    roster.mockResolvedValue(SAXOPHONE.artistIds!.map(artist));
+    const { html } = await render(SAXOPHONE, "en");
+    expect(html).toMatch(/<figcaption>.*?Name of kozy-kui/);
+    expect(html).not.toContain("<h3>Name of kozy-kui");
+    expect(html).toContain("<h3>Name of dj-sir-i-sax");
+  });
+
   it("disappear as a section when the roster is unavailable", async () => {
     expect((await render(WEDDINGS, "en")).html).not.toContain("artists-title");
   });
 });
 
-describe("/dj-cost-bangkok before prices are approved", () => {
-  it("is noindex, shows no price block and is linked from nowhere", async () => {
-    expect(APPROVED_PRICE_RANGES).toEqual([]);
-    expect(djCostPageIsPublic()).toBe(false);
-    expect((await costMetadata()).robots).toEqual({ index: false, follow: true });
-    expect(await AgencyPriceRanges({ ranges: APPROVED_PRICE_RANGES })).toBeNull();
-    for (const file of ["public/llms.txt", "app/(marketing)/layout.tsx", "app/(marketing)/page.tsx", "components/agency-service-page.tsx"]) {
-      expect(readFileSync(file, "utf8"), file).not.toContain("dj-cost");
+describe("/dj-cost-bangkok with the ranges the owner approved on 30 December 2026", () => {
+  it("shows those figures, before VAT, and nothing else", async () => {
+    expect(APPROVED_PRICE_RANGES.map(item => item.range.en)).toEqual(["THB 1,250 to 2,500 an hour, before VAT", "THB 8,000 to 20,000, before VAT"]);
+    const figures = (text: string) => text.match(/\d+,\d{3}/g);
+    for (const item of APPROVED_PRICE_RANGES) for (const copy of [item.range, item.includes]) expect(figures(copy.th)).toEqual(figures(copy.en));
+    for (const locale of locales) {
+      vi.mocked(getRequestLocale).mockResolvedValue(locale);
+      const html = renderToStaticMarkup(await AgencyPriceRanges({ ranges: APPROVED_PRICE_RANGES })).replace(/&#x27;/g, "'");
+      for (const item of APPROVED_PRICE_RANGES) for (const copy of [item.booking, item.range, item.includes]) expect(html).toContain(copy[locale]);
+      expect(html).toContain(PRICE_NOTE[locale]);
     }
-    expect(JSON.stringify(SEARCH_PAGES)).not.toContain("/dj-cost");
   });
 
-  it("shows approved ranges when there are some", async () => {
-    vi.mocked(getRequestLocale).mockResolvedValue("en");
-    const ranges = [{ booking: { en: "FIXTURE BOOKING", th: "x" }, range: { en: "FIXTURE RANGE", th: "x" }, includes: { en: "FIXTURE SCOPE", th: "x" } }];
-    expect(renderToStaticMarkup(await AgencyPriceRanges({ ranges }))).toContain("FIXTURE RANGE");
-    expect(djCostPageIsPublic(ranges)).toBe(true);
+  it("can be indexed and is linked where buyers ask about cost", async () => {
+    expect(djCostPageIsPublic()).toBe(true);
+    expect((await costMetadata()).robots).toBeUndefined();
+    for (const file of ["public/llms.txt", "app/(marketing)/page.tsx", "components/agency-service-page.tsx"]) expect(readFileSync(file, "utf8"), file).toContain("/dj-cost-bangkok");
+    for (const config of [CORPORATE, PRIVATE_PARTIES, RESIDENCIES]) expect((await render(config, "en")).html).toContain('href="/dj-cost-bangkok"');
+    // Weddings and saxophonists are quoted individually.
+    for (const config of [WEDDINGS, SAXOPHONE]) expect((await render(config, "en")).html).not.toContain("/dj-cost-bangkok");
+  });
+
+  it("leaves search engines and shows no table if the ranges are withdrawn", async () => {
+    expect(djCostPageIsPublic([])).toBe(false);
+    expect(await AgencyPriceRanges({ ranges: [] })).toBeNull();
   });
 });
 
@@ -173,11 +189,14 @@ describe("the pages that existed before", () => {
 
 describe("links to the buyer pages", () => {
   it("exist in the home page, footer, service pages and llms.txt", () => {
+    // An act page hangs under /acts, so the home and service pages link to /acts instead.
     const has = (file: string, paths: string[]) => { for (const p of paths) expect(readFileSync(file, "utf8"), `${file} -> ${p}`).toContain(p); };
     const all = SEARCH_PAGES.map(config => config.page!.path);
-    has("app/(marketing)/page.tsx", all);
+    const main = all.filter(path => !path.startsWith("/acts/"));
+    has("app/(marketing)/page.tsx", main);
     has("app/(marketing)/layout.tsx", all);
-    has("components/agency-service-page.tsx", all);
+    has("components/agency-service-page.tsx", main);
     has("public/llms.txt", all);
+    for (const config of [ACTS, WEDDINGS]) expect(config.other.map(item => item.href)).toContain("/acts/saxophone");
   });
 });
