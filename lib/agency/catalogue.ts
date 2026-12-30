@@ -13,6 +13,7 @@ import { db } from "@/lib/db";
 import { CITIES, containsThaiIdNumber, MAX_PHOTO_BYTES, sniffPhotoType, type PhotoType } from "./application-contract";
 import { BUYER_ACTS, type BuyerAct } from "./acts";
 import { InquiryError } from "./inquiry-contract";
+import { bangkokDay } from "./page-dates";
 import type { AgencyArtist } from "./roster";
 
 import { ACT_TAGS, type ActTag } from "./catalogue-tags";
@@ -99,6 +100,24 @@ export function toAgencyArtist(row: PublicRow, image: string): AgencyArtist {
 export async function publishedCatalogueArtists(): Promise<AgencyArtist[]> {
   const rows = await db.catalogueProfile.findMany({ where: { status: "published" }, select: PUBLIC_SELECT, orderBy: [{ publishedAt: "asc" }, { slug: "asc" }] });
   return rows.map(row => toAgencyArtist(row, `/api/agency/catalogue/photo/${row.slug}?v=${row.photoSha256.slice(0, 12)}`));
+}
+
+/**
+ * The day each published profile last changed for a reader, by slug: when it was
+ * published or, if later, when the desk last saved it. updatedAt is no use here,
+ * because a new preview link moves it too. Empty when the database is unavailable.
+ */
+export async function catalogueChangeDays(): Promise<Map<string, string>> {
+  try {
+    const profiles = await db.catalogueProfile.findMany({ where: { status: "published" }, select: { id: true, slug: true } });
+    if (!profiles.length) return new Map();
+    const changes = await db.catalogueProfileEvent.groupBy({
+      by: ["profileId"], _max: { at: true },
+      where: { profileId: { in: profiles.map(profile => profile.id) }, action: { in: ["published", "updated"] } },
+    });
+    const days = new Map(changes.flatMap(change => change._max.at ? [[change.profileId, bangkokDay(change._max.at)] as const] : []));
+    return new Map(profiles.flatMap(profile => days.has(profile.id) ? [[profile.slug, days.get(profile.id)!] as const] : []));
+  } catch { return new Map(); }
 }
 
 /** The draft or live profile behind a private preview link. Removed profiles have none. */
