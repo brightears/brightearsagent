@@ -71,6 +71,12 @@ export function AgencyServicePage({ kind, th }: { kind: ServiceKind; th: boolean
 
     <AgencyClientStrip th={th}/>
 
+    {venue && <section className={`${styles.planner} ${styles.concept}`} aria-labelledby="concept-title" data-reveal>
+      <div><p className={styles.eyebrow}>{c("TRY IT NOW", "ลองได้เลย")}</p><h2 id="concept-title">{c("What should", "สถานที่ของคุณ")}<br/><em>{c("your place sound like?", "ควรมีเสียงแบบไหน?")}</em></h2></div>
+      <div><p>{c("Answer a few questions about your guests and opening hours. You get a one-page music concept for the week, with example songs and artists from our roster. Save it as a PDF and show it to your team.", "ตอบคำถามสั้น ๆ เรื่องแขกและเวลาเปิดร้าน แล้วรับแนวดนตรีหนึ่งหน้าสำหรับทั้งสัปดาห์ พร้อมเพลงตัวอย่างและศิลปินของเรา บันทึกเป็น PDF ได้ (หน้านี้เป็นภาษาอังกฤษ)")}</p>
+        <Link className={agency.primary} href="/music-concept">{c("Make your music concept", "สร้างแนวดนตรีของคุณ")}<span aria-hidden>↗</span></Link></div>
+    </section>}
+
     <section className={styles.approach} aria-labelledby="approach-title">
       <div className={styles.sectionHeading} data-reveal><p className={styles.eyebrow}>{c("A FEEL FOR THE DETAILS", "ใส่ใจในรายละเอียด")}</p><h2 id="approach-title">{venue ? c("Good music.", "ดนตรีที่ดี") : c("From the first arrival", "ตั้งแต่แขกคนแรก")}<br/><em>{venue ? c("A considered programme.", "โปรแกรมที่ใส่ใจ") : c("to the final track.", "จนถึงเพลงสุดท้าย")}</em></h2><p>{venue ? c("The right DJ matters. So do the brief, the schedule and the conversation after the set.", "ดีเจที่เหมาะสมสำคัญ เช่นเดียวกับบรีฟ ตารางงาน และการพูดคุยหลังจบการแสดง") : c("A clear brief gives the music a place in the event. Here’s how we work it through with you.", "บรีฟที่ชัดเจนช่วยให้ดนตรีเป็นส่วนหนึ่งของงานอย่างลงตัว นี่คือวิธีที่เราทำงานร่วมกับคุณ")}</p></div>
       <ol className={styles.steps}>{steps.map((step, i) => <li key={step.title} data-reveal><span className={styles.stepNumber} aria-hidden="true">0{i + 1}</span><div><h3>{step.title}</h3><p>{step.body}</p></div></li>)}</ol>

@@ -1,6 +1,8 @@
-# Music concept page (/music-concept/<code>)
+# Music concept page (/music-concept)
 
-28 December 2026. A bar or hotel manager answers four short steps and gets a one-page music concept for the week, on screen and as a PDF. Private: it opens only with the code in `MUSIC_CONCEPT_CODE` (12 to 64 letters, digits or hyphens). Without that setting, or with a wrong code, it answers 404. Nothing on the site links to it, it is not in the sitemap and it asks search engines to stay out.
+30 December 2026. A bar or hotel manager answers four short steps and gets a one-page music concept for the week, on screen and as a PDF, and can send it to us as an enquiry. Public and open to search engines. Linked from the home page, `/venues`, `/venues/residencies` and the footer.
+
+Before that release the page was private and opened only with a code. `/music-concept/<anything>` now leads to `/music-concept`; browsers keep the part after `#`, so an old link still opens its concept. The setting `MUSIC_CONCEPT_CODE` is no longer read and can be deleted.
 
 ## How it works
 
@@ -8,16 +10,14 @@
 - `lib/agency/concept/index.ts` gives them types, reads the address and matches the artists.
 - `components/music-concept.tsx` shows the questions, the concept and the printed page.
 - Only artists who are on the website now are suggested, with their current name, genres and photo. An artist missing in `data/artists.js` is not suggested yet.
-- The answers stay in the browser. They are in the address after `#`, which is not sent to the server. "Email us this concept" opens the visitor's own mail program.
+- The answers stay in the browser until the visitor sends the concept. They are in the address after `#`, which is not sent to the server.
+- `components/concept-enquiry.tsx` sends the concept to `/api/agency/inquiries` with the source `music-concept`, like the site's enquiry form. `lib/agency/concept/enquiry.ts` fills in the usual fields and adds `conceptSummary` (text) and `conceptLink` (opens the same concept). The server accepts only a link to our own page.
 - The PDF comes from the browser's print function. A hidden copy of the page is measured first, so every concept fits one A4 page.
-- Safari on an iPhone prints the page address at the bottom of the PDF. While the page is private, that address contains the code, so do not pass such a PDF on.
+- Safari on an iPhone prints the page address at the bottom of the PDF.
 
-## Before it can be public
+## Still open
 
-- The owner's yes.
-- An address without a code, search text, and links from the venue pages.
-- The website's own enquiry form instead of the mail program, so an enquiry gets a reference and reaches the team.
-- Thai text, read by a Thai reader. Until then the questions are English on both language versions.
+- Thai text, read by a Thai reader. Until then the questions and the concept are English on both language versions; only the links to the page are in Thai.
 
 ## Tests
 
