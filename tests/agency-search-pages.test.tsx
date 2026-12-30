@@ -15,11 +15,11 @@ import { AgencySearchPage, searchPageMetadata } from "@/components/agency-search
 import { generateMetadata as costMetadata } from "@/app/(marketing)/dj-cost-bangkok/page";
 import { inquirySchema } from "@/lib/agency/inquiry-contract";
 import { ENQUIRY_ACT_OPTIONS, ENQUIRY_NIGHTS } from "@/lib/agency/acts";
-import { APPROVED_PRICE_RANGES, CORPORATE, DJ_COST, djCostPageIsPublic, RESIDENCIES, SEARCH_PAGES, WEDDINGS } from "@/lib/agency/search-pages";
+import { APPROVED_PRICE_RANGES, CORPORATE, DJ_COST, djCostPageIsPublic, PRIVATE_PARTIES, RESIDENCIES, SAXOPHONE, SEARCH_PAGES, WEDDINGS } from "@/lib/agency/search-pages";
 import presentation from "@/lib/agency/roster-presentation.json";
 import { getRequestLocale } from "@/lib/i18n/server";
 
-const pages: [string, LandingConfig][] = [["weddings", WEDDINGS], ["corporate", CORPORATE], ["residencies", RESIDENCIES], ["cost", DJ_COST]];
+const pages: [string, LandingConfig][] = [["weddings", WEDDINGS], ["corporate", CORPORATE], ["private parties", PRIVATE_PARTIES], ["residencies", RESIDENCIES], ["saxophone", SAXOPHONE], ["cost", DJ_COST]];
 const locales = ["en", "th"] as const;
 const artist = (id: string) => ({ id, name: `Name of ${id}`, genres: ["House", "Disco", "Funk"], image: "/agency/roster/x.jpg", links: [], gallery: [] });
 const copies = (value: unknown): Copy[] => !value || typeof value !== "object" ? []
@@ -105,6 +105,14 @@ describe("artists on buyer pages", () => {
     expect((await render(WEDDINGS, "en")).html).toMatch(/<figcaption>.*?Name of kozy-kui/);
   });
 
+  it("give the saxophone page a saxophonist as hero, and show the other one with DJs", async () => {
+    roster.mockResolvedValue(SAXOPHONE.artistIds!.map(artist));
+    const { html } = await render(SAXOPHONE, "en");
+    expect(html).toMatch(/<figcaption>.*?Name of kozy-kui/);
+    expect(html).not.toContain("<h3>Name of kozy-kui");
+    expect(html).toContain("<h3>Name of dj-sir-i-sax");
+  });
+
   it("disappear as a section when the roster is unavailable", async () => {
     expect((await render(WEDDINGS, "en")).html).not.toContain("artists-title");
   });
@@ -173,11 +181,14 @@ describe("the pages that existed before", () => {
 
 describe("links to the buyer pages", () => {
   it("exist in the home page, footer, service pages and llms.txt", () => {
+    // An act page hangs under /acts, so the home and service pages link to /acts instead.
     const has = (file: string, paths: string[]) => { for (const p of paths) expect(readFileSync(file, "utf8"), `${file} -> ${p}`).toContain(p); };
     const all = SEARCH_PAGES.map(config => config.page!.path);
-    has("app/(marketing)/page.tsx", all);
+    const main = all.filter(path => !path.startsWith("/acts/"));
+    has("app/(marketing)/page.tsx", main);
     has("app/(marketing)/layout.tsx", all);
-    has("components/agency-service-page.tsx", all);
+    has("components/agency-service-page.tsx", main);
     has("public/llms.txt", all);
+    for (const config of [ACTS, WEDDINGS]) expect(config.other.map(item => item.href)).toContain("/acts/saxophone");
   });
 });
