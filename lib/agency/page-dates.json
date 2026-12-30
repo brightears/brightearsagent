@@ -1,39 +1,39 @@
 {
   "/": {
     "changed": "2026-12-30",
-    "content": "02ed8c64e871"
+    "content": "dec7cd114912"
   },
   "/venues": {
-    "changed": "2026-12-26",
-    "content": "73dbf40210f7"
+    "changed": "2026-12-30",
+    "content": "ceb7739f6369"
   },
   "/events": {
     "changed": "2026-12-30",
-    "content": "bf7e97c0901c"
+    "content": "4e4c328cd97b"
   },
   "/events/weddings": {
     "changed": "2026-12-30",
     "content": "498179a58e09"
   },
   "/events/corporate": {
-    "changed": "2026-12-26",
-    "content": "226aac25c826"
+    "changed": "2026-12-30",
+    "content": "71853eb6f35c"
   },
   "/events/private-parties": {
     "changed": "2026-12-30",
-    "content": "b79fd0f497a3"
+    "content": "81e2dd93b189"
   },
   "/venues/residencies": {
-    "changed": "2026-12-26",
-    "content": "c807bf7b17f1"
+    "changed": "2026-12-30",
+    "content": "615189f233bc"
   },
   "/acts/saxophone": {
     "changed": "2026-12-30",
     "content": "ec0f769447c6"
   },
   "/dj-cost-bangkok": {
-    "changed": "2026-12-26",
-    "content": "3d25afcec462"
+    "changed": "2026-12-30",
+    "content": "7830f58b4991"
   },
   "/events/new-years-eve": {
     "changed": "2026-12-26",
