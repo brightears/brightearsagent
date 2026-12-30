@@ -1,7 +1,7 @@
 import type { LandingConfig } from "@/components/agency-landing-page";
 
-// Pages for what buyers search: weddings, corporate events, residencies,
-// saxophonists and DJ costs. Rules for this copy:
+// Pages for what buyers search: weddings, corporate events, private parties,
+// residencies, saxophonists and DJ costs. Rules for this copy:
 // - Describe how we work. No client names, results, response times, artist
 //   availability or guarantees that the rest of the site does not already state.
 // - No price, range or rate anywhere until the owner approves one; see
@@ -161,6 +161,72 @@ export const CORPORATE: LandingConfig = {
     { text: { en: "Planning a wedding?", th: "กำลังวางแผนงานแต่งงาน?" }, href: "/events/weddings", link: { en: "Weddings", th: "งานแต่งงาน" } },
   ],
   brief: { occasion: { en: "A brand or corporate event", th: "งานแบรนด์หรือองค์กร" }, source: "corporate", nightsPerWeek: "One-off event" },
+};
+
+export const PRIVATE_PARTIES: LandingConfig = {
+  page: {
+    path: "/events/private-parties", name: { en: "Private party DJs", th: "ดีเจงานปาร์ตี้ส่วนตัว" }, parents: EVENTS_PARENT, serviceType: "Private party DJ booking",
+    metaTitle: { en: "Private party DJs in Bangkok & Thailand — Bright Ears", th: "จ้างดีเจงานปาร์ตี้ส่วนตัวและงานวันเกิด กรุงเทพฯ — Bright Ears" },
+    metaDescription: { en: "Hire a DJ for a birthday, house party, villa weekend or anniversary dinner in Bangkok or elsewhere in Thailand. What to check at home and how booking works.", th: "จ้างดีเจสำหรับงานวันเกิด ปาร์ตี้ที่บ้าน วิลล่า หรืองานครบรอบ ในกรุงเทพฯ และทั่วประเทศไทย ดูสิ่งที่ควรเช็กก่อนจัดงานที่บ้านและขั้นตอนการจอง" },
+  },
+  eyebrow: { en: "BIRTHDAYS, HOUSE PARTIES & VILLAS", th: "งานวันเกิด ปาร์ตี้ที่บ้าน และวิลล่า" },
+  title: [{ en: "A DJ for your", th: "ดีเจสำหรับ" }, { en: "private party.", th: "ปาร์ตี้ส่วนตัวของคุณ" }],
+  intro: { en: "Book a DJ for a birthday, an anniversary, an engagement or a party at home. We are based in Bangkok and book artists across Thailand. Tell us who is coming and what they dance to, and we suggest DJs who play it.", th: "จองดีเจสำหรับงานวันเกิด งานครบรอบ งานหมั้น หรือปาร์ตี้ที่บ้าน เราอยู่ในกรุงเทพฯ และจัดหาศิลปินทั่วประเทศไทย บอกเราว่าแขกเป็นใครและชอบเต้นเพลงแบบไหน เราจะเสนอดีเจที่เล่นแนวนั้น" },
+  action: { en: "Ask about your date", th: "สอบถามสำหรับวันของคุณ" },
+  heroArtistId: "dj-mizuyo", stamp: "DINNER / CAKE / DANCING",
+  formats: {
+    heading: { en: "Line-ups for a private party", th: "รูปแบบสำหรับปาร์ตี้ส่วนตัว" },
+    items: [
+      { en: "One DJ from the first drinks to the last song", th: "ดีเจหนึ่งคนตั้งแต่เครื่องดื่มแก้วแรกจนถึงเพลงสุดท้าย" },
+      { en: "A singer with guitar at dinner, then a DJ", th: "นักร้องพร้อมกีตาร์ช่วงมื้อค่ำ แล้วต่อด้วยดีเจ" },
+      { en: "A DJ with a saxophonist by the pool", th: "ดีเจคู่กับนักแซกโซโฟนริมสระ" },
+      { en: "Two DJs when the party runs long", th: "ดีเจสองคนเมื่อปาร์ตี้ยาว" },
+    ],
+  },
+  stepsHeading: [{ en: "FROM ENQUIRY TO THE PARTY", th: "ตั้งแต่สอบถามจนถึงวันปาร์ตี้" }, { en: "How booking", th: "ขั้นตอน" }, { en: "works.", th: "การจอง" }],
+  steps: [
+    { title: { en: "Tell us about the party", th: "เล่าเรื่องปาร์ตี้ให้เราฟัง" }, body: { en: "Send the date, the place, the hours and the number of guests. Use the form on this page or message us on LINE.", th: "แจ้งวัน สถานที่ เวลา และจำนวนแขก ใช้แบบฟอร์มในหน้านี้หรือส่งข้อความทาง LINE" } },
+    { title: { en: "Choose your DJ", th: "เลือกดีเจ" }, body: { en: "We check who is free and suggest DJs for your guests. You can read their profiles, and listen where they have mixes or videos online.", th: "เราตรวจสอบว่าใครว่าง แล้วเสนอดีเจที่เหมาะกับแขกของคุณ คุณอ่านโปรไฟล์ได้ และฟังตัวอย่างได้หากดีเจมีมิกซ์หรือวิดีโอออนไลน์" } },
+    QUOTATION_STEP,
+    { title: { en: "Pass on the songs", th: "ส่งรายการเพลง" }, body: { en: "Send the songs you want, the ones to leave out, and any moment that needs its own track, such as the cake or a surprise. The DJ gets the list before the day.", th: "แจ้งเพลงที่อยากได้ เพลงที่ไม่ต้องการ และช่วงที่ต้องมีเพลงเฉพาะ เช่น ช่วงตัดเค้กหรือเซอร์ไพรส์ ดีเจจะได้รับรายการนี้ก่อนวันงาน" } },
+    { title: { en: "Party day", th: "วันปาร์ตี้" }, body: { en: "The DJ sets up and checks the sound at the agreed time, before your guests arrive. Name one person for the DJ to ask, so you can stay with your guests.", th: "ดีเจเตรียมอุปกรณ์และเช็กเสียงตามเวลาที่ตกลงไว้ก่อนแขกมาถึง เลือกคนหนึ่งให้ดีเจติดต่อหน้างาน เพื่อให้คุณได้อยู่กับแขก" } },
+  ],
+  details: {
+    heading: [{ en: "GOOD TO KNOW", th: "เรื่องที่ควรรู้" }, { en: "Check these", th: "เช็กก่อน" }, { en: "before a party at home.", th: "จัดปาร์ตี้ที่บ้าน" }],
+    items: [
+      { title: { en: "Neighbours and house rules", th: "เพื่อนบ้านและกฎของที่พัก" }, body: { en: "Ask the condo office, the housing estate or the villa owner whether a DJ is allowed, how loud it may be and when music must stop. Tell us the finishing time, and we plan the set to end by then.", th: "ถามนิติบุคคลคอนโด หมู่บ้าน หรือเจ้าของวิลล่าว่าให้มีดีเจได้ไหม ใช้เสียงได้ดังแค่ไหน และต้องหยุดดนตรีกี่โมง แจ้งเวลาเลิกให้เราทราบ เราจะวางเซ็ตให้จบตามเวลานั้น" } },
+      { title: { en: "Speakers and DJ equipment", th: "ลำโพงและอุปกรณ์ดีเจ" }, body: { en: "Most homes have no DJ decks, and home speakers may be too small for a party. Send us photos of what you have. The quotation says what the DJ brings and what has to be rented.", th: "บ้านส่วนใหญ่ไม่มีเครื่องเล่นดีเจ และลำโพงบ้านอาจเล็กเกินไปสำหรับปาร์ตี้ ส่งรูปอุปกรณ์ที่มีมาให้เราดู ใบเสนอราคาจะระบุว่าดีเจนำอะไรมาและต้องเช่าอะไรเพิ่ม" } },
+      { title: { en: "Space, power and rain", th: "พื้นที่ ไฟฟ้า และฝน" }, body: { en: "The DJ needs a steady table, a power socket nearby and shade during the day. For a garden or a pool party, choose a covered spot or decide where everything moves if it rains.", th: "ดีเจต้องมีโต๊ะที่มั่นคง ปลั๊กไฟใกล้ ๆ และร่มเงาในช่วงกลางวัน หากจัดในสวนหรือริมสระ ควรเลือกจุดที่มีหลังคา หรือตกลงไว้ก่อนว่าจะย้ายไปที่ไหนเมื่อฝนตก" } },
+      EVENT_COVER,
+    ],
+  },
+  checklist: {
+    heading: [{ en: "WHAT TO TELL US", th: "ข้อมูลที่ควรแจ้ง" }, { en: "Eight things", th: "8 เรื่อง" }, { en: "for a clear quote.", th: "เพื่อใบเสนอราคาที่ชัดเจน" }],
+    items: [
+      { en: "The date, and when the music starts and stops", th: "วันที่ และเวลาเริ่มและหยุดดนตรี" },
+      { en: "The place: home, condo, villa, restaurant or hotel function room", th: "สถานที่: บ้าน คอนโด วิลล่า ร้านอาหาร หรือห้องจัดเลี้ยงในโรงแรม" },
+      { en: "Indoors or outdoors", th: "ในร่มหรือกลางแจ้ง" },
+      { en: "How many guests, and their ages", th: "จำนวนแขกและช่วงอายุ" },
+      { en: "Three or four songs that always work with your friends", th: "เพลง 3–4 เพลงที่เพื่อน ๆ ของคุณชอบเสมอ" },
+      { en: "Music you do not want", th: "เพลงที่ไม่อยากได้ยิน" },
+      { en: "Speakers and equipment already there", th: "ลำโพงและอุปกรณ์ที่มีอยู่แล้ว" },
+      { en: "Your budget for music", th: "งบประมาณสำหรับดนตรี" },
+    ],
+  },
+  artistIds: ["dj-linze", "dj-camilo", "dj-ize", "marco-monti", "dj-vita", "dj-krit", "dj-dj-furry"],
+  questions: [
+    { q: { en: "What does a DJ for a private party cost?", th: "จ้างดีเจงานปาร์ตี้ส่วนตัวราคาเท่าไร?" }, a: { en: "It depends on the hours, the date, the DJ, the equipment and the travel. Send us those and we send a quotation that lists what is included.", th: "ขึ้นอยู่กับจำนวนชั่วโมง วันที่ ดีเจ อุปกรณ์ และการเดินทาง แจ้งข้อมูลเหล่านี้มา แล้วเราจะส่งใบเสนอราคาที่ระบุว่ารวมอะไรบ้าง" } },
+    { q: { en: "Which DJ suits a mixed group of friends and family?", th: "แขกมีทั้งเพื่อนและครอบครัว ควรเลือกดีเจแบบไหน?" }, a: { en: "Look for open format, which means a DJ who mixes many styles. Linze plays pop, Thai pop and K-pop and takes requests. For one clear style, DJ Ize plays R&B, soul and hip-hop with music from the ’80s and ’90s, and Camilo plays salsa and Latin.", th: "มองหาดีเจแบบ Open Format คือดีเจที่เล่นได้หลายแนว Linze เล่นป๊อป ไทยป๊อป และเคป๊อป และรับคำขอเพลง หากอยากได้แนวที่ชัดเจน DJ Ize เล่น R&B โซล และฮิปฮอป พร้อมเพลงยุค 80s และ 90s ส่วน Camilo เล่นซัลซ่าและเพลงละติน" } },
+    { q: { en: "How long does the DJ play?", th: "ดีเจเล่นนานแค่ไหน?" }, a: { en: "Our DJs' evening sets at venues usually run between two and four hours. If you want music for longer, we can add a live act at the start or a second DJ. Agree any extra time before the party.", th: "ปกติเซ็ตช่วงค่ำของดีเจเราที่ร้านและโรงแรมยาวราว 2–4 ชั่วโมง หากอยากให้มีดนตรีนานกว่านั้น เราเพิ่มดนตรีสดช่วงต้นงานหรือดีเจคนที่สองได้ ควรตกลงเรื่องเวลาเพิ่มก่อนวันงาน" } },
+    { q: { en: "Can guests ask for songs?", th: "แขกขอเพลงได้ไหม?" }, a: { en: "Tell us beforehand if you would like that. Some DJs take requests and others keep to one style, so it helps us choose.", th: "แจ้งเราล่วงหน้าหากอยากให้แขกขอเพลงได้ ดีเจบางคนรับคำขอเพลง บางคนเล่นแนวเดียว ข้อมูลนี้ช่วยให้เราเลือกดีเจได้ตรงขึ้น" } },
+    EVENT_TRAVEL,
+    CONFIRMED,
+  ],
+  other: [
+    { text: { en: "Planning a wedding?", th: "กำลังวางแผนงานแต่งงาน?" }, href: "/events/weddings", link: { en: "Weddings", th: "งานแต่งงาน" } },
+    { text: { en: "Is it a company party?", th: "เป็นงานเลี้ยงบริษัทใช่ไหม?" }, href: "/events/corporate", link: { en: "Corporate events", th: "งานบริษัท" } },
+  ],
+  brief: { occasion: { en: "A private celebration", th: "งานฉลองส่วนตัว" }, source: "events", nightsPerWeek: "One-off event" },
 };
 
 export const RESIDENCIES: LandingConfig = {
@@ -372,4 +438,4 @@ export const SAXOPHONE: LandingConfig = {
   brief: { occasion: { en: "", th: "" }, source: "acts", actType: "DJ with a live musician" },
 };
 
-export const SEARCH_PAGES = [WEDDINGS, CORPORATE, RESIDENCIES, SAXOPHONE];
+export const SEARCH_PAGES = [WEDDINGS, CORPORATE, PRIVATE_PARTIES, RESIDENCIES, SAXOPHONE];

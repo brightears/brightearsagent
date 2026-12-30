@@ -15,11 +15,11 @@ import { AgencySearchPage, searchPageMetadata } from "@/components/agency-search
 import { generateMetadata as costMetadata } from "@/app/(marketing)/dj-cost-bangkok/page";
 import { inquirySchema } from "@/lib/agency/inquiry-contract";
 import { ENQUIRY_ACT_OPTIONS, ENQUIRY_NIGHTS } from "@/lib/agency/acts";
-import { APPROVED_PRICE_RANGES, CORPORATE, DJ_COST, djCostPageIsPublic, RESIDENCIES, SAXOPHONE, SEARCH_PAGES, WEDDINGS } from "@/lib/agency/search-pages";
+import { APPROVED_PRICE_RANGES, CORPORATE, DJ_COST, djCostPageIsPublic, PRIVATE_PARTIES, RESIDENCIES, SAXOPHONE, SEARCH_PAGES, WEDDINGS } from "@/lib/agency/search-pages";
 import presentation from "@/lib/agency/roster-presentation.json";
 import { getRequestLocale } from "@/lib/i18n/server";
 
-const pages: [string, LandingConfig][] = [["weddings", WEDDINGS], ["corporate", CORPORATE], ["residencies", RESIDENCIES], ["saxophone", SAXOPHONE], ["cost", DJ_COST]];
+const pages: [string, LandingConfig][] = [["weddings", WEDDINGS], ["corporate", CORPORATE], ["private parties", PRIVATE_PARTIES], ["residencies", RESIDENCIES], ["saxophone", SAXOPHONE], ["cost", DJ_COST]];
 const locales = ["en", "th"] as const;
 const artist = (id: string) => ({ id, name: `Name of ${id}`, genres: ["House", "Disco", "Funk"], image: "/agency/roster/x.jpg", links: [], gallery: [] });
 const copies = (value: unknown): Copy[] => !value || typeof value !== "object" ? []
