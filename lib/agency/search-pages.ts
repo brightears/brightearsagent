@@ -289,6 +289,7 @@ export const RESIDENCIES: LandingConfig = {
     CONFIRMED,
   ],
   other: [
+    { text: { en: "Want a first idea of the music?", th: "อยากเห็นไอเดียแนวดนตรีก่อนไหม?" }, href: "/music-concept", link: { en: "Make your music concept", th: "สร้างแนวดนตรีของคุณ (ภาษาอังกฤษ)" } },
     { text: { en: "Want the overview of what we do for venues?", th: "อยากดูภาพรวมบริการสำหรับสถานที่?" }, href: "/venues", link: { en: "Venue programmes", th: "โปรแกรมดนตรีสำหรับสถานที่" } },
     { text: { en: "Planning one special night?", th: "กำลังวางแผนคืนพิเศษหนึ่งคืน?" }, href: "/events", link: { en: "Event music", th: "ดนตรีสำหรับอีเวนต์" } },
   ],

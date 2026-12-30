@@ -29,6 +29,7 @@ function sources(): Record<string, unknown[]> {
     "/events": [page("/events"), service],
     ...Object.fromEntries(SEARCH_PAGES.map(config => [config.page!.path, [config]])),
     [DJ_COST_PATH]: [DJ_COST, APPROVED_PRICE_RANGES],
+    "/music-concept": [page("/music-concept"), file("lib/agency/concept/data/texts.en.js")],
     "/events/new-years-eve": [page("/events/new-years-eve"), NEW_YEARS_EVE],
     "/acts": [page("/acts"), ACTS, BUYER_ACTS],
     "/join": [page("/join")],

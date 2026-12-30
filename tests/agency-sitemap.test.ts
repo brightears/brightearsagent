@@ -22,6 +22,7 @@ describe("agency sitemap", () => {
       "https://brightears.io/events/private-parties",
       "https://brightears.io/venues/residencies",
       "https://brightears.io/acts/saxophone",
+      "https://brightears.io/music-concept",
       "https://brightears.io/events/new-years-eve",
       "https://brightears.io/acts",
       "https://brightears.io/artists",
@@ -38,7 +39,7 @@ describe("agency sitemap", () => {
   it("keeps public buying pages available when the roster is unavailable", async () => {
     roster.mockResolvedValue([]);
     const entries = await sitemap();
-    expect(entries).toHaveLength(13);
+    expect(entries).toHaveLength(14);
   });
 
   it("dates the pages and artists we have a real date for, and no others", async () => {

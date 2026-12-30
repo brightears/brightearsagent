@@ -91,6 +91,11 @@ export default function PrivacyPage() {
           prepare a proposal and coordinate any service you subsequently agree with us.
         </p>
         <p>
+          On our music concept page, your answers stay in your browser and in the address of your
+          concept. If you send us the concept, we receive those answers together with your name,
+          email, venue and message, and handle them like any other enquiry.
+        </p>
+        <p>
           Your enquiry is stored in our Render-hosted database and shared with our operations
           workflow through authenticated access. Our operations assistant Vinyl uses Anthropic&rsquo;s
           Claude to help review enquiries and bring them to the team. Correspondence may be handled through our Bright Ears Google

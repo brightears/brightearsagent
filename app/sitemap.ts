@@ -20,6 +20,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     { url: `${origin}/events`, changeFrequency: "monthly", priority: 0.9 },
     ...SEARCH_PAGES.map(({ page }) => ({ url: `${origin}${page!.path}`, changeFrequency: "monthly" as const, priority: 0.8 })),
     ...(djCostPageIsPublic() ? [{ url: `${origin}${DJ_COST_PATH}`, changeFrequency: "monthly" as const, priority: 0.8 }] : []),
+    { url: `${origin}/music-concept`, changeFrequency: "monthly", priority: 0.8 },
     { url: `${origin}/events/new-years-eve`, changeFrequency: "weekly", priority: 0.8 },
     { url: `${origin}/acts`, changeFrequency: "monthly", priority: 0.8 },
     { url: `${origin}/artists`, changeFrequency: "weekly", priority: 0.8 },

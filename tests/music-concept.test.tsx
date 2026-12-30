@@ -1,33 +1,57 @@
 import { readFileSync } from "node:fs";
 import { renderToStaticMarkup } from "react-dom/server";
-import { afterEach, describe, expect, it, vi } from "vitest";
+import { describe, expect, it } from "vitest";
 import { MusicConcept } from "@/components/music-concept";
-import robots from "@/app/robots";
+import OldPrivateLink from "@/app/(marketing)/music-concept/[code]/page";
+import { metadata } from "@/app/(marketing)/music-concept/page";
+import { ENQUIRY_ACT_OPTIONS, ENQUIRY_NIGHTS, ENQUIRY_VENUE_TYPES } from "@/lib/agency/acts";
+import { inquirySchema } from "@/lib/agency/inquiry-contract";
+import { conceptBrief } from "@/lib/agency/concept/enquiry";
 import { answersFromHash, blankAnswers, conceptArtists, CONCEPT_SAMPLES, CONCEPT_TEXTS, describeConcept, encodeAnswers, makeConcept } from "@/lib/agency/concept";
-import { conceptCodeValid } from "@/lib/agency/concept/access";
 import copiedArtists from "@/lib/agency/concept/data/artists.js";
 
 const website = (copiedArtists as { id: string; name: string; genres: string[] }[]).map(a => ({ id: a.id, name: a.name, genres: a.genres, image: `/agency/roster/${a.id}.jpg` }));
 const artists = conceptArtists(website);
 const sample = (key: string) => answersFromHash(`#sample=${key}`)!;
-afterEach(() => vi.unstubAllEnvs());
 
-describe("who can open the page", () => {
-  it("nobody without a code in the settings", () => {
-    vi.stubEnv("MUSIC_CONCEPT_CODE", undefined);
-    expect(conceptCodeValid("")).toBe(false);
-    vi.stubEnv("MUSIC_CONCEPT_CODE", "short");
-    expect(conceptCodeValid("short")).toBe(false);
+describe("the public page", () => {
+  it("is linked from the venue pages, the home page and the footer, and is open to search engines", () => {
+    for (const file of ["app/sitemap.ts", "app/(marketing)/layout.tsx", "app/(marketing)/page.tsx", "components/agency-service-page.tsx", "lib/agency/search-pages.ts"]) expect(readFileSync(file, "utf8"), file).toContain("/music-concept");
+    expect(metadata.robots).toBeUndefined();
+    expect(metadata.alternates?.canonical).toBe("/music-concept");
   });
-  it("only the exact code", () => {
-    vi.stubEnv("MUSIC_CONCEPT_CODE", "test-code-0001");
-    expect(conceptCodeValid("test-code-0001")).toBe(true);
-    for (const wrong of ["", "test-code-0002", "TEST-CODE-0001", "test-code-0001x"]) expect(conceptCodeValid(wrong)).toBe(false);
+  it("still opens for an old private link", () => {
+    expect(() => OldPrivateLink()).toThrow("NEXT_REDIRECT");
   });
-  it("is not announced anywhere and asks search engines to stay out", () => {
-    expect(JSON.stringify(robots())).not.toContain("music-concept");
-    for (const file of ["app/sitemap.ts", "app/(marketing)/layout.tsx", "app/(marketing)/page.tsx", "app/(marketing)/venues/page.tsx"]) expect(readFileSync(file, "utf8")).not.toContain("music-concept");
-    expect(readFileSync("app/(marketing)/music-concept/[code]/page.tsx", "utf8")).toContain("index: false, follow: false");
+});
+
+describe("sending a concept", () => {
+  const contact = { name: " Fixture Booker ", email: "fixture@example.invalid", venue: "FIXTURE Terrace, Bangkok", message: "" };
+  const payload = (answers: ReturnType<typeof sample>, more = {}) => {
+    const concept = makeConcept(answers, artists);
+    return { submissionKey: "7b0f3f4e-3c1c-4a49-9a51-0f4f6f1c2d3e", locale: "en", source: "music-concept", website: "", brief: { ...conceptBrief(answers, concept, describeConcept(concept, CONCEPT_TEXTS), contact), ...more } };
+  };
+  it.each(Object.keys(CONCEPT_SAMPLES))("fits the enquiry form for the example %s", key => {
+    const sent = inquirySchema.parse(payload(sample(key)));
+    expect(ENQUIRY_VENUE_TYPES.map(x => x.en)).toContain(sent.brief.venueType);
+    expect(ENQUIRY_NIGHTS.map(x => x.en)).toContain(sent.brief.nightsPerWeek);
+    expect(ENQUIRY_ACT_OPTIONS.map(x => x.en)).toContain(sent.brief.actType);
+    expect(sent.brief.conceptSummary).toContain("Never:");
+    expect(answersFromHash(new URL(sent.brief.conceptLink!).hash)).toEqual(sample(key));
+  });
+  it("knows every kind of place and stays inside the size limit with the longest answers", () => {
+    for (const type of Object.keys(CONCEPT_TEXTS.venues)) {
+      const all = (labels: object) => Object.keys(labels);
+      const long = { ...blankAnswers(), type, name: "ร".repeat(60), neverText: "ร".repeat(120), guests: all(CONCEPT_TEXTS.guests).slice(0, 3), sounds: all(CONCEPT_TEXTS.paths).slice(0, 2), never: all(CONCEPT_TEXTS.never), lateClose: "02:00", limit: "23:00" };
+      const body = payload(long);
+      expect(inquirySchema.safeParse(body).success, type).toBe(true);
+      expect(body.brief.venueType).not.toBe("Other");
+      expect(new TextEncoder().encode(JSON.stringify({ ...body, brief: { ...body.brief, name: "ร".repeat(80), venue: "ร".repeat(100), details: "ร".repeat(500) } })).length).toBeLessThan(8192);
+    }
+  });
+  it("accepts only a link to our own page", () => {
+    for (const conceptLink of ["https://example.invalid/music-concept#c=abc", "https://brightears.io/music-concept#c=a b", "https://brightears.io/music-concept#c=", "javascript:alert(1)", "https://brightears.io.example.invalid/music-concept#c=abc"])
+      expect(inquirySchema.safeParse(payload(sample("1-rooftop"), { conceptLink })).success, conceptLink).toBe(false);
   });
 });
 
