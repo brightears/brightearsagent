@@ -14,7 +14,9 @@ vi.mock("@/lib/app-url", () => ({ appUrlLenient: () => "https://brightears.io" }
 
 describe("addresses of the Thai pages", () => {
   it("cover every fixed page in the sitemap, and list nothing the sitemap leaves out but the unapproved cost page", async () => {
-    const paths = (await sitemap()).map(entry => new URL(entry.url).pathname).filter(path => !/^\/th(\/|$)/.test(path));
+    const paths = (await sitemap()).map(entry => new URL(entry.url).pathname).filter(path => !/^\/th(\/|$)/.test(path))
+      // English for everyone until a Thai version exists.
+      .filter(path => path !== "/music-concept");
     expect([...LOCALIZED_PAGES].filter(path => path !== "/dj-cost-bangkok").sort()).toEqual(paths.sort());
   });
 
@@ -22,7 +24,7 @@ describe("addresses of the Thai pages", () => {
     for (const path of ["/artists/dj-ufo", "/artists/dj-ufo/kit"]) expect(isLocalizedPath(path)).toBe(true);
   });
 
-  it.each(["/privacy", "/terms", "/discover", "/assistant", "/pricing", "/dashboard", "/onboarding", "/epk/someone", "/api/agency/inquiries", "/artists/preview/token", "/venues/bangkok"])(
+  it.each(["/privacy", "/terms", "/discover", "/assistant", "/pricing", "/dashboard", "/onboarding", "/epk/someone", "/api/agency/inquiries", "/artists/preview/token", "/venues/bangkok", "/music-concept"])(
     "do not include %s",
     path => {
       expect(isLocalizedPath(path)).toBe(false);

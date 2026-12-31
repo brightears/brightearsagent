@@ -36,6 +36,7 @@ Since 26 December 2026 each public marketing page has its own Thai address, `/th
 - Everything else (dashboard, sign-in, API, webhooks, OAuth callbacks, legal and older product pages) has no `/th` address, and its locale still comes from the cookie or browser.
 - `languageMeta()` in `lib/marketing/site.ts` writes the canonical and hreflang links. Internal links go through `localizedPath()`.
 - An artist page is announced as Thai only when the profile has a Thai biography. Without one, `/th/artists/<id>` still opens, its canonical is the English page, and it is left out of the sitemap and hreflang.
+- `/music-concept` is English for everyone and has no `/th` address until a Thai version exists.
 - `/dj-cost-bangkok` stays noindex and out of the sitemap in both languages until its prices are approved.
 
 Start the server with plain `next start`, or `-H localhost`. With `-H 127.0.0.1`, Next 16 treats every proxy rewrite as an external address: `/th` pages come back in English or fail.

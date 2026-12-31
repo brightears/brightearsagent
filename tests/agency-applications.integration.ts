@@ -26,7 +26,7 @@ const input = () => applicationSchema.parse({
     act_name: "FIXTURE duo", contact_name: "Fixture", act_type: "vocal_duo", instrument_or_role: "vocals and guitar", members: 2,
     base_city: "pattaya", years_performing: "1_3", genres: ["acoustic_pop"], settings_played: ["restaurant_dinner"],
     mix_or_video_url: "https://www.youtube.com/watch?v=fixture", preferred_channel: "email", email: "fixture@example.invalid",
-    expected_fee_per_hour_thb: "1500_2500", residency_fee_per_hour_thb: "1000_1500", event_fee_per_hour_thb: "per_event_quote",
+    expected_fee_per_hour_thb: "1500_2500", residency_fee_per_hour_thb: "1,350", event_fee_per_hour_thb: "per_event_quote",
     consent_age: true, consent_data: true,
   },
 });
@@ -98,7 +98,7 @@ async function main() {
     const exportedJson = await (await GET(new Request("https://brightears.io/api/agency/applications", { headers: auth }))).json();
     assert.equal(exportedJson.applications[0].listingConsent, true);
     // Both requested fees travel in the exported details.
-    assert.equal(exportedJson.applications[0].details.residency_fee_per_hour_thb, "1000_1500");
+    assert.equal(exportedJson.applications[0].details.residency_fee_per_hour_thb, "1,350");
     assert.equal(exportedJson.applications[0].details.event_fee_per_hour_thb, "per_event_quote");
     assert.equal(typeof exportedJson.applications[0].listingConsentAt, "string");
     assert.equal(JSON.stringify(exportedJson).includes("consent_listing"), false);

@@ -74,6 +74,12 @@ export function AgencyServicePage({ kind, th }: { kind: ServiceKind; th: boolean
 
     <AgencyClientStrip th={th}/>
 
+    {venue && <section className={`${styles.planner} ${styles.concept}`} aria-labelledby="concept-title" data-reveal>
+      <div><p className={styles.eyebrow}>{c("TRY IT NOW", "ลองได้เลย")}</p><h2 id="concept-title">{c("What should", "สถานที่ของคุณ")}<br/><em>{c("your place sound like?", "ควรมีเสียงแบบไหน?")}</em></h2></div>
+      <div><p>{c("Answer a few questions about your guests and opening hours. You get a one-page music concept for the week, with example songs and artists from our roster. Save it as a PDF and show it to your team.", "ตอบคำถามสั้น ๆ เรื่องแขกและเวลาเปิดร้าน แล้วรับแนวดนตรีหนึ่งหน้าสำหรับทั้งสัปดาห์ พร้อมเพลงตัวอย่างและศิลปินของเรา บันทึกเป็น PDF ได้ (หน้านี้เป็นภาษาอังกฤษ)")}</p>
+        <Link className={agency.primary} href="/music-concept">{c("Make your music concept", "สร้างแนวดนตรีของคุณ")}<span aria-hidden>↗</span></Link></div>
+    </section>}
+
     <section className={styles.approach} aria-labelledby="approach-title">
       <div className={styles.sectionHeading} data-reveal><p className={styles.eyebrow}>{c("A FEEL FOR THE DETAILS", "ใส่ใจในรายละเอียด")}</p><h2 id="approach-title">{venue ? c("Good music.", "ดนตรีที่ดี") : c("From the first arrival", "ตั้งแต่แขกคนแรก")}<br/><em>{venue ? c("A considered programme.", "โปรแกรมที่ใส่ใจ") : c("to the final track.", "จนถึงเพลงสุดท้าย")}</em></h2><p>{venue ? c("The right DJ matters. So do the brief, the schedule and the conversation after the set.", "ดีเจที่เหมาะสมสำคัญ เช่นเดียวกับบรีฟ ตารางงาน และการพูดคุยหลังจบการแสดง") : c("A clear brief gives the music a place in the event. Here’s how we work it through with you.", "บรีฟที่ชัดเจนช่วยให้ดนตรีเป็นส่วนหนึ่งของงานอย่างลงตัว นี่คือวิธีที่เราทำงานร่วมกับคุณ")}</p></div>
       <ol className={styles.steps}>{steps.map((step, i) => <li key={step.title} data-reveal><span className={styles.stepNumber} aria-hidden="true">0{i + 1}</span><div><h3>{step.title}</h3><p>{step.body}</p></div></li>)}</ol>
@@ -91,7 +97,7 @@ export function AgencyServicePage({ kind, th }: { kind: ServiceKind; th: boolean
     <aside className={styles.otherService}><p>{venue ? c("Planning one special occasion?", "กำลังจัดงานพิเศษหนึ่งครั้ง?") : c("Looking for music week after week?", "ต้องการดนตรีสำหรับทุกสัปดาห์?")}</p><Link href={l(venue ? "/events" : "/venues")}>{venue ? c("Explore event music", "ดูบริการดนตรีสำหรับอีเวนต์") : c("Explore venue programmes", "ดูโปรแกรมดนตรีสำหรับสถานที่")} <span aria-hidden>↗</span></Link></aside>
     {venue
       ? <aside className={styles.otherService}><p>{c("Want to know how a residency works, step by step?", "อยากรู้ว่าดีเจประจำเริ่มต้นและทำงานอย่างไร?")}</p><Link href={l("/venues/residencies")}>{c("DJ residencies", "ดีเจประจำ")} <span aria-hidden>↗</span></Link></aside>
-      : <aside className={styles.otherService}><p>{c("Planning a wedding or a company event?", "กำลังวางแผนงานแต่งงานหรืองานบริษัท?")}</p><span><Link href={l("/events/weddings")}>{c("Weddings", "งานแต่งงาน")} <span aria-hidden>↗</span></Link> <Link href={l("/events/corporate")}>{c("Corporate events", "งานบริษัท")} <span aria-hidden>↗</span></Link></span></aside>}
+      : <aside className={styles.otherService}><p>{c("Planning a wedding, a company event or a private party?", "กำลังวางแผนงานแต่งงาน งานบริษัท หรือปาร์ตี้ส่วนตัว?")}</p><span><Link href={l("/events/weddings")}>{c("Weddings", "งานแต่งงาน")} <span aria-hidden>↗</span></Link> <Link href={l("/events/corporate")}>{c("Corporate events", "งานบริษัท")} <span aria-hidden>↗</span></Link> <Link href={l("/events/private-parties")}>{c("Private parties", "ปาร์ตี้ส่วนตัว")} <span aria-hidden>↗</span></Link></span></aside>}
     {venue ? null
       : <aside className={styles.otherService}><p>{c("Planning 31 December, or want live musicians?", "กำลังวางแผนคืนวันที่ 31 ธันวาคม หรืออยากได้นักดนตรีสด?")}</p><span><Link href={l("/events/new-years-eve")}>{c("New Year’s Eve", "คืนส่งท้ายปีเก่า")} <span aria-hidden>↗</span></Link> <Link href={l("/acts")}>{c("Live acts", "ดนตรีสด")} <span aria-hidden>↗</span></Link></span></aside>}
     <section id="brief" className={`${agency.briefSection} ${styles.brief}`}><AgencyBrief th={th} initialOccasion={occasion} source={kind}/></section>

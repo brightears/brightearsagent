@@ -91,6 +91,11 @@ export default function PrivacyPage() {
           prepare a proposal and coordinate any service you subsequently agree with us.
         </p>
         <p>
+          On our music concept page, your answers stay in your browser and in the address of your
+          concept. If you send us the concept, we receive those answers together with your name,
+          email, venue and message, and handle them like any other enquiry.
+        </p>
+        <p>
           Your enquiry is stored in our Render-hosted database and shared with our operations
           workflow through authenticated access. Our operations assistant Vinyl uses Anthropic&rsquo;s
           Claude to help review enquiries and bring them to the team. Correspondence may be handled through our Bright Ears Google
@@ -152,6 +157,50 @@ export default function PrivacyPage() {
           </a>{" "}
           to correct or delete your application at any time.
         </p>
+      </LegalSection>
+
+      <LegalSection id="dj-clips" kicker="DJ clips and photos" title="When our DJs send us clips and photos">
+        <p>
+          If you perform for us and use the private upload page we send you, we collect the videos
+          and photos you choose, your DJ name, the venue, the date, an optional note, your page
+          language, and the time and version of the wording you agreed to. The files arrive as your
+          phone sends them, so they can include the time and place of recording.
+        </p>
+        <p>
+          We use them to edit posts for the Bright Ears social media pages. We rely on your consent
+          (Thailand PDPA section 19). You see each post before it goes online and can change your
+          mind until then. The venue may see it too. Guests and staff can appear in the raw files;
+          we blur guests&rsquo; faces before we post. Our social media team uses AI tools, including
+          Anthropic&rsquo;s Claude, to help review and edit the files.
+        </p>
+        <p>
+          The files are uploaded to private Cloudflare R2 storage with no public address, and the
+          details to our Render-hosted database. We copy both to our social media team&rsquo;s private
+          records and then delete the uploaded files. Files we have not collected within 30 days are
+          deleted, and the details in the database are deleted after 30 days. We keep our own copy
+          for making posts and delete it when you ask. A keyed hash of the submitting network
+          address limits abuse and is removed when we collect the files or, at the latest, with the
+          details. To see your files or have them deleted, or if you appear in a clip and have a
+          question, write to{" "}
+          <a href={`mailto:${CONTACT}`} className="font-semibold text-ink-stage underline decoration-ink-stage/30 underline-offset-2 hover:decoration-ink-stage">
+            {CONTACT}
+          </a>
+          .
+        </p>
+        <div lang="th" className="rounded-2xl border border-ink-stage/15 px-5 py-4">
+          <p className="font-semibold text-ink-stage">สรุปภาษาไทย (ฉบับภาษาอังกฤษด้านบนเป็นฉบับที่มีผลใช้บังคับ)</p>
+          <p className="mt-2">
+            เมื่อคุณส่งคลิปและรูปภาพผ่านหน้าอัปโหลดส่วนตัวของเรา เราเก็บไฟล์ ชื่อดีเจ สถานที่ วันที่
+            และข้อความที่คุณเขียน เพื่อตัดต่อเป็นโพสต์ของ Bright Ears โดยอาศัยความยินยอมของคุณ
+            ไฟล์อาจมีข้อมูลเวลาและสถานที่ถ่ายติดมาด้วย คุณจะได้เห็นโพสต์ก่อนเผยแพร่และเปลี่ยนใจได้ก่อนถึงตอนนั้น
+            เราเบลอใบหน้าของแขกก่อนโพสต์ และใช้เครื่องมือ AI ช่วยตรวจและตัดต่อไฟล์
+          </p>
+          <p className="mt-2">
+            ไฟล์อยู่ในพื้นที่จัดเก็บส่วนตัว เราลบไฟล์ที่อัปโหลดเมื่อบันทึกไว้แล้ว และไม่เกิน 30 วัน
+            ส่วนสำเนาที่เราบันทึกไว้ใช้ทำโพสต์ เราจะลบเมื่อคุณขอ
+            หากต้องการดูหรือลบไฟล์ เขียนถึง {CONTACT}
+          </p>
+        </div>
       </LegalSection>
 
       <LegalSection kicker="What we collect" title="Account and legacy service data">
@@ -418,7 +467,8 @@ export default function PrivacyPage() {
           </li>
           <li>
             <span className="font-semibold text-ink-stage">Cloudflare R2</span> — storage and public
-            delivery of profile photos uploaded by performers.
+            delivery of profile photos uploaded by performers, and separate private, temporary
+            storage of the clips and photos our DJs send us.
           </li>
           <li>
             <span className="font-semibold text-ink-stage">Clerk</span> — authentication and session

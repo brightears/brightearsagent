@@ -251,8 +251,8 @@
     },
     "dj-hvngyvk": {
       "hash": "6079dc33a68f7984843d7e49f51f52896712266c801dff54fac8850790151525",
-      "en": "House, Afro House and Tech House. Hvngyvk is based in Bangkok.",
-      "th": "Hvngyvk เป็นดีเจที่อยู่ในกรุงเทพฯ เล่นแนว House, Afro House, Tech House"
+      "en": "House, Afro House and Tech House. Hongyok is based in Bangkok.",
+      "th": "Hongyok เป็นดีเจที่อยู่ในกรุงเทพฯ เล่นแนว House, Afro House, Tech House"
     },
     "dj-telemaggy": {
       "hash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
@@ -504,7 +504,7 @@
     },
     {
       "id": "dj-hvngyvk",
-      "name": "Hvngyvk",
+      "name": "Hongyok",
       "image": "/agency/hero/dj-hvngyvk.png",
       "position": "50% 35%"
     }

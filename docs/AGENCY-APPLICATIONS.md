@@ -33,7 +33,7 @@ Applications never enter `/api/agency/inquiries`, so the hourly Vinyl enquiry wo
 
 The route checks origin, content type, declared length, the rate limit, the open/closed gate (cached for one minute) and the concurrency slot before it reads any of the body.
 
-The purge runs from three places: the export script, the nightly Render cron (`/api/cron/margin-guardrail`, before its retired-assistant return) and, at most once an hour, the public upload route. Deletion therefore continues if the Mac-side export stops.
+The purge runs from two places: the export script, which the operating desk on the Mac starts once a day, and, at most once an hour, the public upload route. The Render job that called `/api/cron/margin-guardrail` was deleted on 9 September 2026. If the export stops, old applications are deleted only when the next application arrives.
 
 `proxy.ts` runs on `/api/*`, and Next buffers proxied request bodies only up to 10 MB (`proxyClientMaxBodySize`), so the body limit must stay under 10 MB.
 
@@ -59,5 +59,5 @@ The roster on `/artists` is a catalogue buyers choose from. An applicant is show
 
 - `ArtistApplication.listingConsent` (false unless ticked), `listingConsentAt` (submission time) and `listingConsentVersion` (wording shown, now `listing-v2-2026-11-13`; v1 was never released) are stored for every new application. Older rows have false and no timestamp.
 - The required data consent says the form is not published or shared outside Bright Ears without asking first, and that ticking the box leads to a profile the artist checks before it goes live. Whoever builds the profile must send it to the artist first.
-- Fees, both optional, per hour for the whole act in THB, in `details`: `residency_fee_per_hour_thb` (a regular residency night; bands only) and `event_fee_per_hour_thb` (a one-off event; bands or "I quote per event"). Per hour matches how venues state budgets, so the two can be compared with a buyer's hourly budget. They are for Bright Ears only and never appear on a profile. The older single field `expected_fee_per_hour_thb` is still accepted from older pages.
+- Fees, both optional, per hour for the whole act in THB, in `details`: `residency_fee_per_hour_thb` (a regular residency night) and `event_fee_per_hour_thb` (a one-off event). The artist types an amount, stored exactly as typed (up to 40 characters), or ticks "I quote per event", stored as `per_event_quote`. Until 30 December 2026 the form offered brackets; those applications hold values such as `1500_2500`, meaning THB 1,500 to 2,500. The brackets were removed because they showed artists what others charge. Per hour matches how venues state budgets, so the two can be compared with a buyer's hourly budget. They are for Bright Ears only and never appear on a profile. The older single field `expected_fee_per_hour_thb` is still accepted from older pages.
 - The export returns all of these; `application_export.py` writes them into each inbox record, and its receipt counts `listing_consented`.

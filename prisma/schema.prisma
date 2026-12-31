@@ -863,3 +863,43 @@ model CatalogueProfileEvent {
 
   @@index([slug, at])
 }
+
+// One set of clips and photos a DJ sent through the private /clips page. The
+// files are in a private R2 bucket until the Mac-side command has fetched them.
+model ClipVisit {
+  id             String     @id @default(uuid())
+  /// SHA-256 of the browser's own random key. The key authorises this visit only.
+  keyHash        String     @unique
+  requestHash    String
+  createdAt      DateTime   @default(now())
+  locale         String
+  djName         String
+  venue          String
+  playedOn       String // YYYY-MM-DD, as the DJ entered it
+  note           String?
+  consentVersion String
+  clientHash     String?
+  fetchedAt      DateTime?
+  files          ClipFile[]
+
+  @@index([fetchedAt, createdAt])
+  @@index([createdAt])
+}
+
+model ClipFile {
+  id          String    @id @default(uuid())
+  visitId     String
+  visit       ClipVisit @relation(fields: [visitId], references: [id], onDelete: Cascade)
+  position    Int
+  name        String
+  byteSize    Int
+  partSize    Int
+  status      String    @default("uploading") // uploading | stored | refused | cancelled | fetched
+  storageKey  String    @unique
+  uploadId    String?
+  contentType String?
+  etag        String?
+
+  @@unique([visitId, position])
+  @@index([status])
+}

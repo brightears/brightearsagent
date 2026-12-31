@@ -1,3 +1,4 @@
+import { readFileSync } from "node:fs";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import { renderToStaticMarkup } from "react-dom/server";
 import {
@@ -51,12 +52,20 @@ describe("artist application contract", () => {
     expect(issues({ consent_age: false }).map(issue => issue.field)).toContain("consent_age");
     expect(issues({ consent_data: false }).map(issue => issue.field)).toContain("consent_data");
   });
-  it("takes optional residency and event fees, and still accepts the old single fee field", () => {
-    const parsed = applicationFieldsSchema.parse(fields({ residency_fee_per_hour_thb: "1000_1500", event_fee_per_hour_thb: "per_event_quote" }));
-    expect([parsed.residency_fee_per_hour_thb, parsed.event_fee_per_hour_thb]).toEqual(["1000_1500", "per_event_quote"]);
-    expect(applicationFieldsSchema.parse(fields()).residency_fee_per_hour_thb).toBe("");
+  it("keeps typed fees exactly as written, and both are optional", () => {
+    const fee = (value: string) => applicationFieldsSchema.parse(fields({ residency_fee_per_hour_thb: value, event_fee_per_hour_thb: value }));
+    for (const value of ["1350", "1,350", "7,777.50"]) expect([fee(value).residency_fee_per_hour_thb, fee(value).event_fee_per_hour_thb]).toEqual([value, value]);
+    const empty = applicationFieldsSchema.parse(fields());
+    expect([empty.residency_fee_per_hour_thb, empty.event_fee_per_hour_thb]).toEqual(["", ""]);
+    expect(issues({ event_fee_per_hour_thb: "1101234567890" })).toContainEqual({ field: "event_fee_per_hour_thb", code: "id_number" });
+  });
+  it("takes \"I quote per event\" for events only", () => {
+    expect(applicationFieldsSchema.parse(fields({ event_fee_per_hour_thb: "per_event_quote" })).event_fee_per_hour_thb).toBe("per_event_quote");
     expect(issues({ residency_fee_per_hour_thb: "per_event_quote" }).map(issue => issue.field)).toContain("residency_fee_per_hour_thb");
-    expect(applicationFieldsSchema.parse(fields({ expected_fee_per_hour_thb: "1500_2500" })).expected_fee_per_hour_thb).toBe("1500_2500");
+  });
+  it("still accepts brackets from pages opened before the change, and the old single fee field", () => {
+    const old = applicationFieldsSchema.parse(fields({ residency_fee_per_hour_thb: "1000_1500", event_fee_per_hour_thb: "over_6000", expected_fee_per_hour_thb: "1500_2500" }));
+    expect([old.residency_fee_per_hour_thb, old.event_fee_per_hour_thb, old.expected_fee_per_hour_thb]).toEqual(["1000_1500", "over_6000", "1500_2500"]);
   });
   it("treats the public profile consent as optional and false unless ticked", () => {
     expect(applicationFieldsSchema.parse(fields()).consent_listing).toBe(false);
@@ -225,6 +234,18 @@ describe("photo preparation", () => {
 });
 
 describe("application form", () => {
+  // Owner decision, 30 Dec 2026: artists must not see what others charge.
+  it("asks for fees without showing any amount, in the page or in its code", () => {
+    for (const th of [false, true]) {
+      const html = renderToStaticMarkup(<ArtistApplicationForm th={th}/>);
+      expect(html).not.toMatch(/\d,\d{3}|\d{4}_|_\d{4}/);
+      const boxes = (html.match(/<input[^>]*>/g) ?? []).filter(tag => /inputmode="numeric"/i.test(tag) && /maxlength="40"/i.test(tag));
+      expect(boxes).toHaveLength(2);
+      for (const box of boxes) { expect(box).toContain('value=""'); expect(box).not.toMatch(/placeholder|required/); }
+      expect(html).toContain(th ? "เสนอราคาแยกตามแต่ละงาน" : "I quote per event");
+    }
+    for (const file of ["components/artist-application-form.tsx", "lib/agency/application-contract.ts"]) expect(readFileSync(file, "utf8"), file).not.toMatch(/THB \d|\d,\d{3} บาท|\d{4}_\d{4}|(under|over)_\d{4}/);
+  });
   it("shows the same fields and consent in English and Thai", () => {
     const en = renderToStaticMarkup(<ArtistApplicationForm th={false}/>);
     const th = renderToStaticMarkup(<ArtistApplicationForm th/>);

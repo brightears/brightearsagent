@@ -3,7 +3,7 @@ import { randomUUID } from "node:crypto";
 import { db } from "@/lib/db";
 import { InquiryError } from "@/lib/agency/inquiry-contract";
 import {
-  catalogueProfileSchema, cataloguePhoto, deleteCatalogueProfile, listCatalogueProfiles, previewCatalogueArtist, publishCatalogueProfile,
+  catalogueChangeDays, catalogueProfileSchema, cataloguePhoto, deleteCatalogueProfile, listCatalogueProfiles, previewCatalogueArtist, publishCatalogueProfile,
   publishedCatalogueArtists, rotateCataloguePreview, unpublishCatalogueProfile, upsertCatalogueProfile,
 } from "@/lib/agency/catalogue";
 import { POST as DESK, GET as DESK_LIST } from "@/app/api/agency/catalogue/route";
@@ -84,6 +84,17 @@ async function main() {
     assert.deepEqual(live[0].actTags, ["sax", "dj"]);
     assert.equal(live[0].photoCredit, "Fixture Studio");
     assert.equal((await PUBLIC_PHOTO(new Request("https://brightears.io/x"), { params: Promise.resolve({ slug: "fixture-sax" }) })).status, 200);
+    // The sitemap date follows publishing and saved edits, not a new preview link.
+    const { id: profileId } = await db.catalogueProfile.findUniqueOrThrow({ where: { slug: "fixture-sax" }, select: { id: true } });
+    const logged = await db.catalogueProfileEvent.findMany({ where: { profileId } });
+    const moveTo = (action: string, at: string) => db.catalogueProfileEvent.updateMany({ where: { profileId, action }, data: { at: new Date(at) } });
+    await moveTo("updated", "2026-11-14T03:00:00Z");
+    await moveTo("published", "2026-11-16T18:30:00Z");
+    assert.deepEqual([...await catalogueChangeDays()], [["fixture-sax", "2026-11-17"]]);
+    await moveTo("updated", "2026-11-20T03:00:00Z");
+    assert.deepEqual([...await catalogueChangeDays()], [["fixture-sax", "2026-11-20"]]);
+    for (const { id, at } of logged) await db.catalogueProfileEvent.update({ where: { id }, data: { at } });
+
     // Nothing private reaches the public data.
     const publicJson = JSON.stringify(live);
     for (const value of [...Object.values(PRIVATE), ref, "listing-v2", "consent", "previewTokenHash", rotated.previewToken]) assert.equal(publicJson.includes(value), false, value);
@@ -91,6 +102,7 @@ async function main() {
     // Unpublishing takes the profile, photo and preview off at once.
     await unpublishCatalogueProfile("fixture-sax", "Artist asked, LINE 17 Nov");
     assert.deepEqual(await publishedCatalogueArtists(), []);
+    assert.equal((await catalogueChangeDays()).size, 0);
     assert.equal((await PUBLIC_PHOTO(new Request("https://brightears.io/x"), { params: Promise.resolve({ slug: "fixture-sax" }) })).status, 404);
     assert.equal(await previewCatalogueArtist(rotated.previewToken), null);
 

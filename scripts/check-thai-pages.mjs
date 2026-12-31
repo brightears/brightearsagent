@@ -48,8 +48,16 @@ const listed = entries.map(pathOf);
 const profiles = listed.filter(path => /^\/artists\/./.test(path));
 // Reachable but not in the sitemap: the unapproved cost page and the photo kits.
 const kits = (await Promise.all(profiles.map(async path => ((await get(target, `${path}/kit`)).status === 200 ? `${path}/kit` : null)))).filter(Boolean);
-const english = [...listed.filter(path => !isThai(path)), "/dj-cost-bangkok", ...kits];
+// English for everyone until a Thai version exists: no /th address, no hreflang.
+const englishOnly = ["/music-concept"];
+const english = [...listed.filter(path => !isThai(path) && !englishOnly.includes(path)), "/dj-cost-bangkok", ...kits];
 const paired = path => listed.includes(thaiOf(path.replace(/\/kit$/, ""))) || path === "/dj-cost-bangkok";
+
+for (const path of englishOnly) {
+  const page = read((await get(target, path)).html);
+  check(page.canonical[0] === absolute(path) && page.languageCount === 0, `${path} claims a Thai version it does not have`);
+  check((await get(target, thaiOf(path))).status === 404, `${thaiOf(path)} should not exist`);
+}
 
 const linked = new Set();
 let translated = 0;
@@ -93,7 +101,7 @@ if (before) {
     .replace(/<link[^>]*hreflang=[^>]*>/gi, "").replace(/<input type="hidden" name="returnTo"[^>]*>/g, "")
     .replace(/\$ACTION_[^"]*"[^>]*/g, "").replace(/<link rel="(?:stylesheet|preload)"[^>]*\/_next\/static\/[^>]*>/g, "")
     .replace(/\/_next\/static\/[^"?&]*/g, "").replace(/dpl=[\w-]+/g, "").replace(/\s?class="[^"]*"/g, "");
-  for (const path of [...english, "/privacy", "/terms", "/discover", "/assistant"]) {
+  for (const path of [...english, ...englishOnly, "/privacy", "/terms", "/discover", "/assistant"]) {
     const [now, then] = await Promise.all([get(target, path), get(before, path)]);
     check(now.status === then.status, `${path} answers ${now.status}, before ${then.status}`);
     const [a, b] = [comparable(now.html), comparable(then.html)];

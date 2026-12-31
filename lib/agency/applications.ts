@@ -166,8 +166,8 @@ export async function purgeExportedApplications(now = Date.now()) {
 let lastPurge = 0;
 /**
  * Runs the purge at most once an hour per process, without blocking the caller.
- * Called from the public upload route and the nightly Render cron so deletion
- * does not depend on the Mac-side export running.
+ * Called from the public upload route, so deletion does not depend only on the
+ * Mac-side export. No Render job calls the purge since 9 September 2026.
  */
 export function purgeApplicationsSoon(now = Date.now()): void {
   if (now - lastPurge < 3_600_000) return;

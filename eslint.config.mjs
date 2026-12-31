@@ -16,6 +16,8 @@ const eslintConfig = defineConfig([
     "tutorial/**",
     // Prisma-generated client — never our code to lint.
     "app/generated/**",
+    // Exact copies of the music concept tool, which runs without a bundler.
+    "lib/agency/concept/**/*.js",
   ]),
   {
     rules: {
