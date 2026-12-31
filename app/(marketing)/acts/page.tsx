@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { AgencySearchPage, searchPageMetadata } from "@/components/agency-search-page";
-import { BUYER_ACTS } from "@/lib/agency/acts";
+import { BUYER_ACTS, CARDS_HEADING } from "@/lib/agency/acts";
 import { ACTS } from "@/lib/agency/landing-pages";
 import { getRequestLocale } from "@/lib/i18n/server";
 import landing from "../landing.module.css";
@@ -19,7 +19,7 @@ export default async function ActsPage({ searchParams }: { searchParams: Promise
   const config = chosen ? { ...ACTS, brief: { ...ACTS.brief, actType: chosen.enquiry } } : ACTS;
   return <AgencySearchPage config={config}>
     <section className={landing.acts} aria-labelledby="acts-title">
-      <header><p className={styles.eyebrow}>{th ? "รูปแบบการแสดง" : "ACT FORMATS"}</p><h2 id="acts-title">{th ? "เลือกรูปแบบ" : "Choose a format."}<br/><em>{th ? "แล้วเราเสนอผู้แสดง" : "We propose the performers."}</em></h2><p>{th ? "แต่ละรูปแบบด้านล่างคือสิ่งที่เราวางขอบเขตและเสนอราคาให้ได้ ศิลปินที่ว่างขึ้นอยู่กับวันที่ของคุณ" : "Each format below is something we can scope and quote. Which performers are free depends on your date."}</p></header>
+      <header><p className={styles.eyebrow}>{t(CARDS_HEADING.eyebrow)}</p><h2 id="acts-title">{t(CARDS_HEADING.title[0])}<br/><em>{t(CARDS_HEADING.title[1])}</em></h2><p>{t(CARDS_HEADING.body)}</p></header>
       <ul className={landing.actGrid}>{BUYER_ACTS.map((act, i) => <li key={act.id} className={landing.actCard} data-reveal>
         <span aria-hidden="true">0{i + 1}</span>
         <h3>{t(act.name)}</h3>
