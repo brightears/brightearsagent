@@ -1,5 +1,6 @@
 // Act types Bright Ears presents to buyers and accepts applications for.
-// Formats only: no artist, photo, client or result belongs in this file.
+// The /acts cards name artists from the public catalogue: if one of them is hidden or leaves, change that card.
+// No photo, client or result belongs in this file.
 // Application ids follow team/talent/application-form-spec.md (v1, 10 Nov 2026).
 
 export type ActType = "dj" | "dj_with_live" | "solo_instrumentalist" | "singer" | "vocal_duo" | "acoustic_duo_trio" | "jazz_band" | "band" | "percussionist" | "mc_host" | "other";
@@ -18,7 +19,7 @@ export const ACT_TYPE_LABELS: Record<ActType, { en: string; th: string }> = {
   other: { en: "Other", th: "อื่น ๆ" },
 };
 
-/** Buyer-facing groups on /acts. Each lists formats we can scope, not acts on file. */
+/** Buyer-facing groups on /acts, in page order: what the catalogue holds first, then what we look for on request. */
 export type BuyerAct = {
   id: "dj" | "dj_live" | "solo" | "vocal" | "small_band" | "mc";
   applicationTypes: ActType[];
@@ -31,42 +32,49 @@ export type BuyerAct = {
 
 export const BUYER_ACTS: BuyerAct[] = [
   {
+    id: "dj_live", enquiry: "DJ with a live musician", applicationTypes: ["dj_with_live", "percussionist"],
+    name: { en: "DJ with a live musician", th: "ดีเจร่วมกับนักดนตรีสด" },
+    body: { en: "The DJ plays the whole session and the musician joins for the parts you choose. Sir i Sax plays saxophone, flute or bongos alongside a DJ. Kozy Kui plays saxophone over his own DJ sets.", th: "ดีเจเล่นตลอดช่วงงาน และนักดนตรีเข้ามาเล่นในช่วงที่คุณเลือก Sir i Sax เล่นแซกโซโฟน ฟลุต หรือบองโกคู่กับดีเจ ส่วน Kozy Kui เล่นแซกโซโฟนสดบนเซ็ตดีเจของตัวเอง" },
+    settings: { en: "Brunches · sunset sessions · receptions · launches", th: "บรันช์ · ช่วงพระอาทิตย์ตก · งานเลี้ยงรับรอง · งานเปิดตัว" },
+  },
+  {
+    id: "solo", enquiry: "Solo instrumentalist", applicationTypes: ["solo_instrumentalist"],
+    name: { en: "Solo violin or saxophone", th: "ไวโอลินหรือแซกโซโฟนเดี่ยว" },
+    body: { en: "For a ceremony, a cocktail hour or a dinner where guests want to talk. Yusa is a classically trained violinist who also plays European pop, Thai pop and Isaan music.", th: "สำหรับช่วงพิธี ค็อกเทล หรือมื้อค่ำที่แขกอยากคุยกัน Yusa เป็นนักไวโอลินที่เรียนมาทางดนตรีคลาสสิก และเล่นเพลงป๊อปยุโรป เพลงป๊อปไทย และดนตรีอีสานด้วย" },
+    settings: { en: "Ceremonies · dinners · cocktail hours", th: "พิธี · มื้อค่ำ · ช่วงค็อกเทล" },
+  },
+  {
+    id: "vocal", enquiry: "Singer or vocal duo", applicationTypes: ["singer", "vocal_duo"],
+    name: { en: "Singer with guitar", th: "นักร้องพร้อมกีตาร์" },
+    body: { en: "Marco Monti sings and plays acoustic guitar, from relaxed sets to livelier ones: pop, rock, Latin and reggae. He sings mainly in English, with songs in Italian, Spanish, Portuguese and Thai. He is based in Phuket.", th: "Marco Monti ร้องเพลงและเล่นกีตาร์อะคูสติก ตั้งแต่เซ็ตสบาย ๆ ไปจนถึงเซ็ตที่สนุกขึ้น ทั้งป๊อป ร็อก ละติน และเร็กเก้ ร้องภาษาอังกฤษเป็นหลัก และมีเพลงภาษาอิตาลี สเปน โปรตุเกส และไทย เขาอยู่ที่ภูเก็ต" },
+    settings: { en: "Resorts · restaurants · private events", th: "รีสอร์ต · ร้านอาหาร · งานส่วนตัว" },
+  },
+  {
     id: "dj", enquiry: "DJ", applicationTypes: ["dj"],
     name: { en: "Resident and guest DJs", th: "ดีเจประจำและดีเจรับเชิญ" },
     body: { en: "The core of our venue programmes. One DJ for a lounge evening, or two DJs splitting a night into an early and a late set.", th: "หัวใจของโปรแกรมดนตรีประจำสถานที่ ดีเจหนึ่งคนสำหรับค่ำคืนในเลานจ์ หรือดีเจสองคนแบ่งเป็นเซ็ตหัวค่ำและเซ็ตดึก" },
     settings: { en: "Hotel bars · rooftops · restaurants · events", th: "บาร์ในโรงแรม · รูฟท็อป · ร้านอาหาร · อีเวนต์" },
   },
   {
-    id: "dj_live", enquiry: "DJ with a live musician", applicationTypes: ["dj_with_live", "percussionist"],
-    name: { en: "DJ with a live musician", th: "ดีเจร่วมกับนักดนตรีสด" },
-    body: { en: "A DJ joined by saxophone, percussion, violin or a vocalist. The DJ holds the groove and the musician plays over it.", th: "ดีเจเล่นร่วมกับแซกโซโฟน เพอร์คัชชัน ไวโอลิน หรือนักร้อง ดีเจคุมจังหวะ นักดนตรีเล่นสดไปพร้อมกัน" },
-    settings: { en: "Brunches · sunset sessions · receptions · launches", th: "บรันช์ · ช่วงพระอาทิตย์ตก · งานเลี้ยงรับรอง · งานเปิดตัว" },
-  },
-  {
-    id: "solo", enquiry: "Solo instrumentalist", applicationTypes: ["solo_instrumentalist"],
-    name: { en: "Solo instrumentalists", th: "นักดนตรีเดี่ยว" },
-    body: { en: "Saxophone, violin, piano or guitar on its own, for rooms where music should stay in the background until someone stops to listen.", th: "แซกโซโฟน ไวโอลิน เปียโน หรือกีตาร์เดี่ยว สำหรับพื้นที่ที่ดนตรีควรคลออยู่เบื้องหลัง แต่ไพเราะพอให้คนหยุดฟัง" },
-    settings: { en: "Lobbies · dinners · cocktail hours", th: "ล็อบบี้ · มื้อค่ำ · ช่วงค็อกเทล" },
-  },
-  {
-    id: "vocal", enquiry: "Singer or vocal duo", applicationTypes: ["singer", "vocal_duo"],
-    name: { en: "Singers and vocal duos", th: "นักร้องและนักร้องคู่" },
-    body: { en: "A singer with backing tracks, or a duo with guitar or keys. Tell us the languages your guests speak and the songs they expect.", th: "นักร้องพร้อมแบ็กกิ้งแทร็ก หรือนักร้องคู่พร้อมกีตาร์หรือคีย์บอร์ด บอกเราว่าแขกของคุณใช้ภาษาอะไร และคาดหวังเพลงแบบไหน" },
-    settings: { en: "Dinners · weddings · private parties", th: "มื้อค่ำ · งานแต่งงาน · งานส่วนตัว" },
-  },
-  {
     id: "small_band", enquiry: "Acoustic or jazz trio", applicationTypes: ["acoustic_duo_trio", "jazz_band", "band"],
-    name: { en: "Acoustic and jazz trios", th: "วงอะคูสติกและวงแจ๊ส" },
-    body: { en: "Two or three musicians for jazz, bossa nova, soul or acoustic pop. Space, power and sound are agreed before we confirm.", th: "นักดนตรี 2–3 คน เล่นแจ๊ส บอสซาโนวา โซล หรืออะคูสติกป๊อป เราตกลงเรื่องพื้นที่ ไฟฟ้า และเครื่องเสียงก่อนยืนยันงาน" },
-    settings: { en: "Brunches · dinners · gala receptions", th: "บรันช์ · มื้อค่ำ · งานกาลา" },
+    name: { en: "Trios and bands, on request", th: "วงทรีโอและวงดนตรี (สอบถามได้)" },
+    body: { en: "Our catalogue has no band yet. Tell us the style, the number of musicians and your budget, and we look for one for your date.", th: "ตอนนี้ยังไม่มีวงดนตรีในแคตตาล็อกของเรา บอกแนวเพลง จำนวนนักดนตรี และงบประมาณ แล้วเราจะหาวงสำหรับวันของคุณ" },
+    settings: { en: "Dinners · weddings · company parties", th: "มื้อค่ำ · งานแต่งงาน · งานเลี้ยงบริษัท" },
   },
   {
     id: "mc", enquiry: "MC or host", applicationTypes: ["mc_host"],
-    name: { en: "MCs and hosts", th: "พิธีกรและ MC" },
-    body: { en: "A host in Thai, English or both, to run the programme, the countdown and the moments a DJ should not have to announce.", th: "พิธีกรภาษาไทย อังกฤษ หรือทั้งสองภาษา ดำเนินรายการ นับถอยหลัง และช่วงประกาศที่ไม่ควรให้ดีเจทำเอง" },
-    settings: { en: "Corporate events · New Year’s Eve · galas", th: "งานองค์กร · คืนส่งท้ายปีเก่า · งานกาลา" },
+    name: { en: "MCs, on request", th: "พิธีกร (สอบถามได้)" },
+    body: { en: "Our catalogue has no MC yet. Tell us the languages and the programme, and we look for a host for your date.", th: "ตอนนี้ยังไม่มีพิธีกรในแคตตาล็อกของเรา บอกภาษาที่ต้องใช้และกำหนดการ แล้วเราจะหาพิธีกรสำหรับวันของคุณ" },
+    settings: { en: "Company events · galas · countdowns", th: "งานบริษัท · งานกาลา · งานเคาต์ดาวน์" },
   },
 ];
+
+/** Heading above the cards on /acts. */
+export const CARDS_HEADING = {
+  eyebrow: { en: "WHAT YOU CAN BOOK", th: "รูปแบบที่จองได้" },
+  title: [{ en: "Live acts and DJs", th: "ดนตรีสดและดีเจ" }, { en: "in our catalogue.", th: "ในแคตตาล็อกของเรา" }],
+  body: { en: "Artists in our catalogue play the first four formats. Bands and MCs are on request. Who is free depends on your date.", th: "ศิลปินในแคตตาล็อกของเราเล่นใน 4 รูปแบบแรก ส่วนวงดนตรีและพิธีกรสอบถามได้ ศิลปินที่ว่างขึ้นอยู่กับวันที่ของคุณ" },
+};
 
 /** Agency-app public categories we display, mapped to the buyer group. */
 export const PUBLIC_ROSTER_CATEGORIES: Record<string, BuyerAct["id"]> = {

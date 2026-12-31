@@ -14,12 +14,12 @@ import { ACTS, NEW_YEARS_EVE } from "@/lib/agency/landing-pages";
 import { AgencySearchPage, searchPageMetadata } from "@/components/agency-search-page";
 import { generateMetadata as costMetadata } from "@/app/(marketing)/dj-cost-bangkok/page";
 import { inquirySchema } from "@/lib/agency/inquiry-contract";
-import { ENQUIRY_ACT_OPTIONS, ENQUIRY_NIGHTS } from "@/lib/agency/acts";
+import { BUYER_ACTS, CARDS_HEADING, ENQUIRY_ACT_OPTIONS, ENQUIRY_NIGHTS } from "@/lib/agency/acts";
 import { APPROVED_PRICE_RANGES, CORPORATE, DJ_COST, djCostPageIsPublic, PRIVATE_PARTIES, RESIDENCIES, SAXOPHONE, SEARCH_PAGES, WEDDINGS } from "@/lib/agency/search-pages";
 import presentation from "@/lib/agency/roster-presentation.json";
 import { getRequestLocale } from "@/lib/i18n/server";
 
-const pages: [string, LandingConfig][] = [["weddings", WEDDINGS], ["corporate", CORPORATE], ["private parties", PRIVATE_PARTIES], ["residencies", RESIDENCIES], ["saxophone", SAXOPHONE], ["cost", DJ_COST]];
+const pages: [string, LandingConfig][] = [["weddings", WEDDINGS], ["corporate", CORPORATE], ["private parties", PRIVATE_PARTIES], ["residencies", RESIDENCIES], ["saxophone", SAXOPHONE], ["acts", ACTS], ["cost", DJ_COST]];
 const locales = ["en", "th"] as const;
 const artist = (id: string) => ({ id, name: `Name of ${id}`, genres: ["House", "Disco", "Funk"], image: "/agency/roster/x.jpg", links: [], gallery: [] });
 const copies = (value: unknown): Copy[] => !value || typeof value !== "object" ? []
@@ -113,6 +113,15 @@ describe("artists on buyer pages", () => {
     expect(html).toContain("<h3>Name of dj-sir-i-sax");
   });
 
+  it("give the acts page a live musician as hero, and show the other live acts", async () => {
+    roster.mockResolvedValue(ACTS.artistIds!.map(artist));
+    const { html } = await render(ACTS, "en");
+    expect(html).toMatch(/<figcaption>.*?Name of marco-monti/);
+    expect(html).not.toContain("<h3>Name of marco-monti");
+    for (const id of ["dj-sir-i-sax", "kozy-kui", "yusa"]) expect(html).toContain(`<h3>Name of ${id}`);
+    expect(ACTS.artistIds!.some(id => presentation.hiddenArtistIds.includes(id))).toBe(false);
+  });
+
   it("disappear as a section when the roster is unavailable", async () => {
     expect((await render(WEDDINGS, "en")).html).not.toContain("artists-title");
   });
@@ -169,6 +178,13 @@ describe("the pages that existed before", () => {
       for (const item of faq.mainEntity) { expect(visible).toContain(item.name); expect(visible).toContain(item.acceptedAnswer.text); }
       expect(visible).not.toMatch(/pattaya|พัทยา/i);
     }
+  });
+
+  it.each(locales)("say on /acts that bands and MCs are on request, with no price on any card (%s)", locale => {
+    expect(BUYER_ACTS.map(act => act.id)).toEqual(["dj_live", "solo", "vocal", "dj", "small_band", "mc"]);
+    for (const act of BUYER_ACTS.slice(4)) expect(act.name[locale]).toMatch(/on request|สอบถามได้/);
+    const text = copies([BUYER_ACTS, CARDS_HEADING]).map(copy => copy[locale]).join("\n");
+    expect(text).not.toMatch(/THB|฿|\bbaht\b|บาท|\d,\d{3}|\d\s?%|guarantee|รับประกัน|beat\s?breeze|bm\s?asia|background music|เพลงพื้นหลัง/i);
   });
 
   it("do the same on /acts", async () => {

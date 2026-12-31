@@ -38,21 +38,22 @@ export const NEW_YEARS_EVE: LandingConfig = {
 
 export const ACTS: LandingConfig = {
   page: {
-    path: "/acts", name: { en: "DJs, live musicians, singers and MCs", th: "ดีเจ นักดนตรีสด นักร้อง และพิธีกร" }, parents: [], serviceType: "Live music, DJ and MC booking",
-    metaTitle: { en: "Live musicians, singers, DJs & MCs in Thailand — Bright Ears", th: "นักดนตรีสด นักร้อง ดีเจ และพิธีกรในประเทศไทย — Bright Ears" },
-    metaDescription: { en: "Book a DJ with saxophone or percussion, a solo musician, a singer, an acoustic or jazz trio or an MC for hotels and events in Thailand, through one agency in Bangkok.", th: "จองดีเจร่วมกับแซกโซโฟนหรือเพอร์คัชชัน นักดนตรีเดี่ยว นักร้อง วงอะคูสติกหรือแจ๊ส และพิธีกร สำหรับโรงแรมและงานอีเวนต์ในประเทศไทย ผ่านเอเจนซีเดียวในกรุงเทพฯ" },
+    path: "/acts", name: { en: "Live musicians and DJs for hire", th: "นักดนตรีสดและดีเจสำหรับงานและโรงแรม" }, parents: [], serviceType: "Live music and DJ booking",
+    metaTitle: { en: "Live musicians & DJs for hire in Thailand — Bright Ears", th: "จ้างนักดนตรีสดและดีเจในประเทศไทย — Bright Ears" },
+    metaDescription: { en: "Book a saxophonist, a violinist, a singer with guitar or a DJ for an event, hotel brunch or dinner in Thailand. Bands and MCs on request. Based in Bangkok.", th: "จองนักแซกโซโฟน นักไวโอลิน นักร้องพร้อมกีตาร์ หรือดีเจ สำหรับงานอีเวนต์ บรันช์ในโรงแรม และมื้อค่ำในประเทศไทย วงดนตรีและพิธีกรสอบถามได้ ทีมของเราอยู่ในกรุงเทพฯ" },
   },
-  eyebrow: { en: "DJS, LIVE MUSICIANS, SINGERS & MCS", th: "ดีเจ นักดนตรีสด นักร้อง และพิธีกร" },
-  title: [{ en: "DJs and live acts,", th: "ดีเจและดนตรีสด" }, { en: "booked by one team.", th: "จองผ่านทีมเดียว" }],
-  intro: { en: "Alongside our DJs, we book live musicians, singers and MCs for hotel brunches, sunset sessions, dinners and events in Thailand. Tell us the setting and we propose a format. The quotation names the performers.", th: "นอกจากดีเจ เรายังจัดหานักดนตรีสด นักร้อง และพิธีกร สำหรับบรันช์ในโรงแรม ช่วงพระอาทิตย์ตก มื้อค่ำ และงานอีเวนต์ในประเทศไทย บอกเราว่างานเป็นแบบไหน แล้วเราจะเสนอรูปแบบที่เหมาะ ใบเสนอราคาจะระบุชื่อผู้แสดง" },
+  eyebrow: { en: "SAXOPHONE, VIOLIN, VOCALS & DJS", th: "แซกโซโฟน ไวโอลิน นักร้อง และดีเจ" },
+  title: [{ en: "Live musicians,", th: "นักดนตรีสด" }, { en: "with or without a DJ.", th: "เล่นเดี่ยวหรือคู่กับดีเจ" }],
+  intro: { en: "Book a saxophonist, a violinist or a singer with guitar for an event, a hotel brunch or a dinner. You can add one of our DJs to the same quotation. We are based in Bangkok and book artists across Thailand.", th: "จองนักแซกโซโฟน นักไวโอลิน หรือนักร้องพร้อมกีตาร์ สำหรับงานอีเวนต์ บรันช์ในโรงแรม หรือมื้อค่ำ และเพิ่มดีเจของเราในใบเสนอราคาเดียวกันได้ เราอยู่ในกรุงเทพฯ และจัดหาศิลปินทั่วประเทศไทย" },
   action: { en: "Ask about a live act", th: "สอบถามเรื่องดนตรีสด" },
+  heroFromRoster: [{ id: "marco-monti", position: "50% 40%" }, { id: "yusa", position: "50% 30%" }],
+  stamp: "BRUNCH / DINNER / PARTY",
+  // Shown only when neither hero artist can be loaded.
   heroPanel: [
     { en: "DJ + saxophone", th: "ดีเจ + แซกโซโฟน" },
-    { en: "DJ + percussion", th: "ดีเจ + เพอร์คัชชัน" },
-    { en: "Solo violin or piano", th: "ไวโอลินหรือเปียโนเดี่ยว" },
-    { en: "Vocal duo", th: "นักร้องคู่" },
-    { en: "Jazz trio", th: "วงแจ๊ส 3 ชิ้น" },
-    { en: "MC / host", th: "พิธีกร / MC" },
+    { en: "Solo violin", th: "ไวโอลินเดี่ยว" },
+    { en: "Singer with guitar", th: "นักร้องพร้อมกีตาร์" },
+    { en: "DJ", th: "ดีเจ" },
   ],
   evidence: {
     heading: { en: "LIVE MUSIC WE HAVE DELIVERED", th: "ดนตรีสดที่เราเคยจัด" },
@@ -67,9 +68,25 @@ export const ACTS: LandingConfig = {
     { title: { en: "Check what the room can take", th: "ตรวจสอบสิ่งที่พื้นที่รองรับได้" }, body: { en: "Live acts need space, power, monitors and microphones. We confirm these with the performers and your team before the date.", th: "ดนตรีสดต้องการพื้นที่ ไฟฟ้า มอนิเตอร์ และไมโครโฟน เรายืนยันเรื่องเหล่านี้กับผู้แสดงและทีมของคุณก่อนถึงวันงาน" } },
     { title: { en: "One quotation, one contact", th: "ใบเสนอราคาเดียว ผู้ติดต่อคนเดียว" }, body: { en: "DJs and live acts come in the same quotation and the same schedule, so your team deals with one agency.", th: "ดีเจและดนตรีสดอยู่ในใบเสนอราคาและตารางงานเดียวกัน ทีมของคุณจึงติดต่อกับเอเจนซีเดียว" } },
   ],
+  checklist: {
+    heading: [{ en: "WHAT TO TELL US", th: "ข้อมูลที่ควรแจ้ง" }, { en: "Seven things", th: "7 เรื่อง" }, { en: "for a clear quote.", th: "เพื่อใบเสนอราคาที่ชัดเจน" }],
+    items: [
+      { en: "The date and the venue", th: "วันและสถานที่" },
+      { en: "When the music starts and stops", th: "เวลาเริ่มและจบของดนตรี" },
+      { en: "What guests are doing: arriving, eating, talking or dancing", th: "ช่วงนั้นแขกทำอะไร เช่น เดินทางมาถึง รับประทานอาหาร พูดคุย หรือเต้นรำ" },
+      { en: "Indoors or outdoors, and the space for the performers", th: "ในร่มหรือกลางแจ้ง และพื้นที่สำหรับผู้แสดง" },
+      { en: "Speakers, mixer and microphones at the venue", th: "ลำโพง มิกเซอร์ และไมโครโฟนที่สถานที่มี" },
+      { en: "The languages your guests speak, and songs you would like", th: "ภาษาที่แขกใช้ และเพลงที่อยากได้" },
+      { en: "Your budget", th: "งบประมาณ" },
+    ],
+  },
+  artistIds: ["dj-sir-i-sax", "kozy-kui", "yusa", "marco-monti", "dj-camilo", "dj-mizuyo"],
   questions: [
+    { q: { en: "Can we book a live band for an event in Bangkok?", th: "จองวงดนตรีสดสำหรับงานในกรุงเทพฯ ได้ไหม?" }, a: { en: "You can ask us to look for one. There is no band in our catalogue yet. Send the date, the style of music, the number of musicians and your budget. We tell you whether we found a band that fits before you agree to anything.", th: "ให้เราช่วยหาได้ ตอนนี้ยังไม่มีวงดนตรีในแคตตาล็อกของเรา ส่งวันงาน แนวเพลง จำนวนนักดนตรี และงบประมาณมา เราจะแจ้งว่าพบวงที่เหมาะหรือไม่ก่อนที่คุณจะตกลงใด ๆ" } },
+    { q: { en: "What does a live musician cost?", th: "จ้างนักดนตรีสดราคาเท่าไร?" }, a: { en: "It depends on the date, the playing time, the number of performers, the travel and the sound equipment. Send us those and we quote for that scope.", th: "ขึ้นอยู่กับวันที่ เวลาเล่น จำนวนผู้แสดง การเดินทาง และเครื่องเสียง แจ้งข้อมูลเหล่านี้มา แล้วเราจะเสนอราคาตามขอบเขตงาน" } },
     { q: { en: "Can a live act use our sound system?", th: "ดนตรีสดใช้เครื่องเสียงของสถานที่ได้ไหม?" }, a: { en: "Often, yes. Tell us what the venue has. We check power, monitors and microphones with the performers before we confirm.", th: "ส่วนใหญ่ใช้ได้ แจ้งอุปกรณ์ที่สถานที่มี เราจะตรวจสอบไฟฟ้า มอนิเตอร์ และไมโครโฟนกับผู้แสดงก่อนยืนยัน" } },
-    { q: { en: "Can we add a musician to an existing DJ night?", th: "เพิ่มนักดนตรีในคืนที่มีดีเจอยู่แล้วได้ไหม?" }, a: { en: "Yes. A saxophonist or percussionist can play over the DJ for part of the evening. We agree the hours and the volume with your team.", th: "ได้ นักแซกโซโฟนหรือนักเพอร์คัชชันเล่นร่วมกับดีเจในบางช่วงของค่ำคืนได้ เราตกลงช่วงเวลาและระดับเสียงกับทีมของคุณ" } },
+    { q: { en: "Can we add a musician to an existing DJ night?", th: "เพิ่มนักดนตรีในคืนที่มีดีเจอยู่แล้วได้ไหม?" }, a: { en: "Yes. A saxophonist can play over the DJ for part of the evening. We agree the hours and the volume with your team.", th: "ได้ นักแซกโซโฟนเล่นร่วมกับดีเจในบางช่วงของค่ำคืนได้ เราตกลงช่วงเวลาและระดับเสียงกับทีมของคุณ" } },
+    { q: { en: "Do the artists travel?", th: "ศิลปินเดินทางไปเล่นต่างจังหวัดได้ไหม?" }, a: { en: "Yes. Most of our artists live in Bangkok and some live elsewhere in Thailand. If the booking needs transport or an overnight stay, the quotation lists it.", th: "ได้ ศิลปินส่วนใหญ่ของเราอยู่ในกรุงเทพฯ และบางส่วนอยู่จังหวัดอื่น หากงานต้องมีค่าเดินทางหรือที่พัก เราจะระบุไว้ในใบเสนอราคา" } },
     { q: { en: "How is the booking confirmed?", th: "ยืนยันการจองอย่างไร?" }, a: { en: "An enquiry starts the conversation. The booking is confirmed after the performers, date, scope, fee and payment terms have been agreed with our team.", th: "การสอบถามเป็นจุดเริ่มต้นของการพูดคุย การจองจะยืนยันหลังจากตกลงผู้แสดง วัน ขอบเขตงาน ค่าบริการ และเงื่อนไขชำระเงินกับทีมแล้ว" } },
   ],
   other: [
@@ -77,7 +94,7 @@ export const ACTS: LandingConfig = {
     { text: { en: "Looking for music week after week?", th: "ต้องการดนตรีประจำทุกสัปดาห์หรือไม่?" }, href: "/venues", link: { en: "Venue programmes", th: "โปรแกรมดนตรีสำหรับสถานที่" } },
     { text: { en: "Planning 31 December?", th: "กำลังวางแผนคืนวันที่ 31 ธันวาคม?" }, href: "/events/new-years-eve", link: { en: "New Year’s Eve entertainment", th: "ความบันเทิงคืนส่งท้ายปีเก่า" } },
   ],
-  brief: { occasion: { en: "A brand or corporate event", th: "งานแบรนด์หรือองค์กร" }, source: "acts", actType: "DJ with a live musician" },
+  brief: { occasion: { en: "", th: "" }, source: "acts", actType: "DJ with a live musician" },
 };
 
 export const LANDING_PAGES = { NEW_YEARS_EVE, ACTS };
