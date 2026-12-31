@@ -104,7 +104,7 @@ export const CORPORATE: LandingConfig = {
     metaDescription: { en: "DJs and live musicians for company parties, launches, conferences and gala dinners in Thailand. What to put in the brief and how booking works.", th: "ดีเจและนักดนตรีสดสำหรับงานเลี้ยงบริษัท งานเปิดตัว งานประชุม และกาลาดินเนอร์ในประเทศไทย พร้อมข้อมูลที่ควรใส่ในบรีฟและขั้นตอนการจอง" },
   },
   eyebrow: { en: "COMPANY PARTIES, LAUNCHES & GALA DINNERS", th: "งานเลี้ยงบริษัท งานเปิดตัว และกาลาดินเนอร์" },
-  title: [{ en: "Corporate event DJs,", th: "ดีเจงานบริษัท" }, { en: "and live acts.", th: "และดนตรีสด" }],
+  title: [{ en: "Corporate event DJs", th: "ดีเจงานบริษัท" }, { en: "and live acts.", th: "และดนตรีสด" }],
   intro: { en: "Artists for staff parties, product launches, conferences, award nights and client dinners. Your team or agency runs the event; we supply the artists and coordinate them with your producer. We are based in Bangkok and book artists for events in Thailand.", th: "ศิลปินสำหรับงานเลี้ยงพนักงาน งานเปิดตัวสินค้า งานประชุม งานประกาศรางวัล และมื้อค่ำรับรองลูกค้า ทีมหรือเอเจนซีของคุณดูแลงาน ส่วนเราจัดหาศิลปินและประสานงานกับโปรดิวเซอร์ของคุณ เราอยู่ในกรุงเทพฯ และจัดหาศิลปินสำหรับงานในประเทศไทย" },
   action: { en: "Send us your event brief", th: "ส่งบรีฟงานของคุณ" },
   heroArtistId: "dj-scotty-b", stamp: "ARRIVAL / AWARDS / PARTY",
