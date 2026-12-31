@@ -1,7 +1,7 @@
 # Bright Ears
 > Independent DJ and live-music agency based in Bangkok, Thailand.
 
-Bright Ears provides DJs for hotels, restaurants, rooftops, weddings, private celebrations and corporate events, and books live musicians, singers and MCs for events. Services include one-off bookings and regular venue music programmes, with artist selection, scheduling and music direction. There is one artist catalogue for Thailand.
+Bright Ears provides DJs for hotels, restaurants, rooftops, weddings, private celebrations and corporate events, and books live musicians and singers for events, with bands and MCs on request. Services include one-off bookings and regular venue music programmes, with artist selection, scheduling and music direction. There is one artist catalogue for Thailand.
 
 ## Services
 - For venues: https://brightears.io/venues

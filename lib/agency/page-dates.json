@@ -5,19 +5,19 @@
   },
   "/venues": {
     "changed": "2026-12-30",
-    "content": "0a63719db3a6"
+    "content": "9b42b784fbab"
   },
   "/events": {
-    "changed": "2026-12-30",
-    "content": "8566e6ed0b19"
+    "changed": "2026-12-31",
+    "content": "2f0b5934c32a"
   },
   "/events/weddings": {
-    "changed": "2026-12-30",
-    "content": "498179a58e09"
+    "changed": "2026-12-31",
+    "content": "736ef126b16d"
   },
   "/events/corporate": {
-    "changed": "2026-12-26",
-    "content": "226aac25c826"
+    "changed": "2026-12-31",
+    "content": "b7e990a67589"
   },
   "/events/private-parties": {
     "changed": "2026-12-30",
@@ -40,12 +40,12 @@
     "content": "036151584f05"
   },
   "/events/new-years-eve": {
-    "changed": "2026-12-26",
-    "content": "34cfb20d7be8"
+    "changed": "2026-12-31",
+    "content": "7915b8dbebbc"
   },
   "/acts": {
     "changed": "2026-12-31",
-    "content": "ebd1e90c0aa5"
+    "content": "352c1861d92a"
   },
   "/join": {
     "changed": "2026-12-03",

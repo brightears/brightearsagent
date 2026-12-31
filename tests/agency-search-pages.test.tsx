@@ -147,6 +147,23 @@ describe("/dj-cost-bangkok before prices are approved", () => {
   });
 });
 
+describe("New Year's Eve and MC wording", () => {
+  it("does not preset a year that passes", () => {
+    expect(NEW_YEARS_EVE.brief.date).toBeUndefined();
+  });
+
+  it("offers an MC only on request while the catalogue has none", async () => {
+    vi.mocked(getRequestLocale).mockResolvedValue("en");
+    const nye = await (await import("@/app/(marketing)/events/new-years-eve/page")).generateMetadata();
+    expect(`${nye.title} ${nye.description}`).not.toMatch(/\bMCs?\b/);
+    const lineUps = [NEW_YEARS_EVE, ...Object.values(SEARCH_PAGES)].flatMap(page => page.formats?.items ?? []);
+    for (const { en, th } of lineUps.filter(item => /\bMCs?\b|trio/.test(item.en))) {
+      expect(en).toContain("on request");
+      expect(th).toContain("สอบถามได้");
+    }
+  });
+});
+
 describe("the pages that existed before", () => {
   const load = async () => Object.entries({
     "/": await import("@/app/(marketing)/page"), "/venues": await import("@/app/(marketing)/venues/page"), "/events": await import("@/app/(marketing)/events/page"),

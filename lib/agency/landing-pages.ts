@@ -7,7 +7,7 @@ import type { LandingConfig } from "@/components/agency-landing-page";
 export const NEW_YEARS_EVE: LandingConfig = {
   eyebrow: { en: "31 DECEMBER · THAILAND", th: "31 ธันวาคม · ประเทศไทย" },
   title: [{ en: "New Year’s Eve,", th: "คืนส่งท้ายปีเก่า" }, { en: "planned before December.", th: "วางแผนให้พร้อมก่อนเดือนธันวาคม" }],
-  intro: { en: "DJs, live musicians and MCs for hotel countdown parties, rooftop nights and private celebrations on 31 December. Send us the venue, the hours and the guest count, and we will confirm artist availability in a written quotation.", th: "ดีเจ นักดนตรีสด และพิธีกร สำหรับงานเคาต์ดาวน์ในโรงแรม ปาร์ตี้บนรูฟท็อป และงานฉลองส่วนตัวในคืนวันที่ 31 ธันวาคม แจ้งสถานที่ ช่วงเวลา และจำนวนแขกมาให้เรา แล้วเราจะยืนยันคิวศิลปินในใบเสนอราคาเป็นลายลักษณ์อักษร" },
+  intro: { en: "DJs and live musicians for hotel countdown parties, rooftop nights and private celebrations on 31 December. MCs are on request. Send us the venue, the hours and the guest count, and we will confirm artist availability in a written quotation.", th: "ดีเจและนักดนตรีสดสำหรับงานเคาต์ดาวน์ในโรงแรม ปาร์ตี้บนรูฟท็อป และงานฉลองส่วนตัวในคืนวันที่ 31 ธันวาคม ส่วนพิธีกรสอบถามได้ แจ้งสถานที่ ช่วงเวลา และจำนวนแขกมาให้เรา แล้วเราจะยืนยันคิวศิลปินในใบเสนอราคาเป็นลายลักษณ์อักษร" },
   action: { en: "Ask about 31 December", th: "สอบถามสำหรับคืนวันที่ 31 ธันวาคม" },
   heroArtistId: "dj-hvngyvk", stamp: "31.12 / COUNTDOWN",
   formats: {
@@ -15,13 +15,13 @@ export const NEW_YEARS_EVE: LandingConfig = {
     items: [
       { en: "A DJ from dinner through the countdown", th: "ดีเจตั้งแต่มื้อค่ำจนถึงช่วงนับถอยหลัง" },
       { en: "A live act for dinner, then a DJ after midnight", th: "การแสดงดนตรีสดช่วงมื้อค่ำ แล้วต่อด้วยดีเจหลังเที่ยงคืน" },
-      { en: "An MC to host the countdown in Thai and English", th: "พิธีกรดำเนินการนับถอยหลังทั้งภาษาไทยและอังกฤษ" },
+      { en: "An MC for the countdown, on request", th: "พิธีกรสำหรับช่วงนับถอยหลัง (สอบถามได้)" },
     ],
   },
   stepsHeading: [{ en: "HOW WE PLAN IT", th: "เราวางแผนอย่างไร" }, { en: "Dinner, countdown,", th: "มื้อค่ำ นับถอยหลัง" }, { en: "after midnight.", th: "และหลังเที่ยงคืน" }],
   steps: [
     { title: { en: "Plan the night in parts", th: "แบ่งค่ำคืนเป็นช่วง" }, body: { en: "Arrival and dinner, the run-up to midnight and the hours after it each need different music. Tell us the timings and we propose who plays when.", th: "ช่วงแขกมาถึงและมื้อค่ำ ช่วงก่อนเที่ยงคืน และช่วงหลังจากนั้นต้องการดนตรีต่างกัน บอกเวลาของแต่ละช่วง แล้วเราจะเสนอว่าใครเล่นช่วงไหน" } },
-    { title: { en: "Agree who runs the countdown", th: "ตกลงว่าใครดำเนินการนับถอยหลัง" }, body: { en: "The DJ can call it, or an MC can host it while the DJ keeps the music going. We agree the script, the clock and any fireworks cue with your events team.", th: "ดีเจนับถอยหลังเองได้ หรือให้พิธีกรดำเนินรายการขณะที่ดีเจเล่นดนตรีต่อ เราตกลงบท เวลา และคิวพลุ (ถ้ามี) กับทีมจัดงานของคุณ" } },
+    { title: { en: "Agree who runs the countdown", th: "ตกลงว่าใครดำเนินการนับถอยหลัง" }, body: { en: "The DJ can call it, or an MC can host it while the DJ keeps the music going. Our catalogue has no MC yet, so tell us early if you want one. We agree the script, the clock and any fireworks cue with your events team.", th: "ดีเจนับถอยหลังเองได้ หรือให้พิธีกรดำเนินรายการขณะที่ดีเจเล่นดนตรีต่อ ตอนนี้ยังไม่มีพิธีกรในแคตตาล็อกของเรา หากต้องการโปรดแจ้งล่วงหน้า เราตกลงบท เวลา และคิวพลุ (ถ้ามี) กับทีมจัดงานของคุณ" } },
     { title: { en: "Confirm in writing", th: "ยืนยันเป็นลายลักษณ์อักษร" }, body: { en: "Artists, set times, equipment, soundcheck and fees go into the quotation. The booking is confirmed once you accept it and the payment terms are agreed.", th: "ศิลปิน เวลาแสดง อุปกรณ์ การซาวด์เช็ก และค่าบริการระบุไว้ในใบเสนอราคา การจองจะยืนยันเมื่อคุณตอบรับและตกลงเงื่อนไขการชำระเงินแล้ว" } },
   ],
   questions: [
@@ -33,7 +33,7 @@ export const NEW_YEARS_EVE: LandingConfig = {
     { text: { en: "Want a live musician as well?", th: "ต้องการนักดนตรีสดเพิ่มเติมหรือไม่?" }, href: "/acts", link: { en: "See the act formats", th: "ดูรูปแบบการแสดง" } },
     { text: { en: "Planning another kind of event?", th: "กำลังวางแผนงานรูปแบบอื่นอยู่หรือไม่?" }, href: "/events", link: { en: "Event music", th: "ดนตรีสำหรับอีเวนต์" } },
   ],
-  brief: { occasion: { en: "New Year’s Eve", th: "งานคืนส่งท้ายปีเก่า" }, source: "new-years-eve", date: "2026-12-31" },
+  brief: { occasion: { en: "New Year’s Eve", th: "งานคืนส่งท้ายปีเก่า" }, source: "new-years-eve" },
 };
 
 export const ACTS: LandingConfig = {
@@ -92,7 +92,7 @@ export const ACTS: LandingConfig = {
   other: [
     { text: { en: "Looking for a saxophonist?", th: "กำลังมองหานักแซกโซโฟน?" }, href: "/acts/saxophone", link: { en: "Saxophonists", th: "นักแซกโซโฟน" } },
     { text: { en: "Looking for music week after week?", th: "ต้องการดนตรีประจำทุกสัปดาห์หรือไม่?" }, href: "/venues", link: { en: "Venue programmes", th: "โปรแกรมดนตรีสำหรับสถานที่" } },
-    { text: { en: "Planning 31 December?", th: "กำลังวางแผนคืนวันที่ 31 ธันวาคม?" }, href: "/events/new-years-eve", link: { en: "New Year’s Eve entertainment", th: "ความบันเทิงคืนส่งท้ายปีเก่า" } },
+    { text: { en: "Planning New Year’s Eve?", th: "กำลังวางแผนงานคืนส่งท้ายปีเก่า?" }, href: "/events/new-years-eve", link: { en: "New Year’s Eve entertainment", th: "ความบันเทิงคืนส่งท้ายปีเก่า" } },
   ],
   brief: { occasion: { en: "", th: "" }, source: "acts", actType: "DJ with a live musician" },
 };
