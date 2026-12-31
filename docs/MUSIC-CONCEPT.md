@@ -7,6 +7,7 @@ Before that release the page was private and opened only with a code. `/music-co
 ## How it works
 
 - `lib/agency/concept/engine.js`, `compose.js` and `data/` are exact copies of the tool folder `music-concept-tool` on the Mac. Change them there, run the tests there, then copy with `python3 tools/copy_to_website.py <checkout>` (`--check` compares).
+- The sentence about the guests only appears when the plan keeps it (`promises` in `data/rules.js`). For Thai guests every evening with a DJ gets a Thai song from `thaiSongs`. In every part, two of the three songs come from the main sound.
 - `lib/agency/concept/index.ts` gives them types, reads the address and matches the artists.
 - `components/music-concept.tsx` shows the questions, the concept and the printed page.
 - Only artists who are on the website now are suggested, with their current name, genres and photo. An artist missing in `data/artists.js` is not suggested yet.
