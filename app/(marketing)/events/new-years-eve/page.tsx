@@ -9,8 +9,8 @@ export async function generateMetadata(): Promise<Metadata> {
   const th = locale === "th";
   return languageMeta(
     pageMeta(
-      th ? "ดีเจ ดนตรีสด และพิธีกรคืนส่งท้ายปีเก่าในประเทศไทย — Bright Ears" : "New Year’s Eve DJs, live music & MCs in Thailand — Bright Ears",
-      th ? "ดีเจ นักดนตรีสด และพิธีกรสำหรับงานเคาต์ดาวน์คืนส่งท้ายปีเก่าในโรงแรม รูฟท็อป และงานส่วนตัวในประเทศไทย พร้อมวิธีวางแผนค่ำคืนและข้อมูลที่ควรส่งให้เรา" : "DJs, live musicians and MCs for New Year’s Eve countdown parties at hotels, rooftops and private events in Thailand. How to plan the night and what to send us.",
+      th ? "ดีเจและดนตรีสดคืนส่งท้ายปีเก่าในประเทศไทย — Bright Ears" : "New Year’s Eve DJs & live music in Thailand — Bright Ears",
+      th ? "ดีเจและนักดนตรีสดสำหรับงานเคาต์ดาวน์คืนส่งท้ายปีเก่าในโรงแรม รูฟท็อป และงานส่วนตัวในประเทศไทย พร้อมวิธีวางแผนค่ำคืนและข้อมูลที่ควรส่งให้เรา" : "DJs and live musicians for New Year’s Eve countdown parties at hotels, rooftops and private events in Thailand. How to plan the night and what to send us.",
     ),
     "/events/new-years-eve",
     locale,
