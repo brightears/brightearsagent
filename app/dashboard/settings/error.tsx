@@ -8,25 +8,22 @@ import { buttonStyles } from "@/components/ui";
 import { useI18n } from "@/components/locale-provider";
 
 export default function SettingsError({
-  error,
-  reset,
+  retry,
 }: {
   error: Error & { digest?: string };
-  reset: () => void;
+  retry: () => void;
 }) {
   const { locale } = useI18n();
   const c = (english: string, thai: string) => locale === "th" ? thai : english;
   return (
     <main className="flex-1 bg-ink-stage">
       <div className="mx-auto w-full max-w-4xl px-6 py-16 text-center">
-        <h1 className="text-xl font-extrabold text-cream-bright">{c("Something hit a snag", "เกิดข้อขัดข้อง")}</h1>
+        <h1 className="text-xl font-extrabold text-cream-bright">{c("Something went wrong", "เกิดข้อขัดข้อง")}</h1>
         <p className="mx-auto mt-3 max-w-md text-sm text-cream/70">
-          {locale === "th"
-            ? "ยังดำเนินการไม่สำเร็จ บัญชีของคุณไม่มีการเปลี่ยนแปลง โปรดลองอีกครั้งหรือกลับไปที่ไปป์ไลน์"
-            : `${error.message || "We couldn't complete that just now."} Your account is unchanged — give it another try, or head back to your pipeline.`}
+          {c("We could not complete that. Please try again. If it still does not work, write to info@brightears.io.", "ยังดำเนินการไม่สำเร็จ โปรดลองอีกครั้ง หากยังใช้งานไม่ได้ กรุณาเขียนถึง info@brightears.io")}
         </p>
         <div className="mt-6 flex flex-wrap justify-center gap-3">
-          <button type="button" onClick={reset} className={buttonStyles.primary}>
+          <button type="button" onClick={retry} className={buttonStyles.primary}>
             {c("Try again", "ลองอีกครั้ง")}
           </button>
           <a href="/dashboard" className={buttonStyles.secondary}>
