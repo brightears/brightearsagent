@@ -72,6 +72,17 @@ describe("the concept", () => {
     expect(describeConcept(makeConcept(sample("1-rooftop"), gone), CONCEPT_TEXTS).artists.map(a => a.id)).not.toContain(first.id);
     expect(makeConcept(sample("1-rooftop"), []).errors).toEqual([]);
   });
+  it("keeps its promise to Thai guests: a Thai song on every evening with a DJ, and no such sentence without one", () => {
+    const thai = ["Yonlapa", "Numcha", "Phum Viphurit", "Safeplanet", "The Paradise Bangkok Molam International Band", "Groove Riders", "Polycat", "T-Bone", "Palmy", "Jeff Satur", "4EVE", "Tilly Birds"];
+    const bar = { ...blankAnswers(), type: "cocktail", guests: ["thai", "party"], sounds: ["popular", "rnb"], open: "19:00", close: "02:00", days: ["mon", "tue", "wed", "thu", "fri", "sat", "sun"], busy: ["fri", "sat"] };
+    const concept = makeConcept(bar, artists), words = describeConcept(concept, CONCEPT_TEXTS);
+    expect(words.lead).toContain("Thai records");
+    for (const day of concept.days.filter(d => d.act || d.id === concept.main)) expect(words.phases(day).flatMap(p => p.tracks).some(t => thai.includes(t.artist)), day.id).toBe(true);
+    expect(describeConcept(makeConcept({ ...bar, never: ["thaipop"] }, artists), CONCEPT_TEXTS).lead).not.toContain("Thai records");
+  });
+  it("opens every example from its short address", () => {
+    for (const key of Object.keys(CONCEPT_SAMPLES)) expect(makeConcept(answersFromHash("#sample=" + key)!, artists).errors, key).toEqual([]);
+  });
   it("calls its advice a recommendation and names no other business or price", () => {
     expect(CONCEPT_TEXTS.concept.tips).toBe("What we recommend");
     expect(JSON.stringify(CONCEPT_TEXTS)).not.toMatch(/insist|BMAsia|Beat Breeze|THB|฿/i);
