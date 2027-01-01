@@ -26,9 +26,13 @@ function leaveConcept() {
   window.dispatchEvent(new Event("hashchange"));
 }
 
+/* Unfinished questions, for when the language button draws the page anew. Written in the browser only, never on the server, where all visitors would share it. */
+let unfinished: { answers: ConceptAnswers; step: number } | null = null;
+
 export function MusicConcept({ artists }: { artists: ConceptArtist[] }) {
   const hash = useSyncExternalStore(watchHash, () => window.location.hash, () => "");
-  const [answers, setAnswers] = useState(blankAnswers), [step, setStep] = useState(0);
+  const [answers, setAnswers] = useState(() => unfinished?.answers ?? blankAnswers()), [step, setStep] = useState(() => unfinished?.step ?? 0);
+  useEffect(() => { unfinished = { answers, step }; }, [answers, step]);
   const result = useMemo(() => {
     const given = answersFromHash(hash);
     if (!given) return null;
