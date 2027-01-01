@@ -122,6 +122,13 @@ describe("artists on buyer pages", () => {
     expect(ACTS.artistIds!.some(id => presentation.hiddenArtistIds.includes(id))).toBe(false);
   });
 
+  it("state the brunch on the acts page as it was played: a DJ and bongos, no saxophone", () => {
+    const [brunch] = ACTS.evidence!.items;
+    expect(brunch.place.en).toBe("DJ and live bongos for the first-Sunday brunch, March to July 2026");
+    expect(brunch.place.th).toContain("บองโก");
+    expect(`${brunch.place.en} ${brunch.place.th}`).not.toMatch(/saxophone|แซกโซโฟน/i);
+  });
+
   it("disappear as a section when the roster is unavailable", async () => {
     expect((await render(WEDDINGS, "en")).html).not.toContain("artists-title");
   });
