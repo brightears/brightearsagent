@@ -64,6 +64,13 @@ describe("the concept", () => {
     expect(words.artists.length + words.requests.length).toBeGreaterThan(0);
     expect(JSON.stringify(words)).not.toMatch(/undefined|NaN|\{\w+\}/);
   });
+  it("says in the rooftop headline when the remixes start, and names every singer", () => {
+    const concept = makeConcept(sample("1-rooftop"), artists), words = describeConcept(concept, CONCEPT_TEXTS);
+    const parts = words.phases(concept.days.find(d => d.id === concept.main)!);
+    expect(words.headline[1]).toBe("House remixes of classics after 21:00");
+    expect(parts.find(p => p.styles[0] === "House remixes of classics")!.time).toMatch(/^21:00/);
+    expect(parts.flatMap(p => p.tracks).map(t => t.artist)).toEqual(expect.arrayContaining(["Parra for Cuva feat. Anna Naklab", "Fred again.. & Obongjayar", "Maribou State & Holly Walker"]));
+  });
   it("suggests only artists who are on the website now, under their current name", () => {
     const first = describeConcept(makeConcept(sample("1-rooftop"), artists), CONCEPT_TEXTS).artists[0];
     const changed = conceptArtists(website.map(a => a.id === first.id ? { ...a, name: "New Name" } : a));
@@ -77,7 +84,7 @@ describe("the concept", () => {
     const bar = { ...blankAnswers(), type: "cocktail", guests: ["thai", "party"], sounds: ["popular", "rnb"], open: "19:00", close: "02:00", days: ["mon", "tue", "wed", "thu", "fri", "sat", "sun"], busy: ["fri", "sat"] };
     const concept = makeConcept(bar, artists), words = describeConcept(concept, CONCEPT_TEXTS);
     expect(words.lead).toContain("Thai records");
-    for (const day of concept.days.filter(d => d.act || d.id === concept.main)) expect(words.phases(day).flatMap(p => p.tracks).some(t => thai.includes(t.artist)), day.id).toBe(true);
+    for (const day of concept.days.filter(d => d.act || d.id === concept.main)) expect(words.phases(day).flatMap(p => p.tracks).some(t => thai.some(name => t.artist === name || t.artist.startsWith(name + " feat. "))), day.id).toBe(true);
     expect(describeConcept(makeConcept({ ...bar, never: ["thaipop"] }, artists), CONCEPT_TEXTS).lead).not.toContain("Thai records");
   });
   it("opens every example from its short address", () => {
