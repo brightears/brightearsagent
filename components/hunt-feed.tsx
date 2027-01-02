@@ -246,7 +246,7 @@ function VenueCard({
               title={s.summary}
               className="rounded-full bg-cream/70 px-2 py-0.5 font-mono text-[10px] font-bold text-ink-stage/60 transition-colors hover:text-brand-cyan"
             >
-              {hostLabel(s.sourceUrl)} ↗
+              {hostLabel(s.sourceUrl)} ↗︎
             </a>
           ))}
         </div>

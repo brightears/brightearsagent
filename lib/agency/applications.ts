@@ -1,5 +1,6 @@
 import { createHash, createHmac } from "node:crypto";
 import { db } from "@/lib/db";
+import { withReconnect } from "@/lib/db-reconnect";
 import { InquiryError } from "./inquiry-contract";
 import { inquiryIntakeReady, inquiryWorkerAuthorized } from "./inquiries";
 import type { ArtistApplicationInput, PhotoType } from "./application-contract";
@@ -38,7 +39,7 @@ let openCache: { open: boolean; until: number } | null = null;
 export async function applicationsOpen(now = Date.now()): Promise<boolean> {
   if (!inquiryIntakeReady()) return false;
   if (openCache && openCache.until > now) return openCache.open;
-  const exporter = await db.opsStamp.findUnique({ where: { key: APPLICATION_EXPORT_STAMP }, select: { at: true } });
+  const exporter = await withReconnect(() => db.opsStamp.findUnique({ where: { key: APPLICATION_EXPORT_STAMP }, select: { at: true } }));
   const open = !!exporter && exporter.at.getTime() >= now - APPLICATION_EXPORT_WINDOW_MS;
   openCache = { open, until: now + 60_000 };
   return open;
@@ -54,7 +55,8 @@ export async function saveArtistApplication(input: ArtistApplicationInput, photo
   const clientHash = createHmac("sha256", process.env.AGENCY_INQUIRY_TOKEN!)
     .update(`agency-application:${ip}`).digest("hex");
 
-  return db.$transaction(async tx => {
+  // A repeat finds the same submissionKey, so a dropped connection never saves it twice.
+  return withReconnect(() => db.$transaction(async tx => {
     // Separate lock from enquiries: applications never block a buyer brief.
     await tx.$executeRaw`SELECT pg_advisory_xact_lock(783441103)`;
     const previous = await tx.artistApplication.findUnique({
@@ -101,23 +103,23 @@ export async function saveArtistApplication(input: ArtistApplicationInput, photo
       } } : undefined,
     } });
     return { reference: applicationReference(application.id), duplicate: false, photoStored: storedPhoto === photo };
-  });
+  }));
 }
 
 export async function pendingArtistApplications() {
-  const applications = await db.artistApplication.findMany({
+  const applications = await withReconnect(() => db.artistApplication.findMany({
     where: { exportedAt: null }, orderBy: [{ createdAt: "asc" }, { id: "asc" }], take: 25,
     select: {
       id: true, createdAt: true, locale: true, sourcePath: true, actType: true, details: true, utm: true, status: true,
       listingConsent: true, listingConsentAt: true, listingConsentVersion: true,
       photo: { select: { contentType: true, byteSize: true, sha256: true } },
     },
-  });
+  }));
   return applications.map(application => ({ ...application, reference: applicationReference(application.id) }));
 }
 
 export async function artistApplicationPhoto(id: string) {
-  return db.artistApplicationPhoto.findUnique({ where: { applicationId: id }, select: { contentType: true, bytes: true, sha256: true } });
+  return withReconnect(() => db.artistApplicationPhoto.findUnique({ where: { applicationId: id }, select: { contentType: true, bytes: true, sha256: true } }));
 }
 
 /**
@@ -126,7 +128,7 @@ export async function artistApplicationPhoto(id: string) {
  * written the photo locally and checked its SHA-256, so the desk holds the photo.
  */
 export async function acknowledgeArtistApplication(id: string, exportReference: string) {
-  return db.$transaction(async tx => {
+  return withReconnect(() => db.$transaction(async tx => {
     const updated = await tx.artistApplication.updateMany({
       where: { id, exportedAt: null },
       data: { exportedAt: new Date(), exportReference, clientHash: null },
@@ -138,14 +140,14 @@ export async function acknowledgeArtistApplication(id: string, exportReference: 
     }
     await tx.artistApplicationPhoto.deleteMany({ where: { applicationId: id } });
     return { acknowledged: true };
-  });
+  }));
 }
 
 export async function recordApplicationExport() {
-  return db.opsStamp.upsert({
+  return withReconnect(() => db.opsStamp.upsert({
     where: { key: APPLICATION_EXPORT_STAMP }, update: { at: new Date() },
     create: { key: APPLICATION_EXPORT_STAMP, at: new Date() },
-  });
+  }));
 }
 
 /** Site copies are kept 30 days after export; the Talent desk holds the 12-month record. */

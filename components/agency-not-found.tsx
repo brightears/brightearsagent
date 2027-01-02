@@ -46,14 +46,14 @@ export async function AgencyNotFound() {
             <Link href={link.href}>
               <strong>{link.label[locale]}</strong>
               <span>{link.text[locale]}</span>
-              <i aria-hidden="true">↗</i>
+              <i aria-hidden="true">↗︎</i>
             </Link>
           </li>
         ))}
       </ul>
       <p className={styles.exits}>
-        <Link href="/">{COPY.home[locale]} <span aria-hidden="true">↗</span></Link>
-        <Link href="/#brief">{COPY.contact[locale]} <span aria-hidden="true">↗</span></Link>
+        <Link href="/">{COPY.home[locale]} <span aria-hidden="true">↗︎</span></Link>
+        <Link href="/#brief">{COPY.contact[locale]} <span aria-hidden="true">↗︎</span></Link>
       </p>
     </div>
   );

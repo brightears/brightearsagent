@@ -26,9 +26,13 @@ function leaveConcept() {
   window.dispatchEvent(new Event("hashchange"));
 }
 
+/* Unfinished questions, for when the language button draws the page anew. Written in the browser only, never on the server, where all visitors would share it. */
+let unfinished: { answers: ConceptAnswers; step: number } | null = null;
+
 export function MusicConcept({ artists }: { artists: ConceptArtist[] }) {
   const hash = useSyncExternalStore(watchHash, () => window.location.hash, () => "");
-  const [answers, setAnswers] = useState(blankAnswers), [step, setStep] = useState(0);
+  const [answers, setAnswers] = useState(() => unfinished?.answers ?? blankAnswers()), [step, setStep] = useState(() => unfinished?.step ?? 0);
+  useEffect(() => { unfinished = { answers, step }; }, [answers, step]);
   const result = useMemo(() => {
     const given = answersFromHash(hash);
     if (!given) return null;
@@ -102,7 +106,7 @@ function Questions({ answers, setAnswers, step, setStep, artists }: FormProps) {
         {group("sounds", Object.entries(T.paths).map(([key, path]) => [key, path.name, path.hint]), s.three, { max: 2, optional: true })}{group("familiar", plain(Q.familiar.o), s.three)}
         {group("never", plain(T.never), s.four, { optional: true, warn: true })}{text("neverText", 120)}</>}
       <p className={s.error} role="alert">{error}</p>
-      <div className={s.nav}>{step > 0 && <button type="button" className={s.ghost} onClick={() => go(step - 1)}>{P.back}</button>}<button className={s.go}>{step === STEPS.length - 1 ? P.build : P.next}<span aria-hidden>↗</span></button></div>
+      <div className={s.nav}>{step > 0 && <button type="button" className={s.ghost} onClick={() => go(step - 1)}>{P.back}</button>}<button className={s.go}>{step === STEPS.length - 1 ? P.build : P.next}<span aria-hidden>↗︎</span></button></div>
     </form>
     {step === 0 && <section className={s.examples}><h2>{P.examples}</h2><div>{Object.entries(T.samples).map(([key, label]) => <a key={key} href={`#sample=${key}`}>{label}</a>)}</div></section>}
   </div>;

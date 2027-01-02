@@ -10,6 +10,7 @@
 import { createHash, randomBytes } from "node:crypto";
 import { z } from "zod";
 import { db } from "@/lib/db";
+import { withReconnect } from "@/lib/db-reconnect";
 import { CITIES, containsThaiIdNumber, MAX_PHOTO_BYTES, sniffPhotoType, type PhotoType } from "./application-contract";
 import { BUYER_ACTS, type BuyerAct } from "./acts";
 import { InquiryError } from "./inquiry-contract";
@@ -98,7 +99,7 @@ export function toAgencyArtist(row: PublicRow, image: string): AgencyArtist {
 
 /** Published catalogue artists for /artists, profiles and the sitemap. */
 export async function publishedCatalogueArtists(): Promise<AgencyArtist[]> {
-  const rows = await db.catalogueProfile.findMany({ where: { status: "published" }, select: PUBLIC_SELECT, orderBy: [{ publishedAt: "asc" }, { slug: "asc" }] });
+  const rows = await withReconnect(() => db.catalogueProfile.findMany({ where: { status: "published" }, select: PUBLIC_SELECT, orderBy: [{ publishedAt: "asc" }, { slug: "asc" }] }));
   return rows.map(row => toAgencyArtist(row, `/api/agency/catalogue/photo/${row.slug}?v=${row.photoSha256.slice(0, 12)}`));
 }
 
@@ -109,12 +110,12 @@ export async function publishedCatalogueArtists(): Promise<AgencyArtist[]> {
  */
 export async function catalogueChangeDays(): Promise<Map<string, string>> {
   try {
-    const profiles = await db.catalogueProfile.findMany({ where: { status: "published" }, select: { id: true, slug: true } });
+    const profiles = await withReconnect(() => db.catalogueProfile.findMany({ where: { status: "published" }, select: { id: true, slug: true } }));
     if (!profiles.length) return new Map();
-    const changes = await db.catalogueProfileEvent.groupBy({
+    const changes = await withReconnect(() => db.catalogueProfileEvent.groupBy({
       by: ["profileId"], _max: { at: true },
       where: { profileId: { in: profiles.map(profile => profile.id) }, action: { in: ["published", "updated"] } },
-    });
+    }));
     const days = new Map(changes.flatMap(change => change._max.at ? [[change.profileId, bangkokDay(change._max.at)] as const] : []));
     return new Map(profiles.flatMap(profile => days.has(profile.id) ? [[profile.slug, days.get(profile.id)!] as const] : []));
   } catch { return new Map(); }
@@ -123,20 +124,20 @@ export async function catalogueChangeDays(): Promise<Map<string, string>> {
 /** The draft or live profile behind a private preview link. Removed profiles have none. */
 export async function previewCatalogueArtist(token: string) {
   if (!/^[A-Za-z0-9_-]{32}$/.test(token)) return null;
-  const row = await db.catalogueProfile.findFirst({
+  const row = await withReconnect(() => db.catalogueProfile.findFirst({
     where: { previewTokenHash: hashToken(token), status: { in: ["draft", "published"] } },
     select: { ...PUBLIC_SELECT, status: true },
-  });
+  }));
   if (!row) return null;
   return { status: row.status as "draft" | "published", artist: toAgencyArtist(row, `/api/agency/catalogue/preview/${token}/photo?v=${row.photoSha256.slice(0, 12)}`) };
 }
 
 export async function cataloguePhoto(where: { slug: string } | { token: string }) {
   if ("token" in where && !/^[A-Za-z0-9_-]{32}$/.test(where.token)) return null;
-  return db.catalogueProfile.findFirst({
+  return withReconnect(() => db.catalogueProfile.findFirst({
     where: "slug" in where ? { slug: where.slug, status: "published" } : { previewTokenHash: hashToken(where.token), status: { in: ["draft", "published"] } },
     select: { photoBytes: true, photoType: true },
-  });
+  }));
 }
 
 /**
