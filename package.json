@@ -20,6 +20,7 @@
     "test": "vitest run",
     "test:watch": "vitest",
     "page-dates": "tsx scripts/page-dates.ts",
+    "small-pictures": "node scripts/make-small-pictures.mjs",
     "eval:drafts": "tsx scripts/eval-drafts.ts",
     "eval:venue-pitches": "tsx scripts/eval-venue-pitches.ts",
     "eval:journeys": "tsx scripts/eval-journeys.ts",
