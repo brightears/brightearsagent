@@ -26,12 +26,12 @@ export default async function ActsPage({ searchParams }: { searchParams: Promise
         <h3>{t(act.name)}</h3>
         <p>{t(act.body)}</p>
         <p className={landing.settings}>{t(act.settings)}</p>
-        <Link href={localizedPath(`/acts?act=${act.id}#brief`, locale)}>{th ? "สอบถามรูปแบบนี้" : "Ask about this format"} <span aria-hidden>↗</span></Link>
+        <Link href={localizedPath(`/acts?act=${act.id}#brief`, locale)}>{th ? "สอบถามรูปแบบนี้" : "Ask about this format"} <span aria-hidden>↗︎</span></Link>
       </li>)}</ul>
     </section>
     <aside className={landing.join} aria-labelledby="join-title">
       <div><h2 id="join-title">{th ? "เป็นนักดนตรี นักร้อง หรือพิธีกร?" : "Musician, singer or MC?"}</h2><p>{th ? "ส่งใบสมัครพร้อมลิงก์ที่เราฟังหรือดูได้ ทีมของเราอ่านทุกใบสมัคร" : "Apply with a link we can listen to or watch. Our team reads every application."}</p></div>
-      <Link href={localizedPath("/join", locale)}>{th ? "สมัครร่วมงานกับเรา" : "Apply to perform"} <span aria-hidden>↗</span></Link>
+      <Link href={localizedPath("/join", locale)}>{th ? "สมัครร่วมงานกับเรา" : "Apply to perform"} <span aria-hidden>↗︎</span></Link>
     </aside>
   </AgencySearchPage>;
 }

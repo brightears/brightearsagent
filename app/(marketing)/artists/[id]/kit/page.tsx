@@ -29,7 +29,7 @@ export default async function ArtistKitPage({ params }: Props) {
   const artist = roster.find(item => item.id === id);
   const th = locale === "th";
   if (!artist) {
-    if (!roster.length) return <div className={styles.page}><h1 className={styles.unavailable}>{th ? "ข้อมูลศิลปินไม่พร้อมใช้งานชั่วคราว" : "Artist materials are temporarily unavailable."}</h1><p>{th ? "ลองอีกครั้ง หรือติดต่อทีม Bright Ears เพื่อขอข้อมูล" : "Please try again, or contact Bright Ears for the material you need."}</p><div className={styles.actions}><Link href={localizedPath("/artists", locale)}>{th ? "กลับไปดูดีเจ" : "Back to the roster"}</Link><a href="https://page.line.me/944grjuq">LINE ↗</a></div></div>;
+    if (!roster.length) return <div className={styles.page}><h1 className={styles.unavailable}>{th ? "ข้อมูลศิลปินไม่พร้อมใช้งานชั่วคราว" : "Artist materials are temporarily unavailable."}</h1><p>{th ? "ลองอีกครั้ง หรือติดต่อทีม Bright Ears เพื่อขอข้อมูล" : "Please try again, or contact Bright Ears for the material you need."}</p><div className={styles.actions}><Link href={localizedPath("/artists", locale)}>{th ? "กลับไปดูดีเจ" : "Back to the roster"}</Link><a href="https://page.line.me/944grjuq">LINE ↗︎</a></div></div>;
     notFound();
   }
   return <AgencyPromotionKit key={`${artist.id}:${locale}`} artist={artist} th={th}/>;

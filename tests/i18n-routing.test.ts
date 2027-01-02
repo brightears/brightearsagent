@@ -1,6 +1,6 @@
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import { NextRequest } from "next/server";
-import { hasThaiAddress, hreflang, isLocalizedPath, LOCALE_HEADER, LOCALIZED_PAGES, localizedPath, resolveLocaleRoute } from "@/lib/i18n/routing";
+import { hreflang, isLocalizedPath, LOCALE_HEADER, LOCALIZED_PAGES, localizedPath, resolveLocaleRoute } from "@/lib/i18n/routing";
 import sitemap from "@/app/sitemap";
 
 const store = vi.hoisted(() => ({ headers: new Map<string, string>(), cookie: undefined as string | undefined }));
@@ -43,8 +43,6 @@ describe("addresses of the Thai pages", () => {
     expect(localizedPath("/th/venues", "th")).toBe("/th/venues");
     expect(localizedPath("/th/venues", "en")).toBe("/venues");
     expect(localizedPath("/th", "en")).toBe("/");
-    expect(hasThaiAddress("/th/venues") && hasThaiAddress("/venues")).toBe(true);
-    expect(hasThaiAddress("/thailand") || hasThaiAddress("/dashboard")).toBe(false);
   });
 
   it("leave anchors and other sites alone", () => {

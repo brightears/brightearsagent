@@ -59,7 +59,7 @@ export const ACTS: LandingConfig = {
     heading: { en: "LIVE MUSIC WE HAVE DELIVERED", th: "ดนตรีสดที่เราเคยจัด" },
     note: { en: "Our live roster is smaller than our DJ roster. Each performer is confirmed by name before you agree a quotation.", th: "รายชื่อศิลปินดนตรีสดของเรายังมีน้อยกว่าดีเจ เรายืนยันชื่อผู้แสดงทุกคนก่อนคุณตกลงใบเสนอราคา" },
     items: [
-      { name: "Nobu Bangkok", place: { en: "Saxophone and percussion for the first-Sunday brunch, March to July 2026", th: "แซกโซโฟนและเพอร์คัชชันสำหรับบรันช์วันอาทิตย์แรกของเดือน มีนาคม–กรกฎาคม 2569" }, logo: { src: "/agency/clients/nobu.png", width: 120 } },
+      { name: "Nobu Bangkok", place: { en: "DJ and live bongos for the first-Sunday brunch, March to July 2026", th: "ดีเจและบองโกสดสำหรับบรันช์วันอาทิตย์แรกของเดือน มีนาคม–กรกฎาคม 2569" }, logo: { src: "/agency/clients/nobu.png", width: 120 } },
     ],
   },
   stepsHeading: [{ en: "HOW WE BOOK A LIVE ACT", th: "เราจองดนตรีสดอย่างไร" }, { en: "Sound, space", th: "เสียง พื้นที่" }, { en: "and timing first.", th: "และเวลาต้องมาก่อน" }],

@@ -41,13 +41,13 @@ export default async function JoinPage() {
         <ul><li>{c("Your act, sound and the settings you have played", "การแสดง แนวเพลง และสถานที่ที่เคยเล่น")}</li><li>{c("One link to a mix or a live video", "ลิงก์มิกซ์หรือวิดีโอการแสดงสดหนึ่งลิงก์")}</li><li>{c("An email, LINE ID or phone number", "อีเมล LINE ID หรือเบอร์โทรศัพท์")}</li></ul>
         <h2>{c("What we never ask for here", "สิ่งที่เราไม่ขอในแบบฟอร์มนี้")}</h2>
         <ul><li>{c("ID card or passport", "บัตรประชาชนหรือหนังสือเดินทาง")}</li><li>{c("Bank details", "ข้อมูลบัญชีธนาคาร")}</li><li>{c("Date of birth or home address", "วันเกิดหรือที่อยู่บ้าน")}</li></ul>
-        <p>{c("Already play with us? Your schedule is in the ", "เล่นกับเราอยู่แล้ว? ดูตารางงานได้ที่ ")}<a href={`https://agency.brightears.io/${th ? "th" : "en"}/dj-portal`}>{c("DJ portal", "พอร์ทัลดีเจ")} ↗</a></p>
-        <p className={join.referral}>{c("Know a venue that needs a DJ? ", "รู้จักร้านที่กำลังหาดีเจ? ")}<Link href={localizedPath("/refer", th ? "th" : "en")}>{c("Refer it and earn 5%", "แนะนำร้าน รับ 5%")} ↗</Link></p>
+        <p>{c("Already play with us? Your schedule is in the ", "เล่นกับเราอยู่แล้ว? ดูตารางงานได้ที่ ")}<a href={`https://agency.brightears.io/${th ? "th" : "en"}/dj-portal`}>{c("DJ portal", "พอร์ทัลดีเจ")} ↗︎</a></p>
+        <p className={join.referral}>{c("Know a venue that needs a DJ? ", "รู้จักร้านที่กำลังหาดีเจ? ")}<Link href={localizedPath("/refer", th ? "th" : "en")}>{c("Refer it and earn 5%", "แนะนำร้าน รับ 5%")} ↗︎</Link></p>
       </aside>
     </section>
     <section className={join.formSection} aria-label={c("Artist application", "ใบสมัครศิลปิน")}>
       <ArtistApplicationForm th={th}/>
-      <p className={join.alt}>{c("Prefer to talk first? ", "อยากคุยก่อน? ")}<a href="https://page.line.me/944grjuq">{c("Message us on LINE", "ติดต่อเราทาง LINE")} ↗</a> · <Link href={localizedPath("/acts", th ? "th" : "en")}>{c("See the acts we book", "ดูรูปแบบการแสดงที่เราจัด")} ↗</Link></p>
+      <p className={join.alt}>{c("Prefer to talk first? ", "อยากคุยก่อน? ")}<a href="https://page.line.me/944grjuq">{c("Message us on LINE", "ติดต่อเราทาง LINE")} ↗︎</a> · <Link href={localizedPath("/acts", th ? "th" : "en")}>{c("See the acts we book", "ดูรูปแบบการแสดงที่เราจัด")} ↗︎</Link></p>
     </section>
   </div>;
 }

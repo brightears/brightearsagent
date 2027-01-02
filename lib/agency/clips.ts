@@ -1,5 +1,6 @@
 import { createHash, createHmac, timingSafeEqual } from "node:crypto";
 import { db } from "@/lib/db";
+import { withReconnect } from "@/lib/db-reconnect";
 import { InquiryError } from "./inquiry-contract";
 import { inquiryIntakeReady, inquiryWorkerAuthorized } from "./inquiries";
 import { CLIP_CONSENT_VERSION, CLIP_PART_BYTES, MB, MAX_PARTS_PER_REQUEST, partBytes, partCount, sniffClipType, type ClipVisitInput } from "./clips-contract";
@@ -42,7 +43,8 @@ export async function createClipVisit(input: ClipVisitInput, ip: string) {
   const keyHash = sha256(input.key);
   const requestHash = sha256(JSON.stringify({ details: input.details, files: input.files }));
   const clientHash = createHmac("sha256", process.env.AGENCY_INQUIRY_TOKEN!).update(`agency-clips:${ip}`).digest("hex");
-  return db.$transaction(async tx => {
+  // A repeat finds the same keyHash, so a dropped connection never saves it twice.
+  return withReconnect(() => db.$transaction(async tx => {
     await tx.$executeRaw`SELECT pg_advisory_xact_lock(783441104)`;
     const previous = await tx.clipVisit.findUnique({ where: { keyHash }, include: { files: true } });
     if (previous) {
@@ -69,13 +71,13 @@ export async function createClipVisit(input: ClipVisitInput, ip: string) {
       include: { files: true },
     });
     return plan(visit);
-  });
+  }));
 }
 
 /** The file, if the caller holds this visit's key. Wrong key and wrong id look the same. */
 async function ownFile(visitId: string, fileId: string, key: string) {
   if (!clipsReady()) throw new InquiryError(503, "temporarily_unavailable");
-  const file = await db.clipFile.findFirst({ where: { id: fileId, visitId, visit: { keyHash: sha256(key) } } });
+  const file = await withReconnect(() => db.clipFile.findFirst({ where: { id: fileId, visitId, visit: { keyHash: sha256(key) } } }));
   if (!file) throw new InquiryError(404, "not_found");
   return file;
 }
@@ -143,14 +145,14 @@ export async function cancelClipFile(visitId: string, fileId: string, key: strin
 /** Visits ready for the Mac: every file settled, or a day old with at least one file stored. */
 export async function pendingClipVisits(now = Date.now()) {
   if (!clipsReady()) throw new InquiryError(503, "temporarily_unavailable");
-  const [visits, uploading] = await Promise.all([
+  const [visits, uploading] = await withReconnect(() => Promise.all([
     db.clipVisit.findMany({
       where: { fetchedAt: null, files: { some: { status: "stored" } }, OR: [{ files: { none: { status: "uploading" } } }, { createdAt: { lt: new Date(now - UNFINISHED_MS) } }] },
       orderBy: [{ createdAt: "asc" }, { id: "asc" }], take: 10,
       include: { files: { where: { status: "stored" }, orderBy: { position: "asc" } } },
     }),
     db.clipVisit.count({ where: { fetchedAt: null, createdAt: { gte: new Date(now - UNFINISHED_MS) }, files: { some: { status: "uploading" } } } }),
-  ]);
+  ]));
   return {
     uploading,
     visits: await Promise.all(visits.map(async v => ({

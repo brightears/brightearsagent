@@ -49,11 +49,6 @@ export function splitLocalePath(pathname: string): { locale: Locale; path: strin
   return { locale: DEFAULT_LOCALE, path: pathname };
 }
 
-/** Whether a browser path, with or without /th, is a page that has both addresses. */
-export function hasThaiAddress(pathname: string): boolean {
-  return isLocalizedPath(splitLocalePath(pathname).path);
-}
-
 /**
  * The address of `href` in `locale`. Only same-site pages with a Thai version
  * change; anchors, external links and English-only pages pass through. Query

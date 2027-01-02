@@ -1,15 +1,15 @@
 {
   "/": {
     "changed": "2026-12-30",
-    "content": "71c0ba77d65b"
+    "content": "7126a5608b98"
   },
   "/venues": {
     "changed": "2026-12-30",
-    "content": "a2f49ac4b8e4"
+    "content": "3adb9d1b5290"
   },
   "/events": {
     "changed": "2026-12-31",
-    "content": "3f53404a9d20"
+    "content": "ffecd59c8810"
   },
   "/events/weddings": {
     "changed": "2026-12-31",
@@ -36,23 +36,23 @@
     "content": "3d25afcec462"
   },
   "/music-concept": {
-    "changed": "2026-12-30",
-    "content": "036151584f05"
+    "changed": "2026-12-31",
+    "content": "9c51a8cf832a"
   },
   "/events/new-years-eve": {
     "changed": "2026-12-31",
     "content": "507b6f6d5ddf"
   },
   "/acts": {
-    "changed": "2026-12-31",
-    "content": "4120fb6a06d2"
+    "changed": "2027-01-01",
+    "content": "d29dc9008368"
   },
   "/join": {
     "changed": "2026-12-03",
-    "content": "e717bef50125"
+    "content": "83046baf1495"
   },
   "/refer": {
     "changed": "2026-12-03",
-    "content": "5a2082cbef27"
+    "content": "5c8da67e1073"
   }
 }

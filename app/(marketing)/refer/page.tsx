@@ -64,8 +64,8 @@ export default async function ReferPage() {
     </section>
     <aside className={landing.join} aria-labelledby="refer-cta">
       <div><h2 id="refer-cta">{c("Know a venue?", "มีร้านในใจไหม")}</h2><p>{c("Send us the venue and the contact on LINE, or email info@brightears.io.", "ส่งชื่อร้านและช่องทางติดต่อมาทาง LINE หรืออีเมล info@brightears.io")}</p></div>
-      <a href="https://page.line.me/944grjuq">{c("Message us on LINE", "ติดต่อเราทาง LINE")} <span aria-hidden>↗</span></a>
+      <a href="https://page.line.me/944grjuq">{c("Message us on LINE", "ติดต่อเราทาง LINE")} <span aria-hidden>↗︎</span></a>
     </aside>
-    <p className={refer.alt}>{c("Not playing with us yet? ", "ยังไม่ได้ร่วมงานกับเรา? ")}<Link href={localizedPath("/join", th ? "th" : "en")}>{c("Join the catalogue", "สมัครเป็นศิลปิน")} ↗</Link></p>
+    <p className={refer.alt}>{c("Not playing with us yet? ", "ยังไม่ได้ร่วมงานกับเรา? ")}<Link href={localizedPath("/join", th ? "th" : "en")}>{c("Join the catalogue", "สมัครเป็นศิลปิน")} ↗︎</Link></p>
   </div>;
 }

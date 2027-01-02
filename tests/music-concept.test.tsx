@@ -64,6 +64,13 @@ describe("the concept", () => {
     expect(words.artists.length + words.requests.length).toBeGreaterThan(0);
     expect(JSON.stringify(words)).not.toMatch(/undefined|NaN|\{\w+\}/);
   });
+  it("says in the rooftop headline when the remixes start, and names every singer", () => {
+    const concept = makeConcept(sample("1-rooftop"), artists), words = describeConcept(concept, CONCEPT_TEXTS);
+    const parts = words.phases(concept.days.find(d => d.id === concept.main)!);
+    expect(words.headline[1]).toBe("House remixes of classics after 21:00");
+    expect(parts.find(p => p.styles[0] === "House remixes of classics")!.time).toMatch(/^21:00/);
+    expect(parts.flatMap(p => p.tracks).map(t => t.artist)).toEqual(expect.arrayContaining(["Parra for Cuva feat. Anna Naklab", "Fred again.. & Obongjayar", "Maribou State & Holly Walker"]));
+  });
   it("suggests only artists who are on the website now, under their current name", () => {
     const first = describeConcept(makeConcept(sample("1-rooftop"), artists), CONCEPT_TEXTS).artists[0];
     const changed = conceptArtists(website.map(a => a.id === first.id ? { ...a, name: "New Name" } : a));
@@ -71,6 +78,17 @@ describe("the concept", () => {
     const gone = conceptArtists(website.filter(a => a.id !== first.id));
     expect(describeConcept(makeConcept(sample("1-rooftop"), gone), CONCEPT_TEXTS).artists.map(a => a.id)).not.toContain(first.id);
     expect(makeConcept(sample("1-rooftop"), []).errors).toEqual([]);
+  });
+  it("keeps its promise to Thai guests: a Thai song on every evening with a DJ, and no such sentence without one", () => {
+    const thai = ["Yonlapa", "Numcha", "Phum Viphurit", "Safeplanet", "The Paradise Bangkok Molam International Band", "Groove Riders", "Polycat", "T-Bone", "Palmy", "Jeff Satur", "4EVE", "Tilly Birds"];
+    const bar = { ...blankAnswers(), type: "cocktail", guests: ["thai", "party"], sounds: ["popular", "rnb"], open: "19:00", close: "02:00", days: ["mon", "tue", "wed", "thu", "fri", "sat", "sun"], busy: ["fri", "sat"] };
+    const concept = makeConcept(bar, artists), words = describeConcept(concept, CONCEPT_TEXTS);
+    expect(words.lead).toContain("Thai records");
+    for (const day of concept.days.filter(d => d.act || d.id === concept.main)) expect(words.phases(day).flatMap(p => p.tracks).some(t => thai.some(name => t.artist === name || t.artist.startsWith(name + " feat. "))), day.id).toBe(true);
+    expect(describeConcept(makeConcept({ ...bar, never: ["thaipop"] }, artists), CONCEPT_TEXTS).lead).not.toContain("Thai records");
+  });
+  it("opens every example from its short address", () => {
+    for (const key of Object.keys(CONCEPT_SAMPLES)) expect(makeConcept(answersFromHash("#sample=" + key)!, artists).errors, key).toEqual([]);
   });
   it("calls its advice a recommendation and names no other business or price", () => {
     expect(CONCEPT_TEXTS.concept.tips).toBe("What we recommend");
