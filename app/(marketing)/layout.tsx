@@ -3,6 +3,7 @@ import { BrightEarsLogo } from "@/components/ui";
 import { LanguageSwitcher } from "@/components/language-switcher";
 import { getRequestLocale } from "@/lib/i18n/server";
 import { AgencyMenu } from "@/components/agency-menu";
+import { AnchorHistory } from "@/components/anchor-history";
 import styles from "./agency.module.css";
 import { Manrope, Playfair_Display } from "next/font/google";
 const sans = Manrope({ subsets: ["latin"], variable: "--agency-sans", display: "swap" });
@@ -12,6 +13,7 @@ export default async function MarketingLayout({ children }: { children: React.Re
   const th = (await getRequestLocale()) === "th";
   const links = [{ href: "/venues", label: th ? "สำหรับสถานที่" : "For venues" }, { href: "/events", label: th ? "สำหรับอีเวนต์" : "For events" }, { href: "/artists", label: th ? "ดีเจ" : "The roster" }, { href: "/acts", label: th ? "ดนตรีสด" : "Live acts" }, { href: "/#your-space", label: th ? "พื้นที่ของคุณ" : "Your space" }];
   return <div className={`${styles.shell} ${sans.variable} ${serif.variable}`}>
+    <AnchorHistory />
     <a className={styles.skip} href="#main-content">{th ? "ข้ามไปเนื้อหา" : "Skip to content"}</a>
     <header className={styles.header}><div className={styles.headerInner}>
       <Link href="/" className={styles.wordmark} aria-label="Bright Ears home"><BrightEarsLogo size={44} /><span>bright ears<span className={styles.brandDot}>.</span></span></Link>
