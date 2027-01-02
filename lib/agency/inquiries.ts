@@ -1,5 +1,6 @@
 import { createHash, createHmac, timingSafeEqual } from "node:crypto";
 import { db } from "@/lib/db";
+import { withReconnect } from "@/lib/db-reconnect";
 import { InquiryError, inquiryHandoff, type AgencyInquiryInput } from "./inquiry-contract";
 
 export function inquiryWorkerAuthorized(request: Request): boolean {
@@ -25,7 +26,8 @@ export async function saveAgencyInquiry(input: AgencyInquiryInput, ip: string) {
   const clientHash = createHmac("sha256", process.env.AGENCY_INQUIRY_TOKEN!)
     .update(`agency-intake:${ip}`).digest("hex");
 
-  return db.$transaction(async tx => {
+  // A repeat finds the same submissionKey, so a dropped connection never saves it twice.
+  return withReconnect(() => db.$transaction(async tx => {
     // Very low-volume intake: one database lock makes duplicate and shared
     // limits consistent across retries, concurrent requests and restarts.
     await tx.$executeRaw`SELECT pg_advisory_xact_lock(783441102)`;
@@ -48,24 +50,24 @@ export async function saveAgencyInquiry(input: AgencyInquiryInput, ip: string) {
       locale: input.locale, source: input.source, brief: input.brief, clientHash,
     } });
     return { reference: inquiryReference(inquiry.id), duplicate: false, delayed: handoff === "delayed" };
-  });
+  }));
 }
 
 export async function pendingAgencyInquiries() {
-  const inquiries = await db.agencyInquiry.findMany({
+  const inquiries = await withReconnect(() => db.agencyInquiry.findMany({
     where: { acknowledgedAt: null }, orderBy: [{ createdAt: "asc" }, { id: "asc" }], take: 25,
     select: { id: true, createdAt: true, locale: true, source: true, brief: true },
-  });
+  }));
   return inquiries.map(inquiry => ({ ...inquiry, reference: inquiryReference(inquiry.id) }));
 }
 
 export async function acknowledgeAgencyInquiry(id: string, handoffReference: string) {
-  const updated = await db.agencyInquiry.updateMany({
+  const updated = await withReconnect(() => db.agencyInquiry.updateMany({
     where: { id, acknowledgedAt: null },
     data: { acknowledgedAt: new Date(), handoffReference },
-  });
+  }));
   if (updated.count) return { acknowledged: true };
-  const existing = await db.agencyInquiry.findUnique({ where: { id }, select: { handoffReference: true } });
+  const existing = await withReconnect(() => db.agencyInquiry.findUnique({ where: { id }, select: { handoffReference: true } }));
   if (!existing) throw new InquiryError(404, "not_found");
   if (existing.handoffReference !== handoffReference) throw new InquiryError(409, "handoff_changed");
   return { acknowledged: true };
