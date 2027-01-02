@@ -2,6 +2,8 @@ import { clerkMiddleware, createRouteMatcher } from "@clerk/nextjs/server";
 import { NextResponse, type NextRequest } from "next/server";
 import { canonicalRedirectTarget } from "@/lib/canonical-host";
 import { ASSISTANT_ENROLLMENT_OPEN } from "@/lib/assistant-enrollment";
+import { LOCALE_COOKIE } from "@/lib/i18n/config";
+import { LOCALE_HEADER, resolveLocaleRoute } from "@/lib/i18n/routing";
 
 // Signed-in-only surfaces. Marketing pages, the demo API, the inbound webhook,
 // crons and opt-out stay public (the latter are shared-secret-gated instead).
@@ -54,6 +56,46 @@ function stagingHostRedirect(req: NextRequest): NextResponse | null {
   return target ? NextResponse.redirect(target, 301) : null;
 }
 
+/**
+ * Thai marketing addresses (rules in lib/i18n/routing.ts). Returns null when
+ * the request is none of its business, which is every dashboard, API, webhook
+ * and account route. A LOCALE_HEADER sent by the client is dropped there, so
+ * only this function can set it. Marketing pages are never protected routes.
+ */
+function localeRouting(req: NextRequest): NextResponse | null {
+  const route = resolveLocaleRoute({
+    method: req.method,
+    pathname: req.nextUrl.pathname,
+    cookieLocale: req.cookies.get(LOCALE_COOKIE)?.value,
+    acceptLanguage: req.headers.get("accept-language"),
+  });
+  const headers = new Headers(req.headers);
+  // Built from nextUrl, so the query survives and Next sends a relative
+  // Location instead of the internal origin Render dials.
+  const target = req.nextUrl.clone();
+  switch (route.action) {
+    case "redirect": {
+      target.pathname = route.pathname;
+      const response = NextResponse.redirect(target, 307);
+      // The answer depends on this visitor, so no shared cache may keep it.
+      response.headers.set("Cache-Control", "private, no-store");
+      response.headers.set("Vary", "Cookie, Accept-Language");
+      return response;
+    }
+    case "rewrite":
+      target.pathname = route.pathname;
+      headers.set(LOCALE_HEADER, "th");
+      return NextResponse.rewrite(target, { request: { headers } });
+    case "english":
+      headers.set(LOCALE_HEADER, "en");
+      return NextResponse.next({ request: { headers } });
+    case "pass":
+      if (!headers.has(LOCALE_HEADER)) return null;
+      headers.delete(LOCALE_HEADER);
+      return NextResponse.next({ request: { headers } });
+  }
+}
+
 // Guard against the silent-disable trap (audit B3-NF): if the publishable key is
 // missing in PRODUCTION the guard can't authenticate, so we must NOT fall back
 // to passing everything through — that would serve /dashboard, /onboarding and
@@ -80,7 +122,7 @@ export default clerkEnabled
       // any auth decision (the canonical host is where the session lives).
       const hostRedirect = stagingHostRedirect(req);
       if (hostRedirect) return hostRedirect;
-      if (!isProtected(req)) return;
+      if (!isProtected(req)) return localeRouting(req) ?? undefined;
       // "Get started" must land NEW visitors on sign-UP, not sign-in (audit
       // 2026-07: every marketing CTA 307'd to a sign-in screen — the wrong
       // label at peak intent). Only /onboarding gets this treatment; deep
@@ -107,7 +149,7 @@ export default clerkEnabled
       if (process.env.NODE_ENV === "production" && isProtected(req)) {
         return new NextResponse("Authentication is not configured.", { status: 503 });
       }
-      return NextResponse.next();
+      return localeRouting(req) ?? NextResponse.next();
     };
 
 export const config = {

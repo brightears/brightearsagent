@@ -43,7 +43,7 @@ describe("page not found", () => {
   it("leads to the venue, event, roster and live act pages, and home, in both languages", async () => {
     const en = hrefs(await html("en"));
     expect(en).toEqual(["/venues", "/events", "/artists", "/acts", "/", "/#brief"]);
-    expect(hrefs(await html("th"))).toEqual(en);
+    expect(hrefs(await html("th"))).toEqual(["/th/venues", "/th/events", "/th/artists", "/th/acts", "/th", "/th#brief"]);
     for (const href of en) {
       const page = path.join(__dirname, "../app/(marketing)", href.split("#")[0], "page.tsx");
       expect(existsSync(page), href).toBe(true);

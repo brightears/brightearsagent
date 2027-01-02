@@ -1,7 +1,7 @@
 "use client";
 
 import type { CSSProperties } from "react";
-import { CRASH_COPY, CRASH_EMAIL, CRASH_LINE, reloadPage, useCrashLocale } from "./crash-copy";
+import { CRASH_COPY, CRASH_EMAIL, CRASH_HOME, CRASH_LINE, reloadPage, useCrashLocale } from "./crash-copy";
 
 const cyan = "#00bbe4";
 const button: CSSProperties = {
@@ -37,8 +37,7 @@ export function CrashScreen() {
       <div style={{ display: "flex", flexWrap: "wrap", gap: 14, margin: "32px 0 26px" }}>
         <button type="button" onClick={reloadPage} style={{ ...button, background: cyan, color: "#101214" }}>{CRASH_COPY.again[locale]}</button>
         {/* A full page load on purpose: the router may be broken. */}
-        {/* eslint-disable-next-line @next/next/no-html-link-for-pages */}
-        <a href="/" style={{ ...button, color: "#f2f0eb" }}>{CRASH_COPY.home[locale]}</a>
+        <a href={CRASH_HOME[locale]} style={{ ...button, color: "#f2f0eb" }}>{CRASH_COPY.home[locale]}</a>
       </div>
       <p style={{ display: "flex", flexWrap: "wrap", gap: "0 34px", margin: 0 }}>
         <a href={`mailto:${CRASH_EMAIL}`} style={contact}>{CRASH_EMAIL}</a>

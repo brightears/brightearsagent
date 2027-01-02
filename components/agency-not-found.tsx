@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { localizedPath } from "@/lib/i18n/routing";
 import { getRequestLocale } from "@/lib/i18n/server";
 import services from "@/app/(marketing)/services.module.css";
 import styles from "./agency-not-found.module.css";
@@ -43,7 +44,7 @@ export async function AgencyNotFound() {
       <ul className={styles.links}>
         {COPY.links.map(link => (
           <li key={link.href}>
-            <Link href={link.href}>
+            <Link href={localizedPath(link.href, locale)}>
               <strong>{link.label[locale]}</strong>
               <span>{link.text[locale]}</span>
               <i aria-hidden="true">↗︎</i>
@@ -52,8 +53,8 @@ export async function AgencyNotFound() {
         ))}
       </ul>
       <p className={styles.exits}>
-        <Link href="/">{COPY.home[locale]} <span aria-hidden="true">↗︎</span></Link>
-        <Link href="/#brief">{COPY.contact[locale]} <span aria-hidden="true">↗︎</span></Link>
+        <Link href={localizedPath("/", locale)}>{COPY.home[locale]} <span aria-hidden="true">↗︎</span></Link>
+        <Link href={localizedPath("/#brief", locale)}>{COPY.contact[locale]} <span aria-hidden="true">↗︎</span></Link>
       </p>
     </div>
   );

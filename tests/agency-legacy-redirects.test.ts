@@ -1,11 +1,10 @@
-import { existsSync } from "node:fs";
-import path from "node:path";
 // @ts-expect-error The copy bundled with Next.js ships without types.
 import { compile, match } from "next/dist/compiled/path-to-regexp";
 import { describe, expect, it } from "vitest";
 import nextConfig from "@/next.config";
+import { isLocalizedPath, splitLocalePath } from "@/lib/i18n/routing";
 import presentation from "@/lib/agency/roster-presentation.json";
-import { LEGACY_ENGLISH_REDIRECTS, LEGACY_THAI_REDIRECTS, THAI_PLACEHOLDER_REDIRECTS } from "@/lib/agency/legacy-redirects";
+import { LEGACY_ENGLISH_REDIRECTS, LEGACY_THAI_REDIRECTS } from "@/lib/agency/legacy-redirects";
 
 const redirects = await nextConfig.redirects!();
 /** First match wins, with the path matcher Next.js itself uses. */
@@ -29,23 +28,26 @@ describe("addresses of the earlier agency site", () => {
     expect(resolve(from)).toEqual({ destination: to, permanent: true });
   });
 
-  it("keeps every /th redirect temporary, because /th will hold real pages", () => {
-    for (const from of ["/th", "/th/events", "/th/faq", "/th/entertainment/dj-linze"]) expect(resolve(from)?.permanent, from).toBe(false);
-    const thai = redirects.filter(rule => /^\/th(\/|$)/.test(rule.source));
-    expect(thai.length).toBe(LEGACY_THAI_REDIRECTS.length + THAI_PLACEHOLDER_REDIRECTS.length);
-    expect(thai.some(rule => "permanent" in rule && rule.permanent)).toBe(false);
+  it.each([
+    ["/th/apply", "/th/join"], ["/th/faq", "/th/venues"], ["/th/entertainment", "/th/artists"],
+    ["/th/entertainment/dj-linze", "/th/artists/dj-linze"], ["/th/services/bookings", "/th/events"],
+  ])("sends the old Thai address %s to the Thai page %s for good", (from, to) => {
+    expect(resolve(from)).toEqual({ destination: to, permanent: true });
   });
 
-  it("drops the /th placeholders once Thai pages have their own addresses (PR #32)", () => {
-    // lib/i18n/routing.ts arrives with that work. Config redirects run before
-    // proxy.ts, so a leftover placeholder would hide the Thai home page.
-    const thaiPagesExist = existsSync(path.resolve(__dirname, "../lib/i18n/routing.ts"));
-    expect(thaiPagesExist && THAI_PLACEHOLDER_REDIRECTS.length > 0).toBe(false);
+  it("hides no Thai page: config redirects run before proxy.ts", () => {
+    for (const page of ["/th", "/th/events", "/th/venues", "/th/artists", "/th/artists/dj-linze", "/th/join"]) expect(resolve(page), page).toBeNull();
+    for (const rule of LEGACY_THAI_REDIRECTS) {
+      const { locale, path } = splitLocalePath(rule.destination);
+      expect(locale, rule.source).toBe("th");
+      expect(isLocalizedPath(path), rule.destination).toBe(true);
+    }
   });
 
   it("sends profiles we hide to the catalogue, temporarily", () => {
     for (const id of presentation.hiddenArtistIds) {
-      for (const prefix of ["", "/en", "/th"]) expect(resolve(`${prefix}/entertainment/${id}`)).toEqual({ destination: "/artists", permanent: false });
+      for (const prefix of ["", "/en"]) expect(resolve(`${prefix}/entertainment/${id}`)).toEqual({ destination: "/artists", permanent: false });
+      expect(resolve(`/th/entertainment/${id}`)).toEqual({ destination: "/th/artists", permanent: false });
     }
   });
 
@@ -56,7 +58,7 @@ describe("addresses of the earlier agency site", () => {
   });
 
   it("never chains or loops", () => {
-    for (const rule of [...LEGACY_ENGLISH_REDIRECTS, ...LEGACY_THAI_REDIRECTS, ...THAI_PLACEHOLDER_REDIRECTS]) {
+    for (const rule of [...LEGACY_ENGLISH_REDIRECTS, ...LEGACY_THAI_REDIRECTS]) {
       expect(resolve(rule.destination.replace(":slug", "dj-linze")), rule.source).toBeNull();
     }
   });

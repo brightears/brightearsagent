@@ -1,6 +1,6 @@
 "use client";
 
-import { CRASH_COPY, CRASH_EMAIL, CRASH_LINE, reloadPage, useCrashLocale } from "@/components/crash-copy";
+import { CRASH_COPY, CRASH_EMAIL, CRASH_HOME, CRASH_LINE, reloadPage, useCrashLocale } from "@/components/crash-copy";
 import styles from "@/components/agency-not-found.module.css";
 import services from "./services.module.css";
 
@@ -16,8 +16,7 @@ export default function MarketingError() {
         <div className={styles.buttons}>
           <button type="button" onClick={reloadPage}>{CRASH_COPY.again[locale]}</button>
           {/* A full page load on purpose: it also clears what went wrong in the browser. */}
-          {/* eslint-disable-next-line @next/next/no-html-link-for-pages */}
-          <a href="/">{CRASH_COPY.home[locale]}</a>
+          <a href={CRASH_HOME[locale]}>{CRASH_COPY.home[locale]}</a>
         </div>
       </div>
       <ul className={styles.links}>

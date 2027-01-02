@@ -1,5 +1,7 @@
 import type { Metadata } from "next";
 import { appUrlLenient } from "@/lib/app-url";
+import type { Locale } from "@/lib/i18n/config";
+import { hreflang, localizedPath } from "@/lib/i18n/routing";
 
 export const SOCIAL_IMAGE = {
   url: "/opengraph-image",
@@ -52,6 +54,40 @@ export function pageMeta(title: string, description: string): Metadata {
   };
 }
 
+/**
+ * Canonical, hreflang and og:url for one marketing page in the language being
+ * rendered. The rewrite behind /th/<page> hides the prefix from Next, so a
+ * route-relative "./" would point the Thai page at the English address; both
+ * are written out instead. English metadata passes through untouched except
+ * for the hreflang links.
+ *
+ * `translated: false` is for an artist whose biography we only hold in
+ * English. The /th address still answers, because Thai visitors follow links to
+ * it, but it names the English page as canonical and claims no Thai version.
+ */
+export function languageMeta(metadata: Metadata, path: string, locale: Locale, { translated = true } = {}): Metadata {
+  const alternates = {
+    canonical: localizedPath(path, translated ? locale : "en"),
+    ...(translated ? { languages: hreflang(path) } : {}),
+  };
+  if (locale !== "th") return { ...metadata, alternates };
+  return {
+    ...metadata,
+    alternates,
+    // Replaces the root object, which is English, so the shared fields repeat.
+    openGraph: {
+      title: metadata.title ?? undefined,
+      description: metadata.description ?? undefined,
+      siteName: "Bright Ears",
+      type: "website",
+      images: [SOCIAL_IMAGE],
+      locale: "th_TH",
+      ...metadata.openGraph,
+      url: alternates.canonical,
+    } as Metadata["openGraph"],
+  };
+}
+
 /** Organization schema — one true shape for every JSON-LD emitter. */
 export function organizationJsonLd() {
   return {
@@ -78,9 +114,11 @@ export function jsonLdHtml(value: unknown): string {
  * where the page sits, and the questions printed on it. Callers pass the same
  * strings the page renders, so the markup cannot say more than the page does.
  * Organization is used rather than LocalBusiness or EntertainmentBusiness:
- * those describe premises customers visit, and we have none.
+ * those describe premises customers visit, and we have none. The Thai page
+ * describes itself at its own /th address.
  */
 export function servicePageJsonLd(input: {
+  locale?: Locale;
   path: string;
   name: string;
   /** Omit on a page that explains something instead of selling it. */
@@ -89,7 +127,12 @@ export function servicePageJsonLd(input: {
   questions: { q: string; a: string }[];
 }) {
   const origin = siteOrigin();
-  const absolute = (path: string) => (path === "/" ? origin : `${origin}${path}`);
+  const locale = input.locale ?? "en";
+  const th = locale === "th";
+  const absolute = (path: string) => {
+    const address = localizedPath(path, locale);
+    return address === "/" ? origin : `${origin}${address}`;
+  };
   const url = absolute(input.path);
   return {
     "@context": "https://schema.org",
@@ -98,10 +141,10 @@ export function servicePageJsonLd(input: {
         "@type": "Service",
         "@id": `${url}#service`,
         name: input.name,
-        serviceType: input.service.type,
+        serviceType: th ? input.name : input.service.type,
         description: input.service.description,
         url,
-        areaServed: { "@type": "Country", name: "Thailand" },
+        areaServed: { "@type": "Country", name: th ? "ประเทศไทย" : "Thailand" },
         provider: { "@type": "Organization", "@id": `${origin}/#organization`, name: "Bright Ears", url: origin },
       }] : []),
       {
@@ -112,6 +155,7 @@ export function servicePageJsonLd(input: {
       {
         "@type": "FAQPage",
         "@id": `${url}#questions`,
+        ...(th ? { inLanguage: "th" } : {}),
         mainEntity: input.questions.map(({ q, a }) => ({ "@type": "Question", name: q, acceptedAnswer: { "@type": "Answer", text: a } })),
       },
     ],

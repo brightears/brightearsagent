@@ -3,11 +3,11 @@ import path from "node:path";
 import { isValidElement, type ReactElement, type ReactNode } from "react";
 import { afterEach, describe, expect, it, vi } from "vitest";
 
-const page = vi.hoisted(() => ({ pathname: "/", field: { current: { value: "" } } }));
+const page = vi.hoisted(() => ({ pathname: "/", locale: "en", field: { current: { value: "" } } }));
 vi.mock("react", async original => ({ ...(await original<typeof import("react")>()), useRef: () => page.field, useLayoutEffect: () => {} }));
 vi.mock("next/navigation", () => ({ usePathname: () => page.pathname }));
 vi.mock("@/app/actions/locale", () => ({ setLocale: vi.fn() }));
-vi.mock("@/components/locale-provider", () => ({ useI18n: () => ({ locale: "en", t: (key: string) => key }) }));
+vi.mock("@/components/locale-provider", () => ({ useI18n: () => ({ locale: page.locale, t: (key: string) => key }) }));
 
 import { LanguageSwitcher } from "@/components/language-switcher";
 
@@ -19,9 +19,10 @@ const button = (node: ReactNode): ReactElement<Props> | undefined => {
 };
 
 /** The address the language button sends to the server. */
-function returnsTo(address: string) {
+function returnsTo(address: string, locale = "en") {
   const { pathname, search, hash } = new URL(address, "https://example.test");
   page.pathname = pathname;
+  page.locale = locale;
   page.field.current.value = pathname;
   vi.stubGlobal("window", { location: { pathname, search, hash } });
   button(LanguageSwitcher({}))?.props.onClick?.();
@@ -32,9 +33,13 @@ afterEach(() => { vi.unstubAllGlobals(); });
 
 describe("the language button", () => {
   it.each([
-    "/acts?act=dj_live",
-    "/venues",
-  ])("comes back to %s", address => { expect(returnsTo(address)).toBe(address); });
+    ["/acts?act=dj_live", "/th/acts?act=dj_live"],
+    ["/venues#brief", "/th/venues"],
+    ["/privacy", "/privacy"],
+  ])("goes from %s to %s and back", (english, thai) => {
+    expect(returnsTo(english)).toBe(thai);
+    expect(returnsTo(thai, "th")).toBe(english.split("#")[0]);
+  });
 
   // The page says: "Your answers stay in your browser until you send them to us."
   it("never sends the answers of a music concept to the server", () => {

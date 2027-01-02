@@ -1,15 +1,15 @@
 {
   "/": {
     "changed": "2026-12-30",
-    "content": "5310a26970a0"
+    "content": "7126a5608b98"
   },
   "/venues": {
     "changed": "2026-12-30",
-    "content": "5649e6685cb4"
+    "content": "3adb9d1b5290"
   },
   "/events": {
     "changed": "2026-12-31",
-    "content": "421ca9b4b2f3"
+    "content": "ffecd59c8810"
   },
   "/events/weddings": {
     "changed": "2026-12-31",
@@ -41,18 +41,18 @@
   },
   "/events/new-years-eve": {
     "changed": "2026-12-31",
-    "content": "7915b8dbebbc"
+    "content": "507b6f6d5ddf"
   },
   "/acts": {
     "changed": "2027-01-01",
-    "content": "d837361d8e67"
+    "content": "d29dc9008368"
   },
   "/join": {
     "changed": "2026-12-03",
-    "content": "ed192e075ec0"
+    "content": "83046baf1495"
   },
   "/refer": {
     "changed": "2026-12-03",
-    "content": "65fa90b2ab04"
+    "content": "5c8da67e1073"
   }
 }

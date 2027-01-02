@@ -3,7 +3,7 @@ import type { ReactNode } from "react";
 import { AgencyLandingPage, type LandingConfig } from "@/components/agency-landing-page";
 import { getPublicArtists } from "@/lib/agency/roster";
 import { getRequestLocale } from "@/lib/i18n/server";
-import { jsonLdHtml, pageMeta, servicePageJsonLd } from "@/lib/marketing/site";
+import { jsonLdHtml, languageMeta, pageMeta, servicePageJsonLd } from "@/lib/marketing/site";
 
 type SearchPage = LandingConfig & { page: NonNullable<LandingConfig["page"]> };
 const required = (config: LandingConfig): SearchPage => {
@@ -11,11 +11,11 @@ const required = (config: LandingConfig): SearchPage => {
   return config as SearchPage;
 };
 
-/** Title, description and canonical for one buyer page. */
+/** Title, description, canonical and hreflang for one buyer page. */
 export async function searchPageMetadata(config: LandingConfig): Promise<Metadata> {
   const { page } = required(config);
   const locale = await getRequestLocale();
-  return { ...pageMeta(page.metaTitle[locale], page.metaDescription[locale]), alternates: { canonical: page.path } };
+  return languageMeta(pageMeta(page.metaTitle[locale], page.metaDescription[locale]), page.path, locale);
 }
 
 /** Artists named in the config that the public roster still shows, four at most. */
@@ -28,6 +28,7 @@ export async function AgencySearchPage({ config, children }: { config: LandingCo
   });
   const artists = artistIds.filter(id => id !== rosterHero?.id).flatMap(id => roster.find(artist => artist.id === id) ?? []).slice(0, 4);
   const jsonLd = servicePageJsonLd({
+    locale,
     path: page.path,
     name: page.name[locale],
     service: page.serviceType ? { type: page.serviceType, description: intro[locale] } : undefined,

@@ -18,6 +18,7 @@ export const CRASH_COPY = {
   line: { en: "Talk to us on LINE", th: "คุยกับเราทาง LINE" },
 } as const;
 
+export const CRASH_HOME = { en: "/", th: "/th" } as const;
 export const CRASH_EMAIL = "info@brightears.io";
 export const CRASH_LINE = "https://page.line.me/944grjuq";
 
