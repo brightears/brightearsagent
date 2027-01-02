@@ -70,3 +70,15 @@
 .playedMark{margin-top:18px;font-size:.75rem;letter-spacing:.12em;text-transform:uppercase;color:var(--agency-cyan);border:1px solid #00bbe466;padding:6px 10px}
 .photoCredit{font-size:.75rem;color:#8b99a2;margin:-14px 0 24px}
 .cardPlayed{display:block;font-size:.6875rem;letter-spacing:.1em;text-transform:uppercase;color:var(--agency-cyan);margin-top:6px}
+/* Listen: one link to a mix on the artist's own page; nothing plays here (2 Jan 2027) */
+.listenCard{display:flex;align-items:center;gap:22px;width:100%;max-width:510px;border:1px solid var(--agency-line);background:#ffffff08;padding:20px 22px;margin:28px 0 0;transition:border-color .2s,background .2s}
+.listenCard:hover,.listenCard:focus-visible{border-color:var(--agency-cyan);background:#00bbe412}
+.listenDisc{flex:none;width:84px;height:84px;border-radius:50%;background:radial-gradient(circle,#101214 0 5%,var(--agency-cyan) 6% 31%,transparent 32%),conic-gradient(from 25deg,#ffffff00 0 8%,#ffffff2e 13%,#ffffff00 19% 58%,#ffffff2e 63%,#ffffff00 69%),repeating-radial-gradient(circle,#191c1f 0 2px,#292d31 2px 3px)}
+.listenText{display:flex;flex-direction:column;min-width:0}
+.listenKicker{font-size:.75rem;letter-spacing:.13em;text-transform:uppercase;color:#9ca3a8}
+.listenTitle{font-size:1.25rem;line-height:1.3;letter-spacing:-.02em;margin-top:7px;overflow-wrap:anywhere}
+.listenDetail{font-size:.875rem;line-height:1.6;color:#bac3c8;margin-top:3px}
+.listenOpen{font-size:.875rem;color:var(--agency-cyan);margin-top:9px}
+@media(prefers-reduced-motion:no-preference){.listenCard:hover .listenDisc,.listenCard:focus-visible .listenDisc{animation:listenSpin 1.8s linear infinite}}
+@keyframes listenSpin{to{transform:rotate(360deg)}}
+@media(max-width:600px){.listenCard{gap:16px;padding:17px 16px}.listenDisc{width:66px;height:66px}.listenTitle{font-size:1.125rem}}

@@ -3,6 +3,7 @@ import Link from "next/link";
 import type { AgencyArtist } from "@/lib/agency/roster";
 import { heroArtists } from "@/lib/agency/roster";
 import { hasThaiBio } from "@/lib/agency/artist-search";
+import { listenPick } from "@/lib/agency/listen";
 import { CITIES } from "@/lib/agency/application-contract";
 import { localizedPath } from "@/lib/i18n/routing";
 import styles from "@/app/(marketing)/agency.module.css";
@@ -21,6 +22,7 @@ export function ArtistProfile({ artist, related, th, preview }: { artist: Agency
   const city = artist.basedIn ? CITIES[artist.basedIn as keyof typeof CITIES] : undefined;
   const based = city ? (th ? city.th : city.en) : artist.city;
   const act = artist.actLabel ? (th ? artist.actLabel.th : artist.actLabel.en) : "DJ";
+  const listen = listenPick(id);
   const unoptimized = !!photo && (photo.startsWith("https:") || photo.startsWith("/api/"));
   // In a preview nothing links away to enquiry or kit pages; the artist only reads.
   const enquire = preview ? undefined : l(`/?artists=${encodeURIComponent(id)}#brief`);
@@ -40,6 +42,15 @@ export function ArtistProfile({ artist, related, th, preview }: { artist: Agency
         <h1>{artist.name}<span>↗︎</span></h1>
         {artist.played && <p className={styles.playedMark}>{c("Has played for Bright Ears", "เคยเล่นกับ Bright Ears")}</p>}
         <div className={styles.genreTags}>{artist.genres.map(g => <span key={g}>{g}</span>)}</div>
+        {listen && <a href={listen.url} target="_blank" rel="noopener noreferrer" className={styles.listenCard}>
+          <span className={styles.listenDisc} aria-hidden="true"/>
+          <span className={styles.listenText}>
+            <span className={styles.listenKicker}>{c(`Hear ${artist.name}`, `ฟัง ${artist.name}`)}</span>
+            <span className={styles.listenTitle} lang="en">{listen.title}</span>
+            <span className={styles.listenDetail}>{listen.detail[th ? "th" : "en"]}</span>
+            <span className={styles.listenOpen}>{c(`Opens on ${listen.platform}`, `เปิดใน ${listen.platform}`)} ↗︎</span>
+          </span>
+        </a>}
         <p className={styles.profileBio} lang={bioLang}>{bio || c("Get in touch for a personal introduction, music references and availability.", "ติดต่อเราเพื่อรู้จักศิลปิน ฟังตัวอย่างดนตรี และสอบถามวันว่าง")}</p>
         {artist.photoCredit && <p className={styles.photoCredit}>{c("Photo", "ภาพ")}: {artist.photoCredit}</p>}
         {enquire ? <Link href={enquire} className={styles.primary}>{c(`Book ${artist.name}`, `สอบถาม ${artist.name}`)} ↗︎</Link> : <span className={styles.primary} aria-disabled="true">{c(`Book ${artist.name}`, `สอบถาม ${artist.name}`)} ↗︎</span>}
