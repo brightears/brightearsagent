@@ -12,6 +12,15 @@ const nextConfig: NextConfig = {
     "/api/agency/artists/*/kit": ["./public/agency/roster/*", "./public/agency/hero/*", "./public/agency/*.{png,jpg,jpeg,webp}"],
   },
 
+  // No picture is prepared on the server: pages show ready-made small copies (lib/image-loader.ts).
+  // Preparing them on demand made the first visitors after every release wait, and many at once made the site answer 502.
+  images: {
+    loader: "custom",
+    loaderFile: "./lib/image-loader.ts",
+    imageSizes: [128, 256, 384],
+    deviceSizes: [640, 828, 1080, 1440, 1920],
+  },
+
   // Apex-cutover redirects (audit 2026-07-27). When brightears.io changes hands,
   // the venues who have been using the agency site for years still hold bookmarks
   // and LINE messages pointing at these paths — without this they land on this
@@ -66,6 +75,11 @@ const nextConfig: NextConfig = {
           { key: "Referrer-Policy", value: "strict-origin-when-cross-origin" },
           { key: "Permissions-Policy", value: "camera=(), microphone=(), geolocation=()" },
         ],
+      },
+      {
+        // The name of a small copy changes with the picture, so browsers may keep it.
+        source: "/small/:path*",
+        headers: [{ key: "Cache-Control", value: "public, max-age=31536000, immutable" }],
       },
     ];
   },
