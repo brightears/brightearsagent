@@ -30,6 +30,21 @@ const PICKS: Record<string, ListenPick> = {
     title: "House Your Weekend",
     detail: { en: "A new house mix almost every week", th: "มิกซ์เฮาส์ใหม่เกือบทุกสัปดาห์" },
   },
+  atta: {
+    url: "https://www.youtube.com/watch?v=RdTVnAKRTGk", platform: "YouTube",
+    title: "Live on MÖTH RADIO, Hong Kong",
+    detail: { en: "61-minute house set, March 2026", th: "เซ็ตเฮาส์ 61 นาที มีนาคม 2026" },
+  },
+  "dj-funktastic": {
+    url: "https://www.youtube.com/watch?v=gCI78fnEJcQ", platform: "YouTube",
+    title: "Live at KAWS:HOLIDAY Thailand",
+    detail: { en: "98-minute R&B, Afrobeats and funk set, May 2025", th: "เซ็ต R&B แอโฟรบีตส์ และฟังก์ 98 นาที พฤษภาคม 2025" },
+  },
+  "kozy-kui": {
+    url: "https://www.youtube.com/watch?v=0JpC2ARmkLE", platform: "YouTube",
+    title: "24K Magic x Remember the Time",
+    detail: { en: "4-minute live video, saxophone and DJ, March 2026", th: "วิดีโอการแสดงสด 4 นาที แซกโซโฟนและดีเจ มีนาคม 2026" },
+  },
 };
 
 export const listenPicks: Readonly<Record<string, ListenPick>> = PICKS;
