@@ -104,7 +104,7 @@ export function AgencyBrief({ th, initialArtist = "", initialOccasion = "", init
       <h2>{c("Your night.", "ค่ำคืนของคุณ")}<br /><em>{c("Your sound.", "เสียงดนตรีที่ใช่")}</em></h2>
       <p>{c("A rooftop residency, a restaurant opening, a one-off celebration. Give us the essentials and we’ll take the conversation from there.", "ไม่ว่าจะเป็นดีเจประจำรูฟท็อป เปิดร้านอาหาร หรืองานฉลอง บอกข้อมูลสำคัญให้เรา แล้วค่อยคุยรายละเอียดกันต่อ")}</p>
       <p className={styles.small}>{c("Send your enquiry directly to Bright Ears. You’ll receive a reference here once it’s saved.", "ส่งคำสอบถามถึง Bright Ears ได้โดยตรง คุณจะได้รับหมายเลขอ้างอิงที่นี่เมื่อบันทึกสำเร็จ")}</p>
-      <a className={styles.textLink} href="https://page.line.me/944grjuq">{c("Prefer a conversation? Find us on LINE", "อยากคุยเลย? ติดต่อเราทาง LINE")} ↗</a>
+      <a className={styles.textLink} href="https://page.line.me/944grjuq">{c("Prefer a conversation? Find us on LINE", "อยากคุยเลย? ติดต่อเราทาง LINE")} ↗︎</a>
     </div>
     <form className={styles.briefForm} onSubmit={submit} aria-busy={submitting}>
       <fieldset disabled={submitting || !!receipt} className={formStyles.fields}>
@@ -130,21 +130,21 @@ export function AgencyBrief({ th, initialArtist = "", initialOccasion = "", init
           <label>{c("Your email", "อีเมลของคุณ")}<input required type="email" autoComplete="email" maxLength={150} value={brief.email} onChange={e => change("email", e.target.value.trim())} /></label>
         </div>
         <div className={formStyles.honeypot} aria-hidden="true"><label>Website<input tabIndex={-1} autoComplete="off" value={website} onChange={e => setWebsite(e.target.value)} /></label></div>
-        <button className={styles.primary} type="submit">{submitting ? c("Sending your enquiry…", "กำลังส่งคำสอบถาม…") : c("Send my enquiry", "ส่งคำสอบถาม")}<span aria-hidden>↗</span></button>
+        <button className={styles.primary} type="submit">{submitting ? c("Sending your enquiry…", "กำลังส่งคำสอบถาม…") : c("Send my enquiry", "ส่งคำสอบถาม")}<span aria-hidden>↗︎</span></button>
       </fieldset>
       <p className={styles.formNote}>{c("This is an enquiry, not a confirmed booking. Dates, artists and fees are agreed with our team. We use these details to respond to your request.", "นี่เป็นการสอบถาม ยังไม่ใช่การยืนยันจอง กรุณาตกลงวัน ศิลปิน และค่าบริการกับทีมงาน เราใช้ข้อมูลนี้เพื่อตอบคำสอบถามของคุณ")} <a href="/privacy">{c("Privacy", "ความเป็นส่วนตัว")}</a></p>
       <p className={styles.copyStatus} role={failed ? "alert" : "status"} aria-live="polite">{status}</p>
       {receipt && <div className={formStyles.receipt} ref={receiptBox} tabIndex={-1}>
         <span aria-hidden="true">✓</span><h3>{c("Your brief is with Bright Ears.", "Bright Ears ได้รับบรีฟของคุณแล้ว")}</h3>
         <p>{c("Keep this reference for your conversation with our team.", "เก็บหมายเลขอ้างอิงนี้ไว้สำหรับติดต่อกับทีมงาน")}</p><code>{receipt}</code>
-        {delayed && <p>{c("Our reply may take longer than usual. For a faster answer, message us on LINE with this reference.", "ทีมงานอาจตอบกลับช้ากว่าปกติ หากต้องการคำตอบเร็วขึ้น ส่งข้อความหาเราทาง LINE พร้อมหมายเลขอ้างอิงนี้")} <a className={styles.textLink} href="https://page.line.me/944grjuq">LINE ↗</a></p>}
-        <button type="button" className={styles.textLink} onClick={() => { setReceipt(""); setDelayed(false); setStatus(""); submissionKey.current = null; }}>{c("Start another enquiry", "เริ่มคำสอบถามใหม่")} ↗</button>
+        {delayed && <p>{c("Our reply may take longer than usual. For a faster answer, message us on LINE with this reference.", "ทีมงานอาจตอบกลับช้ากว่าปกติ หากต้องการคำตอบเร็วขึ้น ส่งข้อความหาเราทาง LINE พร้อมหมายเลขอ้างอิงนี้")} <a className={styles.textLink} href="https://page.line.me/944grjuq">LINE ↗︎</a></p>}
+        <button type="button" className={styles.textLink} onClick={() => { setReceipt(""); setDelayed(false); setStatus(""); submissionKey.current = null; }}>{c("Start another enquiry", "เริ่มคำสอบถามใหม่")} ↗︎</button>
       </div>}
       <details className={formStyles.alternatives} open={failed || undefined}>
         <summary>{c("Or share your brief by LINE or email", "หรือส่งบรีฟทาง LINE หรืออีเมล")}</summary>
         <div className={styles.briefResult}><label htmlFor="prepared-brief">{c("Your music brief", "บรีฟดนตรีของคุณ")}</label>
           <textarea id="prepared-brief" ref={result} readOnly rows={10} value={formatMusicBrief(brief, th)} />
-          <div className={styles.resultActions}><button className={styles.secondary} type="button" onClick={copy}>{c("Copy brief", "คัดลอกบรีฟ")}</button><a className={styles.textLink} href="https://page.line.me/944grjuq">LINE ↗</a><a className={styles.textLink} href={briefEmailHref(brief, th)}>{c("Open email draft", "เปิดร่างอีเมล")} ↗</a></div>
+          <div className={styles.resultActions}><button className={styles.secondary} type="button" onClick={copy}>{c("Copy brief", "คัดลอกบรีฟ")}</button><a className={styles.textLink} href="https://page.line.me/944grjuq">LINE ↗︎</a><a className={styles.textLink} href={briefEmailHref(brief, th)}>{c("Open email draft", "เปิดร่างอีเมล")} ↗︎</a></div>
           <p className={styles.formNote}>{c("Email opens your mail app. You can also write to info@brightears.io.", "อีเมลจะเปิดแอปอีเมลของคุณ หรือติดต่อ info@brightears.io")}</p>
         </div>
       </details>

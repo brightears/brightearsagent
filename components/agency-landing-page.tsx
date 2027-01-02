@@ -51,13 +51,13 @@ export function AgencyLandingPage({ config, th, artists = [], rosterHero, childr
         <p className={styles.eyebrow}>{t(config.eyebrow)}</p>
         <h1 id="landing-title">{t(config.title[0])}<br/><em>{t(config.title[1])}</em></h1>
         <p className={styles.intro}>{t(config.intro)}</p>
-        <div className={styles.actions}><a className={agency.primary} href="#brief">{t(config.action)}<span aria-hidden>↗</span></a><Link className={agency.textLink} href="/artists">{th ? "รู้จักศิลปินของเรา" : "Meet the roster"} <span aria-hidden>↗</span></Link></div>
+        <div className={styles.actions}><a className={agency.primary} href="#brief">{t(config.action)}<span aria-hidden>↗︎</span></a><Link className={agency.textLink} href="/artists">{th ? "รู้จักศิลปินของเรา" : "Meet the roster"} <span aria-hidden>↗︎</span></Link></div>
         <p className={styles.location}>{th ? "BRIGHT EARS / กรุงเทพฯ" : "BRIGHT EARS / BANGKOK"}</p>
       </div>
       {hero ? <figure className={styles.heroPhoto}>
         <Image src={hero.image} alt={hero.name} fill sizes="(max-width: 800px) 88vw, 46vw" preload unoptimized={hero.image.startsWith("https:") || hero.image.startsWith("/api/")} style={{ objectPosition: hero.position }}/>
         {config.stamp && <span className={styles.photoStamp} aria-hidden="true">{config.stamp}</span>}
-        <figcaption><span>{th ? "ผู้คนเบื้องหลังเสียงดนตรี" : "THE PEOPLE BEHIND THE MUSIC"}</span><Link href={"/artists/" + encodeURIComponent(hero.id)}>{hero.name} <span aria-hidden>↗</span></Link></figcaption>
+        <figcaption><span>{th ? "ผู้คนเบื้องหลังเสียงดนตรี" : "THE PEOPLE BEHIND THE MUSIC"}</span><Link href={"/artists/" + encodeURIComponent(hero.id)}>{hero.name} <span aria-hidden>↗︎</span></Link></figcaption>
       </figure> : config.heroPanel && <ul className={landing.heroPanel} aria-label={th ? "รูปแบบการแสดง" : "Act formats"}>
         {config.heroPanel.map((item, i) => <li key={item.en}><span aria-hidden="true">0{i + 1}</span>{t(item)}</li>)}
       </ul>}
@@ -92,13 +92,13 @@ export function AgencyLandingPage({ config, th, artists = [], rosterHero, childr
     </section>}
 
     {artists.length > 0 && <section className={`${agency.relatedArtists} ${landing.artists}`} aria-labelledby="artists-title">
-      <div className={agency.editorialHeading}><h2 id="artists-title">{th ? "ศิลปิน" : "Artists to"} <em>{th ? "ที่น่าเริ่มต้น" : "start with."}</em></h2><Link href="/artists" className={agency.textLink}>{th ? "ศิลปินทั้งหมด" : "All artists"} <span aria-hidden>↗</span></Link></div>
+      <div className={agency.editorialHeading}><h2 id="artists-title">{th ? "ศิลปิน" : "Artists to"} <em>{th ? "ที่น่าเริ่มต้น" : "start with."}</em></h2><Link href="/artists" className={agency.textLink}>{th ? "ศิลปินทั้งหมด" : "All artists"} <span aria-hidden>↗︎</span></Link></div>
       <p className={landing.artistsNote}>{th ? "เราเลือกจากแนวเพลงและรูปแบบการแสดง คิวว่างขึ้นอยู่กับวันของคุณ และเราจะยืนยันก่อนเสนอชื่อ" : "Picked for their style. Who is free depends on your date, and we check that before we propose anyone."}</p>
-      <div className={agency.relatedGrid}>{artists.map(artist => <Link href={`/artists/${encodeURIComponent(artist.id)}`} key={artist.id}><div>{artist.image && <Image src={artist.image} alt={artist.name} fill sizes="(max-width: 600px) 44vw, 22vw" unoptimized={artist.image.startsWith("https:") || artist.image.startsWith("/api/")} style={artist.id === "dj-yui-truluv" ? { objectPosition: "50% 10%" } : undefined}/>}</div><h3>{artist.name} <span aria-hidden>↗</span></h3><p>{[artist.actLabel ? t(artist.actLabel) : th ? "ดีเจ" : "DJ", ...artist.genres.filter(genre => genre !== artist.actLabel?.en).slice(0, 2)].join(" / ")}</p></Link>)}</div>
+      <div className={agency.relatedGrid}>{artists.map(artist => <Link href={`/artists/${encodeURIComponent(artist.id)}`} key={artist.id}><div>{artist.image && <Image src={artist.image} alt={artist.name} fill sizes="(max-width: 600px) 44vw, 22vw" unoptimized={artist.image.startsWith("https:") || artist.image.startsWith("/api/")} style={artist.id === "dj-yui-truluv" ? { objectPosition: "50% 10%" } : undefined}/>}</div><h3>{artist.name} <span aria-hidden>↗︎</span></h3><p>{[artist.actLabel ? t(artist.actLabel) : th ? "ดีเจ" : "DJ", ...artist.genres.filter(genre => genre !== artist.actLabel?.en).slice(0, 2)].join(" / ")}</p></Link>)}</div>
     </section>}
 
     <section className={styles.questions} aria-labelledby="questions-title"><div><p className={styles.eyebrow}>{th ? "ก่อนเริ่มงานด้วยกัน" : "BEFORE WE BEGIN"}</p><h2 id="questions-title">{th ? "รายละเอียดที่ควรรู้" : "A few details."}</h2></div><div>{config.questions.map(({ q, a }) => <details key={q.en}><summary>{t(q)}<span aria-hidden="true">+</span></summary><p>{t(a)}</p></details>)}</div></section>
-    {config.other.map(item => <aside key={item.href} className={styles.otherService}><p>{t(item.text)}</p><Link href={item.href}>{t(item.link)} <span aria-hidden>↗</span></Link></aside>)}
+    {config.other.map(item => <aside key={item.href} className={styles.otherService}><p>{t(item.text)}</p><Link href={item.href}>{t(item.link)} <span aria-hidden>↗︎</span></Link></aside>)}
     <section id="brief" className={`${agency.briefSection} ${styles.brief}`}><AgencyBrief key={config.brief.actType ?? ""} th={th} initialOccasion={t(config.brief.occasion)} initialVenueType={config.brief.venueType} initialActType={config.brief.actType} initialNights={config.brief.nightsPerWeek} initialDate={config.brief.date} source={config.brief.source}/></section>
   </div></AgencyMotion>;
 }

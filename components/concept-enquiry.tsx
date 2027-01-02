@@ -55,7 +55,7 @@ export function ConceptEnquiry({ answers, concept, words }: Props) {
         <div className={s.field}><label htmlFor="enquiry-message">What fits, what doesn’t? <i>optional</i></label><textarea id="enquiry-message" rows={3} maxLength={500} value={contact.message} onChange={e => change("message", e.target.value)}/></div>
       </div>
       <div className={s.hidden} aria-hidden="true"><label>Website<input tabIndex={-1} autoComplete="off" value={website} onChange={e => setWebsite(e.target.value)}/></label></div>
-      <button className={s.go}>{sending ? "Sending…" : "Send us this concept"}<span aria-hidden>↗</span></button>
+      <button className={s.go}>{sending ? "Sending…" : "Send us this concept"}<span aria-hidden>↗︎</span></button>
     </fieldset>
     <p className={s.error} role="alert">{problem}</p>
     <p className={s.terms}>This is an enquiry, not a booking. We receive your answers with it and use them to reply to you. <a href="/privacy">Privacy</a></p>
