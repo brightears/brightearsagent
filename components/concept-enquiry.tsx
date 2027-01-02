@@ -9,13 +9,16 @@ import s from "./music-concept.module.css";
 const LINE = "https://page.line.me/944grjuq";
 type Props = { answers: ConceptAnswers; concept: Concept; words: ConceptWords };
 
+/* What the visitor typed, for when they change their answers or look at another page. In the open tab only, never stored or on the server. */
+let typed: Partial<ConceptContact> = {};
+
 /** Sends the concept to the same intake as the site's enquiry form. */
 export function ConceptEnquiry({ answers, concept, words }: Props) {
-  const [contact, setContact] = useState<ConceptContact>({ name: "", email: "", venue: answers.name, message: "" });
+  const [contact, setContact] = useState<ConceptContact>({ name: "", email: "", venue: answers.name, message: "", ...typed });
   const [website, setWebsite] = useState(""), [sending, setSending] = useState(false), [problem, setProblem] = useState("");
   const [receipt, setReceipt] = useState<{ reference: string; delayed: boolean } | null>(null);
   const key = useRef<string | null>(null), done = useRef<HTMLDivElement>(null);
-  const change = (field: keyof ConceptContact, value: string) => { setContact({ ...contact, [field]: value }); key.current = null; setProblem(""); };
+  const change = (field: keyof ConceptContact, value: string) => { setContact({ ...contact, [field]: value }); typed = { ...typed, [field]: value }; key.current = null; setProblem(""); };
 
   async function send(event: FormEvent) {
     event.preventDefault();
@@ -32,7 +35,7 @@ export function ConceptEnquiry({ answers, concept, words }: Props) {
         throw new Error(response.status === 429 ? "limit" : "unavailable");
       }
       setReceipt({ reference: body.reference, delayed: body.delayed === true });
-      requestAnimationFrame(() => { done.current?.focus({ preventScroll: true }); done.current?.scrollIntoView({ block: "center" }); });
+      requestAnimationFrame(() => { if (done.current) { typed = {}; done.current.focus({ preventScroll: true }); done.current.scrollIntoView({ block: "center" }); } });
     } catch (error) {
       setProblem(error instanceof Error && error.message === "limit"
         ? "Please try again in a few minutes, or send it by email or LINE."

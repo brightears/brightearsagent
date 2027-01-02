@@ -1,7 +1,9 @@
 "use client";
 
 import { useEffect, useRef, useState, type FormEvent } from "react";
+import Link from "next/link";
 import { EMPTY_BRIEF, briefEmailHref, formatMusicBrief, type MusicBrief } from "@/lib/agency/brief";
+import { OCCASIONS, remember, SOUNDS, withTyped, type TypedBrief } from "@/lib/agency/brief-memory";
 import { inquirySchema, type InquirySource } from "@/lib/agency/inquiry-contract";
 import { ENQUIRY_ACT_OPTIONS, ENQUIRY_NIGHTS, ENQUIRY_VENUE_TYPES } from "@/lib/agency/acts";
 import styles from "@/app/(marketing)/agency.module.css";
@@ -9,19 +11,24 @@ import formStyles from "./agency-brief.module.css";
 
 type Props = { th: boolean; initialArtist?: string; initialOccasion?: string; initialVenueType?: string; initialActType?: string; initialNights?: string; initialDate?: string; source?: InquirySource };
 
+/* What the visitor typed, for when they look at another page and come back. It lives in the open tab only: nothing is stored on the
+   device. Written in the browser only, never on the server, where all visitors would share it. */
+let typed: TypedBrief | null = null;
+
 export function AgencyBrief({ th, initialArtist = "", initialOccasion = "", initialVenueType = "", initialActType = "", initialNights = "", initialDate = "", source = "home" }: Props) {
   const c = (en: string, thai: string) => th ? thai : en;
-  const [brief, setBrief] = useState<MusicBrief>({
+  const form = [source, initialArtist, initialVenueType, initialActType, initialNights, initialDate].join("|");
+  const [brief, setBrief] = useState<MusicBrief>(() => withTyped({
     ...EMPTY_BRIEF, occasion: initialOccasion, venueType: initialVenueType, actType: initialActType, nightsPerWeek: initialNights, date: initialDate,
     details: initialArtist ? (th ? "ดีเจที่สนใจ: " : "Preferred DJ: ") + initialArtist : "",
-  });
+  }, typed, form, th));
   const [submitting, setSubmitting] = useState(false);
   const [receipt, setReceipt] = useState("");
   const [delayed, setDelayed] = useState(false);
   const [status, setStatus] = useState("");
   const [failed, setFailed] = useState(false);
   const [website, setWebsite] = useState("");
-  const submissionKey = useRef<string | null>(null);
+  const submissionKey = useRef<string | null>(typed?.form === form && typed.th === th ? typed.submissionKey : null);
   const result = useRef<HTMLTextAreaElement>(null);
   const receiptBox = useRef<HTMLDivElement>(null);
 
@@ -30,14 +37,16 @@ export function AgencyBrief({ th, initialArtist = "", initialOccasion = "", init
       const value = (event as CustomEvent<unknown>).detail;
       if (typeof value !== "string" || value.length > 100 || submitting || receipt) return;
       setBrief(previous => ({ ...previous, sound: value }));
+      typed = remember(typed, form, th, brief, { sound: value });
       submissionKey.current = null;
     };
     window.addEventListener("be:brief-sound", chooseSound);
     return () => window.removeEventListener("be:brief-sound", chooseSound);
-  }, [submitting, receipt]);
+  }, [submitting, receipt, form, th, brief]);
 
   function change(key: keyof MusicBrief, value: string) {
     setBrief(previous => ({ ...previous, [key]: value }));
+    typed = remember(typed, form, th, brief, { [key]: value });
     submissionKey.current = null;
     setStatus("");
     setFailed(false);
@@ -48,6 +57,7 @@ export function AgencyBrief({ th, initialArtist = "", initialOccasion = "", init
     if (submitting || receipt) return;
     setSubmitting(true); setFailed(false); setStatus("");
     submissionKey.current ??= crypto.randomUUID();
+    if (typed) typed.submissionKey = submissionKey.current;   // leaving and sending again must not make a second enquiry
     const payload = { submissionKey: submissionKey.current, locale: th ? "th" : "en", source: initialArtist && source === "home" ? "artist" : source, website, brief };
     if (!inquirySchema.safeParse(payload).success) {
       setSubmitting(false); setFailed(true);
@@ -68,7 +78,7 @@ export function AgencyBrief({ th, initialArtist = "", initialOccasion = "", init
       setReceipt(body.reference);
       setDelayed(body.delayed === true);
       setStatus(c("Your enquiry has been saved.", "บันทึกคำสอบถามของคุณแล้ว"));
-      requestAnimationFrame(() => receiptBox.current?.focus());
+      requestAnimationFrame(() => { if (receiptBox.current) { typed = null; receiptBox.current.focus(); } });
     } catch (error) {
       setFailed(true);
       setStatus(error instanceof Error && error.message === "invalid"
@@ -112,7 +122,7 @@ export function AgencyBrief({ th, initialArtist = "", initialOccasion = "", init
         <div className={styles.formGrid}>
           <label>{c("What are you planning?", "คุณกำลังวางแผนอะไร?")}<select required value={brief.occasion} onChange={e => change("occasion", e.target.value)}>
             <option value="">{c("Choose an occasion", "เลือกรูปแบบงาน")}</option>
-            {[c("A regular venue programme", "โปรแกรมดนตรีประจำสถานที่"), c("A wedding", "งานแต่งงาน"), c("A private celebration", "งานฉลองส่วนตัว"), c("A brand or corporate event", "งานแบรนด์หรือองค์กร"), c("A restaurant or venue opening", "เปิดร้านอาหารหรือสถานที่"), c("New Year’s Eve", "งานคืนส่งท้ายปีเก่า"), c("Something else", "รูปแบบอื่น")].map(value => <option key={value}>{value}</option>)}
+            {OCCASIONS.map(pair => pair[th ? 1 : 0]).map(value => <option key={value}>{value}</option>)}
           </select></label>
           {choice("venueType", c("Type of venue", "ประเภทสถานที่"), c("Choose a venue type", "เลือกประเภทสถานที่"), ENQUIRY_VENUE_TYPES)}
           {input({ key: "venue", label: c("Venue & city", "สถานที่และเมือง"), placeholder: c("e.g. Rooftop bar, Bangkok", "เช่น รูฟท็อปบาร์ กรุงเทพฯ"), required: true, max: 100 })}
@@ -123,7 +133,7 @@ export function AgencyBrief({ th, initialArtist = "", initialOccasion = "", init
           {choice("actType", c("Type of act", "รูปแบบการแสดง"), c("Choose an act", "เลือกรูปแบบการแสดง"), ENQUIRY_ACT_OPTIONS)}
           <label>{c("Sound & atmosphere", "ดนตรีและบรรยากาศ")}<select required value={brief.sound} onChange={e => change("sound", e.target.value)}>
             <option value="">{c("Choose a direction", "เลือกแนวทาง")}</option>
-            {[c("Warm & relaxed", "อบอุ่นและผ่อนคลาย"), c("Social & upbeat", "สดใสและเป็นกันเอง"), c("Dancefloor energy", "สนุกบนฟลอร์เต้นรำ"), c("Let’s find the right sound together", "ช่วยเลือกแนวที่เหมาะให้เรา")].map(value => <option key={value}>{value}</option>)}
+            {SOUNDS.map(pair => pair[th ? 1 : 0]).map(value => <option key={value}>{value}</option>)}
           </select></label>
           <label className={styles.fullWidth}>{c("Anything else we should know? (optional)", "มีรายละเอียดอื่นเพิ่มเติมไหม? (ไม่บังคับ)")}<textarea rows={3} maxLength={500} value={brief.details} onChange={e => change("details", e.target.value)} placeholder={c("Budget range, favourite artists, equipment on site, or anything to avoid.", "งบประมาณ ศิลปินที่ชอบ อุปกรณ์ที่มี หรือสิ่งที่ต้องการหลีกเลี่ยง")} /></label>
           <label>{c("Your name", "ชื่อของคุณ")}<input required autoComplete="name" maxLength={80} value={brief.name} onChange={e => change("name", e.target.value)} /></label>
@@ -132,7 +142,7 @@ export function AgencyBrief({ th, initialArtist = "", initialOccasion = "", init
         <div className={formStyles.honeypot} aria-hidden="true"><label>Website<input tabIndex={-1} autoComplete="off" value={website} onChange={e => setWebsite(e.target.value)} /></label></div>
         <button className={styles.primary} type="submit">{submitting ? c("Sending your enquiry…", "กำลังส่งคำสอบถาม…") : c("Send my enquiry", "ส่งคำสอบถาม")}<span aria-hidden>↗︎</span></button>
       </fieldset>
-      <p className={styles.formNote}>{c("This is an enquiry, not a confirmed booking. Dates, artists and fees are agreed with our team. We use these details to respond to your request.", "นี่เป็นการสอบถาม ยังไม่ใช่การยืนยันจอง กรุณาตกลงวัน ศิลปิน และค่าบริการกับทีมงาน เราใช้ข้อมูลนี้เพื่อตอบคำสอบถามของคุณ")} <a href="/privacy">{c("Privacy", "ความเป็นส่วนตัว")}</a></p>
+      <p className={styles.formNote}>{c("This is an enquiry, not a confirmed booking. Dates, artists and fees are agreed with our team. We use these details to respond to your request.", "นี่เป็นการสอบถาม ยังไม่ใช่การยืนยันจอง กรุณาตกลงวัน ศิลปิน และค่าบริการกับทีมงาน เราใช้ข้อมูลนี้เพื่อตอบคำสอบถามของคุณ")} <Link href="/privacy">{c("Privacy", "ความเป็นส่วนตัว")}</Link></p>
       <p className={styles.copyStatus} role={failed ? "alert" : "status"} aria-live="polite">{status}</p>
       {receipt && <div className={formStyles.receipt} ref={receiptBox} tabIndex={-1}>
         <span aria-hidden="true">✓</span><h3>{c("Your brief is with Bright Ears.", "Bright Ears ได้รับบรีฟของคุณแล้ว")}</h3>

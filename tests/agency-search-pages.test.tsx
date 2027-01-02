@@ -13,6 +13,7 @@ import { AgencyServicePage } from "@/components/agency-service-page";
 import { ACTS, NEW_YEARS_EVE } from "@/lib/agency/landing-pages";
 import { AgencySearchPage, searchPageMetadata } from "@/components/agency-search-page";
 import { generateMetadata as costMetadata } from "@/app/(marketing)/dj-cost-bangkok/page";
+import { OCCASIONS } from "@/lib/agency/brief-memory";
 import { inquirySchema } from "@/lib/agency/inquiry-contract";
 import { BUYER_ACTS, CARDS_HEADING, ENQUIRY_ACT_OPTIONS, ENQUIRY_NIGHTS } from "@/lib/agency/acts";
 import { APPROVED_PRICE_RANGES, CORPORATE, DJ_COST, djCostPageIsPublic, PRIVATE_PARTIES, RESIDENCIES, SAXOPHONE, SEARCH_PAGES, WEDDINGS } from "@/lib/agency/search-pages";
@@ -67,8 +68,7 @@ describe.each(pages)("buyer page: %s", (_name, config) => {
     const { source, actType = "", nightsPerWeek = "", occasion } = config.brief;
     if (actType) expect(ENQUIRY_ACT_OPTIONS.map(option => option.en)).toContain(actType);
     if (nightsPerWeek) expect(ENQUIRY_NIGHTS.map(option => option.en)).toContain(nightsPerWeek);
-    const form = readFileSync("components/agency-brief.tsx", "utf8");
-    if (occasion.en) expect(form).toContain(`c("${occasion.en}", "${occasion.th}")`);
+    if (occasion.en) expect(OCCASIONS).toContainEqual([occasion.en, occasion.th]);
     const brief = { occasion: occasion.en || "Something else", venue: "Fixture", date: "", time: "", guests: "", sound: "Warm & relaxed", details: "", name: "Fixture", email: "fixture@example.invalid", actType, nightsPerWeek };
     expect(inquirySchema.safeParse({ submissionKey: crypto.randomUUID(), locale: "en", source, brief }).success).toBe(true);
   });
