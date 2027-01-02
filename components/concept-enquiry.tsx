@@ -9,13 +9,16 @@ import s from "./music-concept.module.css";
 const LINE = "https://page.line.me/944grjuq";
 type Props = { answers: ConceptAnswers; concept: Concept; words: ConceptWords };
 
+/* What the visitor typed, for when they change their answers or look at another page. In the open tab only, never stored or on the server. */
+let typed: Partial<ConceptContact> = {};
+
 /** Sends the concept to the same intake as the site's enquiry form. */
 export function ConceptEnquiry({ answers, concept, words }: Props) {
-  const [contact, setContact] = useState<ConceptContact>({ name: "", email: "", venue: answers.name, message: "" });
+  const [contact, setContact] = useState<ConceptContact>({ name: "", email: "", venue: answers.name, message: "", ...typed });
   const [website, setWebsite] = useState(""), [sending, setSending] = useState(false), [problem, setProblem] = useState("");
   const [receipt, setReceipt] = useState<{ reference: string; delayed: boolean } | null>(null);
   const key = useRef<string | null>(null), done = useRef<HTMLDivElement>(null);
-  const change = (field: keyof ConceptContact, value: string) => { setContact({ ...contact, [field]: value }); key.current = null; setProblem(""); };
+  const change = (field: keyof ConceptContact, value: string) => { setContact({ ...contact, [field]: value }); typed = { ...typed, [field]: value }; key.current = null; setProblem(""); };
 
   async function send(event: FormEvent) {
     event.preventDefault();
@@ -32,7 +35,7 @@ export function ConceptEnquiry({ answers, concept, words }: Props) {
         throw new Error(response.status === 429 ? "limit" : "unavailable");
       }
       setReceipt({ reference: body.reference, delayed: body.delayed === true });
-      requestAnimationFrame(() => { done.current?.focus({ preventScroll: true }); done.current?.scrollIntoView({ block: "center" }); });
+      requestAnimationFrame(() => { if (done.current) { typed = {}; done.current.focus({ preventScroll: true }); done.current.scrollIntoView({ block: "center" }); } });
     } catch (error) {
       setProblem(error instanceof Error && error.message === "limit"
         ? "Please try again in a few minutes, or send it by email or LINE."
@@ -55,7 +58,7 @@ export function ConceptEnquiry({ answers, concept, words }: Props) {
         <div className={s.field}><label htmlFor="enquiry-message">What fits, what doesn’t? <i>optional</i></label><textarea id="enquiry-message" rows={3} maxLength={500} value={contact.message} onChange={e => change("message", e.target.value)}/></div>
       </div>
       <div className={s.hidden} aria-hidden="true"><label>Website<input tabIndex={-1} autoComplete="off" value={website} onChange={e => setWebsite(e.target.value)}/></label></div>
-      <button className={s.go}>{sending ? "Sending…" : "Send us this concept"}<span aria-hidden>↗</span></button>
+      <button className={s.go}>{sending ? "Sending…" : "Send us this concept"}<span aria-hidden>↗︎</span></button>
     </fieldset>
     <p className={s.error} role="alert">{problem}</p>
     <p className={s.terms}>This is an enquiry, not a booking. We receive your answers with it and use them to reply to you. <a href="/privacy">Privacy</a></p>

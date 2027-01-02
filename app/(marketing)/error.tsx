@@ -21,8 +21,8 @@ export default function MarketingError() {
         </div>
       </div>
       <ul className={styles.links}>
-        <li><a href={`mailto:${CRASH_EMAIL}`}><strong>{CRASH_COPY.email[locale]}</strong><span>{CRASH_EMAIL}</span><i aria-hidden="true">↗</i></a></li>
-        <li><a href={CRASH_LINE}><strong>LINE</strong><span>{CRASH_COPY.line[locale]}</span><i aria-hidden="true">↗</i></a></li>
+        <li><a href={`mailto:${CRASH_EMAIL}`}><strong>{CRASH_COPY.email[locale]}</strong><span>{CRASH_EMAIL}</span><i aria-hidden="true">↗︎</i></a></li>
+        <li><a href={CRASH_LINE}><strong>LINE</strong><span>{CRASH_COPY.line[locale]}</span><i aria-hidden="true">↗︎</i></a></li>
       </ul>
     </div>
   );
