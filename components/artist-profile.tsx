@@ -42,7 +42,7 @@ export function ArtistProfile({ artist, related, th, preview }: { artist: Agency
             <span className={styles.listenKicker}>{c(`Hear ${artist.name}`, `ฟัง ${artist.name}`)}</span>
             <span className={styles.listenTitle} lang="en">{listen.title}</span>
             <span className={styles.listenDetail}>{listen.detail[th ? "th" : "en"]}</span>
-            <span className={styles.listenOpen}>{c(`Opens on ${listen.platform}`, `เปิดใน ${listen.platform}`)} ↗</span>
+            <span className={styles.listenOpen}>{c(`Opens on ${listen.platform}`, `เปิดใน ${listen.platform}`)} ↗︎</span>
           </span>
         </a>}
         <p className={styles.profileBio}>{(th ? artist.bioTh : artist.bio) || c("Get in touch for a personal introduction, music references and availability.", "ติดต่อเราเพื่อรู้จักศิลปิน ฟังตัวอย่างดนตรี และสอบถามวันว่าง")}</p>
