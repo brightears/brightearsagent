@@ -1,7 +1,7 @@
 "use server";
 
 import { cookies } from "next/headers";
-import { redirect } from "next/navigation";
+import { redirect, RedirectType } from "next/navigation";
 import { auth } from "@clerk/nextjs/server";
 import { db } from "@/lib/db";
 import { isLocale, LOCALE_COOKIE } from "@/lib/i18n/config";
@@ -44,5 +44,6 @@ export async function setLocale(formData: FormData): Promise<never> {
     }
   }
 
-  redirect(returnTo);
+  // Same page, other language: no extra step for the Back button.
+  redirect(returnTo, RedirectType.replace);
 }
