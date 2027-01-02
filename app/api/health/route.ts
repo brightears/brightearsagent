@@ -1,6 +1,7 @@
 import { ASSISTANT_RUNTIME_RETIRED } from "@/lib/assistant-runtime";
 import { NextResponse } from "next/server";
 import { db } from "@/lib/db";
+import { withReconnect } from "@/lib/db-reconnect";
 import {
   cronCompletionHealth,
   cronDeploymentGraceStartedAt,
@@ -24,7 +25,7 @@ export async function GET() {
   const clerkConfigured =
     !!process.env.NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY && !!process.env.CLERK_SECRET_KEY;
   try {
-    await db.$queryRaw`SELECT 1`;
+    await withReconnect(() => db.$queryRaw`SELECT 1`);
     const stamps = ASSISTANT_RUNTIME_RETIRED ? [] : await db.opsStamp.findMany();
     const crons: Partial<ReturnType<typeof cronCompletionHealth>> = ASSISTANT_RUNTIME_RETIRED ? {} : cronCompletionHealth(stamps);
     const cronsHealthy = Object.values(crons).every((c) => !c.stale);
